@@ -17,9 +17,11 @@ DATA = ROOT / "data"
 class TestRegBench(unittest.TestCase):
     def test_dataset_and_scores_valid(self) -> None:
         doc = json.loads((DATA / "jurisdictions.json").read_text(encoding="utf-8"))
-        self.assertEqual(len(doc["jurisdictions"]), 60)
+        count = len(doc["jurisdictions"])
+        self.assertGreaterEqual(count, 146)
+        self.assertEqual(doc["jurisdiction_count"], count)
         codes = [c["code"] for c in doc["jurisdictions"]]
-        self.assertEqual(len(set(codes)), 60)
+        self.assertEqual(len(set(codes)), count)
         for c in doc["jurisdictions"]:
             s = c["score"]
             self.assertGreaterEqual(s["total"], 0)
@@ -56,7 +58,7 @@ class TestRegBench(unittest.TestCase):
         home = (OUT / "index.html").read_text(encoding="utf-8")
         table = home.split('<table id="index">', 1)[1].split("</table>", 1)[0]
         chart = home.split('<svg id="map"', 1)[1].split("</svg>", 1)[0]
-        self.assertEqual(table.count('<tr data-code='), 60)
+        self.assertEqual(table.count('<tr data-code='), len(doc["jurisdictions"]))
         for country in doc["jurisdictions"]:
             code = country["code"]
             route = f'countries/{code.lower()}/'
@@ -119,8 +121,9 @@ class TestRegBench(unittest.TestCase):
         headers = (OUT / "_headers").read_text(encoding="utf-8")
         self.assertNotIn("unsafe-inline", headers)
         self.assertTrue((OUT / "9d4b7c2e5f81a306e7c4128b5a09d3f1.txt").is_file())
+        doc = json.loads((DATA / "jurisdictions.json").read_text(encoding="utf-8"))
         pages = list(OUT.rglob("*.html"))
-        self.assertEqual(len(pages), 64)
+        self.assertEqual(len(pages), len(doc["jurisdictions"]) + 4)
         for path in pages:
             with self.subTest(path=path):
                 page = path.read_text(encoding="utf-8")

@@ -162,7 +162,7 @@ def shell(title: str, desc: str, canonical_path: str, current: str, body: str, j
 <meta property="og:image" content="{ORIGIN}/assets/social.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="RegBench — SaaS launch friction index across 60 jurisdictions">
+<meta property="og:image:alt" content="RegBench — SaaS launch friction index across 146 jurisdictions (172 countries)">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{ORIGIN}/assets/social.png">
 <meta name="twitter:title" content="{e(title)} | RegBench">
@@ -414,13 +414,13 @@ def build_home(jdoc: dict, world_map: dict, provider_count: int) -> str:
             "@type": "WebSite",
             "name": "RegBench",
             "url": ORIGIN,
-            "description": "Open-source global SaaS launch and privacy compliance friction benchmark across 60 jurisdictions and 10 representative providers.",
+            "description": f"Open-source global SaaS launch and privacy compliance friction benchmark across {jdoc['jurisdiction_count']} jurisdictions and {provider_count} representative providers.",
         },
         {
             "@context": "https://schema.org",
             "@type": "Dataset",
             "name": "RegBench Foreign SaaS Launch & Privacy Compliance Index (2026)",
-            "description": "Source-cited 0-100 friction scores across 60 jurisdictions (86 countries including EU-27) covering digital VAT, local privacy representation, government portals, and cross-border cloud transfers.",
+            "description": f"Source-cited 0-100 friction scores across {jdoc['jurisdiction_count']} jurisdictions ({jdoc['countries_represented']} countries including EU-27) covering digital VAT, local privacy representation, government portals, and cross-border cloud transfers.",
             "url": ORIGIN + "/",
             "license": "https://opensource.org/licenses/MIT",
             "creator": {"@type": "Organization", "name": "Vitko, Inc.", "url": "https://vitko.inc"},
@@ -432,7 +432,7 @@ def build_home(jdoc: dict, world_map: dict, provider_count: int) -> str:
     ]
     return shell(
         "Global SaaS Launch & Privacy Compliance Benchmark (2026)",
-        "Objective 0-100 foreign SaaS compliance friction index across 60 jurisdictions (86 countries) and 10 privacy representative providers.",
+        f"Objective 0-100 foreign SaaS compliance friction index across {jdoc['jurisdiction_count']} jurisdictions ({jdoc['countries_represented']} countries) and {provider_count} privacy representative providers.",
         "/",
         "home",
         body,
@@ -481,7 +481,7 @@ def locator(c: dict, world: dict) -> str:
     )
 
 
-def build_country_page(c: dict, providers: list[dict], world: dict, medians: dict) -> str:
+def build_country_page(c: dict, providers: list[dict], world: dict, medians: dict, total_count: int) -> str:
     code = c["code"]
     s = c["score"]
     vb, pr, pf, ct = c["vat_billing"], c["privacy_rep"], c["portals_filings"], c["cloud_transfers"]
@@ -533,7 +533,7 @@ def build_country_page(c: dict, providers: list[dict], world: dict, medians: dic
 <a class="back" href="/#rankings">{icon("back")} Country index</a>
 <div class="country">
   <div>
-    <div class="meta">{code} &nbsp; / &nbsp; {e(c["region"])} &nbsp; / &nbsp; Rank {c["rank"]} of 60</div>
+    <div class="meta">{code} &nbsp; / &nbsp; {e(c["region"])} &nbsp; / &nbsp; Rank {c["rank"]} of {total_count}</div>
     <h1>{e(c["name"])}</h1>
     <div class="tags">{pill(ver, VERDICT_LABEL[ver])}{pill(mat, MATURITY_LABEL[mat])}</div>
     <p class="status">{e(LEADS.get(code, c["status_2026"]))}</p>
@@ -743,7 +743,7 @@ def build_providers_page(pdoc: dict) -> str:
     )
 
 
-def build_methodology_page(portal_doc: dict) -> str:
+def build_methodology_page(portal_doc: dict, total_count: int) -> str:
     probes = portal_doc.get("probes") or []
     statuses = dict.fromkeys(r["status"] for r in probes)
     results = "".join(
@@ -806,7 +806,7 @@ def build_methodology_page(portal_doc: dict) -> str:
     </dl>
   </div>
 </div>
-<p class="note">For rows with multiple values, use the points for the matching condition. Country profiles show the median for each pillar across all 60 jurisdictions.</p>
+<p class="note">For rows with multiple values, use the points for the matching condition. Country profiles show the median for each pillar across all {total_count} jurisdictions.</p>
 </section>
 <section class="card" id="maturity">
   <h2>Law status &amp; missing data</h2>
@@ -885,15 +885,16 @@ def build() -> None:
     (OUT / "providers").mkdir()
     (OUT / "providers" / "index.html").write_text(build_providers_page(pdoc), encoding="utf-8")
     (OUT / "methodology").mkdir()
-    (OUT / "methodology" / "index.html").write_text(build_methodology_page(portal_doc), encoding="utf-8")
+    (OUT / "methodology" / "index.html").write_text(build_methodology_page(portal_doc, len(jdoc["jurisdictions"])), encoding="utf-8")
     (OUT / "404.html").write_text(build_404(), encoding="utf-8")
 
     urls = [f"{ORIGIN}/", f"{ORIGIN}/providers/", f"{ORIGIN}/methodology/"]
+    total_count = len(jdoc["jurisdictions"])
     for c in jdoc["jurisdictions"]:
         slug = c["code"].lower()
         cdir = OUT / "countries" / slug
         cdir.mkdir(parents=True)
-        (cdir / "index.html").write_text(build_country_page(c, pdoc["providers"], world_map, medians), encoding="utf-8")
+        (cdir / "index.html").write_text(build_country_page(c, pdoc["providers"], world_map, medians, total_count), encoding="utf-8")
         urls.append(f"{ORIGIN}/countries/{slug}/")
 
     # Machine-readable public JSON & CSV API exports
@@ -944,7 +945,7 @@ def build() -> None:
         f"- Global Privacy Representative & MoR Provider Benchmark: {ORIGIN}/providers/\n"
         f"- Scoring Methodology & Live Regulator Portal Monitor: {ORIGIN}/methodology/\n\n"
         f"## Machine-readable exports\n"
-        f"- Jurisdictions JSON (60 jurisdictions): {ORIGIN}/api/v1/jurisdictions.json\n"
+        f"- Jurisdictions JSON ({jdoc['jurisdiction_count']} jurisdictions): {ORIGIN}/api/v1/jurisdictions.json\n"
         f"- Providers JSON (10 privacy rep + 4 MoR providers): {ORIGIN}/api/v1/providers.json\n"
         f"- Leaderboard CSV: {ORIGIN}/api/v1/leaderboard.csv\n"
         f"- Source repository (MIT): https://github.com/porterly-ai/regbench\n",

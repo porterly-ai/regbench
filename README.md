@@ -1,12 +1,12 @@
 # RegBench — Global SaaS Launch & Privacy Compliance Benchmark
 
-Open-source, source-cited **0–100 Foreign SaaS Launch Friction Index** across **60 jurisdictions (86 countries including all 27 EU member states)** and **10 privacy representative providers**, published at **[regbench.dev](https://regbench.dev/)**.
+Open-source, source-cited **0–100 Foreign SaaS Launch Friction Index** across **146 jurisdictions (172 countries including all 27 EU member states)** and **10 privacy representative providers**, published at **[regbench.dev](https://regbench.dev/)**.
 
 > **Not legal or tax advice.** Operational reference data as of December 27, 2026. Verify official statutory texts and regulator instructions with qualified local counsel before launching or filing.
 
 ## What RegBench measures
 
-1. **Country Friction Leaderboard (`/` & `/countries/<code>/`):** Ranks 60 jurisdictions on a deterministic, transparent 4-pillar rubric:
+1. **Country Friction Leaderboard (`/` & `/countries/<code>/`):** Ranks 146 jurisdictions on a deterministic, transparent 4-pillar rubric:
    - **Billing & Digital Tax (0–20):** Non-resident VAT/GST rates, thresholds, B2B reverse charge, local fiscal reps, and Merchant of Record coverage.
    - **Local Privacy Representative (0–25):** Statutory rep mandate, unlimited liability (e.g., Thailand PDPA §37(5)), and availability of self-serve rep providers.
    - **Portals, Licenses & Blocking (0–30):** Mandatory regulator registration, local National ID / MOFA / attestation walls, pre-approval licenses/dossiers, and statutory ISP blocking risk.
