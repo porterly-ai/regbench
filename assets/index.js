@@ -4,6 +4,7 @@ const $ = id => document.getElementById(id);
 const records = JSON.parse($('data').textContent);
 const body = $('index').tBodies[0];
 const rows = [...body.rows];
+const bars = new Map(rows.map(row => [records[row.dataset.code], row.querySelector('.bar')]));
 const links = [...$('map').querySelectorAll('.place')];
 const tiers = [...document.querySelectorAll('.tier')];
 const fields = ['region', 'maturity', 'verdict'];
@@ -80,11 +81,14 @@ $('direction').onclick = () => reorder(sort);
 
 // Compare across filters. The native dialog handles Escape, focus trapping and focus return.
 const checks = [...body.querySelectorAll('input')];
-function selection() {
-  return checks.filter(el => el.checked);
-}
+// Keep columns in the order picked, even if the ranking order changes.
+const selected = new Set();
 function updateSelection() {
-  const picked = selection();
+  for (const el of checks) {
+    if (el.checked) selected.add(el);
+    else selected.delete(el);
+  }
+  const picked = [...selected];
   for (const el of checks) el.disabled = !el.checked && picked.length >= 4;
   $('picks').replaceChildren();
   for (const el of picked) {
@@ -112,7 +116,7 @@ $('clearPicks').onclick = () => {
   updateSelection();
 };
 $('open').onclick = () => {
-  const chosen = selection().map(el => records[el.value]);
+  const chosen = [...selected].map(el => records[el.value]);
   const table = document.createElement('table');
   if (chosen.length > 2) table.className = 'many';
   const top = table.createTHead().insertRow();
@@ -136,22 +140,36 @@ $('open').onclick = () => {
     ['Digital tax', c => c.score.tax + '/20'], ['Privacy rep', c => c.score.rep + '/25'],
     ['Portals', c => c.score.portals + '/30'], ['Cloud transfers', c => c.score.cloud + '/25'],
     ['Local rep rule', c => c.rep], ['Self-service', c => c.self_serve],
-    ['MoR coverage', c => c.mor], ['VAT / GST', c => c.vat],
-    ['US/EU hosting', c => c.cloud], ['Breach notice', c => c.breach]
+    ['MoR coverage', c => c.mor], ['VAT / GST', c => c.vat, 'vat_summary'],
+    ['US/EU hosting', c => c.cloud], ['Breach notice', c => c.breach, 'breach_summary']
   ];
-  for (const [label, get] of metrics) {
+  for (const [label, get, summaryKey] of metrics) {
     const row = tbody.insertRow();
     heading(row, 'row', label);
     for (const c of chosen) {
       const cell = row.insertCell();
       cell.dataset.name = c.name;
-      cell.textContent = get(c);
+      if (summaryKey && c[summaryKey]) {
+        const details = document.createElement('details');
+        details.className = 'field';
+        const summary = document.createElement('summary');
+        summary.textContent = c[summaryKey];
+        details.append(summary, document.createTextNode(get(c)));
+        cell.append(details);
+      } else {
+        cell.textContent = get(c);
+      }
+      if (label === 'Friction') cell.append(scoreBar(c));
     }
   }
   $('comparison').replaceChildren(table);
   $('comparison').scrollTo(0, 0);
   $('compare').showModal();
 };
+
+function scoreBar(country) {
+  return bars.get(country).cloneNode(true);
+}
 
 // Display one tooltip for both SVG polygons and small-market pins.
 const tip = $('tip');
@@ -160,8 +178,12 @@ let drag;
 function showTip(link, x, y) {
   const c = records[link.dataset.code];
   const title = document.createElement('b');
-  title.textContent = c.name + ' · ' + c.score.total + '/100';
-  tip.replaceChildren(title, c.score.tier + ' · ' + c.verdict + ' · ' + c.maturity);
+  title.textContent = c.name;
+  const score = document.createElement('strong');
+  score.className = c.score.tier;
+  score.textContent = '#' + c.rank + '  ·  ' + c.score.total + '/100  ·  ' + c.score.tier;
+  const bar = scoreBar(c);
+  tip.replaceChildren(title, score, bar, c.verdict + ' · ' + c.maturity);
   tip.classList.add('visible');
   moveTip(x, y);
 }
@@ -183,7 +205,15 @@ for (const link of links) {
   };
 }
 window.addEventListener('scroll', hideTip);
-document.addEventListener('keydown', e => { if (e.key === 'Escape') hideTip(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') hideTip();
+  if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && !$('compare').open &&
+      !e.target.closest('input,select,textarea,[contenteditable]')) {
+    e.preventDefault();
+    $('q').focus();
+    $('q').select();
+  }
+});
 
 // Pan in the projection's coordinate system without intercepting page scroll at 1×.
 const {width, height} = map.viewBox.baseVal;
@@ -213,7 +243,7 @@ map.onpointerdown = e => {
 map.onpointermove = e => {
   if (!drag || !e.isPrimary) return;
   const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-  if (!map.hasPointerCapture(e.pointerId) && Math.hypot(dx,dy) < 4) return;
+  if (!map.classList.contains('dragging') && Math.hypot(dx,dy) < 4) return;
   map.setPointerCapture(e.pointerId);
   map.classList.add('dragging');
   hideTip();

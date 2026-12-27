@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Offline integrity & build checks for regbench.dev."""
 
+import html
 import json
+import re
 import struct
 import unittest
 from pathlib import Path
+from statistics import median
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "out"
@@ -80,6 +83,32 @@ class TestRegBench(unittest.TestCase):
         self.assertIn(snapshot["checked_at"], monitor)
         for probe in snapshot["probes"]:
             self.assertIn(f'href="/countries/{probe["code"].lower()}/"', monitor)
+
+    def test_profile_summaries_preserve_source_fields(self) -> None:
+        data = json.loads((DATA / "jurisdictions.json").read_text(encoding="utf-8"))
+        countries = data["jurisdictions"]
+        expected = [median(c["score"][key] for c in countries) for key in ("tax", "rep", "portals", "cloud")]
+        for country in countries:
+            code = country["code"]
+            with self.subTest(code=code):
+                page = (OUT / "countries" / code.lower() / "index.html").read_text(encoding="utf-8")
+                self.assertIn(html.escape(country["status_2026"]), page)
+                self.assertIn('/assets/world.svg#land', page)
+                labels = re.findall(r'<span class="reference">Median ([0-9.]+)</span>', page)
+                self.assertEqual(list(map(float, labels)), expected)
+                for section in ("vat_billing", "privacy_rep", "portals_filings", "cloud_transfers"):
+                    fields = country[section]
+                    self.assertIn(html.escape(fields["notes"]), page)
+                    for key, value in fields.items():
+                        if isinstance(value, str) and len(value) > 145:
+                            self.assertIn(html.escape(value), page, f"Missing original {key} in {code}")
+
+    def test_local_theme_assets(self) -> None:
+        for asset in ("theme.js", "world.svg", "fonts/Geist.woff2", "fonts/GeistMono.woff2", "fonts/OFL.txt"):
+            self.assertTrue((OUT / "assets" / asset).is_file(), asset)
+        self.assertIn("font-src 'self'", (OUT / "_headers").read_text(encoding="utf-8"))
+        for page in OUT.rglob("*.html"):
+            self.assertIn('src="/assets/theme.js"', page.read_text(encoding="utf-8"))
 
     def test_social_metadata_and_assets(self) -> None:
         png = (OUT / "assets/social.png").read_bytes()

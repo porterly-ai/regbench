@@ -23,6 +23,14 @@ python3 scripts/build.py
 python3 -m unittest scripts/test_build.py
 ```
 
+## Design and copy
+
+The Python build copies `assets/` into `out/`. [Geist and Geist Mono](https://github.com/vercel/geist-font/tree/d07fbc10040381664adb11ca590ba9402ee1914c) are self-hosted under the [SIL Open Font License](assets/fonts/OFL.txt). The theme follows the device setting unless a visitor saves an override in local storage.
+
+Review the short leads and field summaries in `scripts/summaries.py` alongside changes to jurisdiction data. Profiles include the original regulatory notes and qualifications in native HTML disclosures. The scoring engine and data exports only use the underlying datasets.
+
+To refresh the social preview, build the site, serve the repository root locally, and capture `design/social.html` at 1200 × 630 with a device scale factor of 1. Save it to `assets/social.png` and rebuild.
+
 ## Contributing
 
 Pull requests updating [`data/jurisdictions.json`](data/jurisdictions.json) or [`data/providers.json`](data/providers.json) with primary statutory or official provider pricing URLs are welcome. Countries without enacted omnibus privacy laws are explicitly tagged `no_comprehensive_law` (never guessed).

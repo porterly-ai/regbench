@@ -8,6 +8,12 @@ import io
 import json
 import shutil
 from pathlib import Path
+from statistics import median
+
+if __package__:
+    from .summaries import LEADS, SHORT_FIELDS
+else:
+    from summaries import LEADS, SHORT_FIELDS
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -102,6 +108,8 @@ PILLARS = {
 
 def icon(name: str) -> str:
     paths = {
+        "moon": "M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z",
+        "sun": "M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0",
         "code": "M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16",
         "external": "M6 18 18 6M7 6h11v11",
         "download": "M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4",
@@ -137,6 +145,7 @@ def shell(title: str, desc: str, canonical_path: str, current: str, body: str, j
             {"@type": "ListItem", "position": 1, "name": "RegBench", "item": ORIGIN + "/"},
             {"@type": "ListItem", "position": 2, "name": title, "item": canonical},
         ]})
+    wordmark = (ASSETS / "wordmark.svg").read_text().replace("#111929", "currentColor").replace("#354ff1", "var(--accent)")
     script_tag = f'<script defer src="/assets/{script}"></script>' if script else ""
     return f"""<!doctype html>
 <html lang="en">
@@ -160,6 +169,8 @@ def shell(title: str, desc: str, canonical_path: str, current: str, body: str, j
 <meta name="twitter:description" content="{e(desc)}">
 <title>{e(title)} | RegBench</title>
 <link rel="icon" type="image/svg+xml" href="/assets/mark.svg">
+<link rel="preload" as="font" href="/assets/fonts/Geist.woff2" type="font/woff2" crossorigin>
+<script src="/assets/theme.js"></script>
 <link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json">{json.dumps(nodes, separators=(",", ":"))}</script>
 {script_tag}
@@ -168,11 +179,12 @@ def shell(title: str, desc: str, canonical_path: str, current: str, body: str, j
 <a class="skip" href="#main">Skip to content</a>
 <header>
   <div class="wrap nav">
-    <a class="brand" href="/"><img src="/assets/wordmark.svg" width="148" height="30" alt="RegBench"></a>
+    <a class="brand" href="/">{wordmark}</a>
     <nav aria-label="Main">{nav}</nav>
     <div class="tools">
       <a href="/api/v1/jurisdictions.json">{icon("code")} JSON API</a>
       <a href="{REPO}">GitHub {icon("external")}</a>
+      <button id="theme" type="button" aria-label="Dark mode" aria-pressed="false" hidden>{icon("moon")}{icon("sun")}</button>
     </div>
   </div>
 </header>
@@ -184,10 +196,9 @@ def shell(title: str, desc: str, canonical_path: str, current: str, body: str, j
       <a href="/methodology/">Methodology</a><a href="/methodology/#monitor">Portal monitor</a>
       <a href="/methodology/#exports">Data exports</a><a href="{REPO}">GitHub (MIT)</a>
     </div>
-    <p>RegBench is an open-source project maintained by <a href="https://vitko.inc">Vitko, Inc.</a>,
-    makers of <a href="https://porterly.ai">Porterly</a>. No tracking cookies or third-party analytics.</p>
-    <p>Operational reference as of December 27, 2026. This is not legal or tax advice.
-    Verify statutory texts and regulator instructions with qualified local counsel.</p>
+    <p>Maintained by <a href="https://vitko.inc">Vitko, Inc.</a>,
+    makers of <a href="https://porterly.ai">Porterly</a>. No tracking or third-party analytics.</p>
+    <p>December 27, 2026 edition. For reference only. Confirm legal and tax obligations with local counsel.</p>
   </div>
 </footer>
 </body>
@@ -198,6 +209,12 @@ def shell(title: str, desc: str, canonical_path: str, current: str, body: str, j
 def build_map_svg(world_map: dict, jurisdictions: list[dict]) -> str:
     # Separate overlapping Gulf pins with short leaders. Keep their true centers visible.
     offsets = {"BH": (13, -16), "QA": (22, -6), "AE": (25, 5), "KW": (7, -16), "IL": (-11, -4)}
+    patterns = "".join(
+        f'<pattern id="dots-{t}" class="{t}" width="4" height="4" patternUnits="userSpaceOnUse">'
+        '<rect width="4" height="4" fill="var(--tone)" opacity=".24"/>'
+        '<circle cx="2" cy="2" r="1.68" fill="var(--tone)"/></pattern>'
+        for t in [*TIERS, "unscored"]
+    )
     shapes, pins = [], []
     for c in jurisdictions:
         code = c["code"]
@@ -206,7 +223,7 @@ def build_map_svg(world_map: dict, jurisdictions: list[dict]) -> str:
         link = (f'<a data-code="{code}" class="place {score["tier"]}" href="/countries/{code.lower()}/" '
                 f'aria-label="{label}">')
         if code in world_map["jurisdictions"]:
-            shapes.append(f'{link}<path d="{world_map["jurisdictions"][code]}"/></a>')
+            shapes.append(f'{link}<path fill="url(#dots-{score["tier"]})" d="{world_map["jurisdictions"][code]}"/></a>')
         if code in world_map["pins"]:
             x, y = world_map["pins"][code]
             dx, dy = offsets.get(code, (0, 0))
@@ -214,8 +231,9 @@ def build_map_svg(world_map: dict, jurisdictions: list[dict]) -> str:
             pins.append(f'{link}{leader}<circle cx="{x+dx}" cy="{y+dy}" r="5"/></a>')
     return (
         f'<svg id="map" viewBox="{world_map["viewBox"]}" role="group" aria-label="Global friction map">'
+        f'<defs>{patterns}</defs>'
         f'<path class="grid" d="{world_map["graticule"]}"/>'
-        f'<path class="unrated" d="{world_map["unbenchmarked"]}"/>'
+        f'<path class="unrated" fill="url(#dots-unscored)" d="{world_map["unbenchmarked"]}"/>'
         + "".join(shapes + pins) + "</svg>"
     )
 
@@ -254,7 +272,15 @@ def provider_status_for_country(p: dict, code: str) -> str:
     return "none"
 
 
-def build_home(jdoc: dict, world_map: dict) -> str:
+def field_summary(code: str, key: str, value: str) -> str:
+    """A compact reading view with the full field always present in the HTML."""
+    label = SHORT_FIELDS[key].get(code)
+    if not label:
+        return e(value)
+    return f'<details class="field"><summary>{e(label)}</summary><p>{e(value)}</p></details>'
+
+
+def build_home(jdoc: dict, world_map: dict, provider_count: int) -> str:
     jurisdictions = jdoc["jurisdictions"]
     count = len(jurisdictions)
     headings = {"rank": "#", "name": "Jurisdiction", "region": "Region", "total": "Friction",
@@ -278,7 +304,7 @@ def build_home(jdoc: dict, world_map: dict) -> str:
             f'data-verdict="{ver}" data-maturity="{mat}" data-rank="{c["rank"]}">'
             f'<td class="check"><input type="checkbox" value="{code}" aria-label="Compare {name}"></td>'
             f'<td class="rank">{c["rank"]:02}</td>'
-            f'<th scope="row"><a href="/countries/{code.lower()}/"><span class="cc">{code}</span>{name}</a></th>'
+            f'<th scope="row"><a href="/countries/{code.lower()}/">{name}<span class="cc">{code}</span></a></th>'
             f'<td class="region">{e(c["region"])}</td>'
             f'<td class="score"><div>{s["total"]}{bar(s["total"], 100, s["tier"])}</div></td>'
             f'{metrics}<td class="verdict">{pill(ver, VERDICT_LABEL[ver])}</td>'
@@ -286,14 +312,9 @@ def build_home(jdoc: dict, world_map: dict) -> str:
         )
 
     counts = {tier: sum(c["score"]["tier"] == tier for c in jurisdictions) for tier in TIERS}
-    bands = ""
-    start = 0
-    for tier, size in counts.items():
-        bands += f'<rect class="{tier}" x="{start}" width="{size}" height="10"/>'
-        start += size
     legend = "".join(
-        f'<button class="tier {t}" data-tier="{t}" aria-pressed="false"><i></i>{t}'
-        f'<span>{bounds}</span><b>{counts[t]}</b></button>' for t, bounds in TIERS.items()
+        f'<button class="tier {t}" data-tier="{t}" aria-pressed="false" title="{counts[t]} jurisdictions">'
+        f'<i></i>{t}<span>{bounds}</span></button>' for t, bounds in TIERS.items()
     )
     verdict_options = {
         key: f'{label} ({sum(c["launch_verdict"] == key for c in jurisdictions)})'
@@ -303,14 +324,17 @@ def build_home(jdoc: dict, world_map: dict) -> str:
     compact_compare = {
         c["code"]: {
             "name": c["name"],
+            "rank": c["rank"],
             "score": c["score"],
             "verdict": VERDICT_LABEL[c["launch_verdict"]],
             "maturity": MATURITY_LABEL[c["regulatory_maturity"]],
+            "vat_summary": SHORT_FIELDS["digital_vat_rate"].get(c["code"]),
             "vat": c["vat_billing"]["digital_vat_rate"],
             "mor": "Yes" if c["vat_billing"]["mor_handles_cleanly"] else "No / Partial",
             "rep": human(c["privacy_rep"]["local_rep_required"]),
             "self_serve": human(c["privacy_rep"]["self_serve_rep_available"]),
             "cloud": human(c["cloud_transfers"]["us_eu_cloud_allowed"]),
+            "breach_summary": SHORT_FIELDS["breach_notice_window"].get(c["code"]),
             "breach": c["cloud_transfers"]["breach_notice_window"],
             "href": f"/countries/{c['code'].lower()}/",
         }
@@ -319,14 +343,19 @@ def build_home(jdoc: dict, world_map: dict) -> str:
 
     compare_data = json.dumps(compact_compare, ensure_ascii=False).replace("<", "\\u003c")
     body = f"""
-<div class="intro">
-  <div><h1>SaaS launch friction index</h1>
-    <p>Compare tax, privacy, filing and cloud requirements for foreign SaaS companies without a local entity.</p>
+<section class="atlas" aria-label="Global friction map">
+  <div class="overview">
+    <div class="meta edition">Open-source benchmark</div>
+    <h1>SaaS launch <br>friction index</h1>
+    <p>Compare tax, privacy, filing and cloud rules for SaaS companies selling abroad without a local entity.</p>
+    <div class="numbers">
+      <div><strong>{count}</strong>Jurisdictions</div>
+      <div><strong>{jdoc["countries_represented"]}</strong>Countries</div>
+      <a href="/providers/"><strong>{provider_count}</strong>Providers {icon("external")}</a>
+    </div>
   </div>
-  <div class="date">{icon("calendar")} Updated {e(jdoc["updated_at"])}</div>
-</div>
-<section class="atlas panel" aria-label="Global friction map">
-  <div class="canvas">
+  <div class="visual">
+   <div class="canvas">
     {build_map_svg(world_map, jurisdictions)}
     <div class="zoom" role="group" aria-label="Map controls">
       <button id="in" aria-label="Zoom in">{icon("plus")}</button>
@@ -335,27 +364,23 @@ def build_home(jdoc: dict, world_map: dict) -> str:
     </div>
     <small class="credit">Natural Earth</small>
     <div id="tip" role="tooltip"></div>
-  </div>
-  <div class="summary">
-    <div class="numbers">
-      <div><strong>{count}</strong>Jurisdictions</div>
-      <div><strong>{jdoc["countries_represented"]}</strong>Countries</div>
-    </div>
-    <div class="scale"><h2>Friction score</h2><a href="/methodology/">How it works →</a></div>
-    <svg class="distribution" aria-hidden="true" viewBox="0 0 {count} 10" preserveAspectRatio="none">{bands}</svg>
-    <div class="tiers" role="group" aria-label="Filter by friction score">{legend}</div>
-    <div class="unratedKey"><i></i> Not benchmarked</div>
+   </div>
+   <div class="scale">
+    <div class="tiers" role="group" aria-label="Filter by friction score, from low to severe">{legend}</div>
+    <div class="unratedKey"><i></i>Unscored</div>
+   </div>
   </div>
 </section>
 
 <section id="rankings" aria-labelledby="indexTitle">
   <div class="row">
-    <div class="rankHeading"><h2 id="indexTitle">Jurisdiction rankings <span id="count" aria-live="polite">{count}</span></h2>
-      <span class="instruction">Select 2–4 rows to compare</span></div>
+    <div class="rankHeading"><h2 id="indexTitle">Rankings <span id="count" aria-live="polite">{count}</span></h2>
+      <span class="instruction">Select 2–4 to compare</span></div>
+    <div class="date">Updated {e(jdoc["updated_at"])}</div>
     <a class="btn" href="/api/v1/leaderboard.csv" download>{icon("download")} Download CSV</a>
   </div>
   <div class="filters">
-    <label class="search">{icon("search")}<input id="q" type="search" placeholder="Search by name or code" aria-label="Search jurisdictions"></label>
+    <label class="search">{icon("search")}<input id="q" type="search" placeholder="Search jurisdictions" aria-label="Search jurisdictions" aria-keyshortcuts="/"><kbd>/</kbd></label>
     <select id="region" aria-label="Region"><option value="">All regions</option>{options({region: region for region in regions})}</select>
     <select id="verdict" aria-label="Launch verdict"><option value="">All verdicts</option>{options(verdict_options)}</select>
     <select id="maturity" aria-label="Regulatory maturity"><option value="">Law status</option>{options(MATURITY_LABEL)}</select>
@@ -442,7 +467,21 @@ def services(p: dict) -> list[str]:
     ]
 
 
-def build_country_page(c: dict, providers: list[dict]) -> str:
+def locator(c: dict, world: dict) -> str:
+    """Reuse the index projection. The complete world silhouette is cached across profiles."""
+    code = c["code"]
+    if code in world["pins"]:
+        x, y = world["pins"][code]
+        mark = f'<circle cx="{x}" cy="{y}" r="10"/>'
+    else:
+        mark = f'<path d="{world["jurisdictions"][code]}"/>'
+    return (
+        f'<svg class="locator {c["score"]["tier"]}" viewBox="{world["viewBox"]}" aria-hidden="true">'
+        f'<use href="/assets/world.svg#land"/>{mark}</svg>'
+    )
+
+
+def build_country_page(c: dict, providers: list[dict], world: dict, medians: dict) -> str:
     code = c["code"]
     s = c["score"]
     vb, pr, pf, ct = c["vat_billing"], c["privacy_rep"], c["portals_filings"], c["cloud_transfers"]
@@ -456,7 +495,7 @@ def build_country_page(c: dict, providers: list[dict]) -> str:
             continue
         st_label = "Live" if st == "live" else "Partner / Advisory"
         prov_rows.append([
-            provider_link(p), pill(st, st_label), e(p["starting_price_display"]), *services(p),
+            provider_link(p), pill(st, st_label), starting_price(p), *services(p),
         ])
     if not prov_rows:
         prov_table = '<p class="notice">No benchmarked provider lists live or advisory coverage here.</p>'
@@ -467,13 +506,24 @@ def build_country_page(c: dict, providers: list[dict]) -> str:
 
     deep_guide = PORTERLY_GUIDES.get(code)
     guide_callout = (
-        f'<p class="guide"><a href="{e(deep_guide)}">Operational guide for {e(c["name"])} on Porterly {icon("external")}</a></p>'
+        f'<p class="guide"><a href="{e(deep_guide)}">{e(c["name"])} guide on Porterly {icon("external")}</a></p>'
         if deep_guide else ""
     )
     kpis = "".join(
         f'<a href="#{key}"><span>{label}</span><b>{s[key]}<small> / {limit}</small></b>'
-        f'{bar(s[key], limit)}</a>' for key, (label, limit) in PILLARS.items()
+        f'<svg class="bar" viewBox="0 0 {limit} 10" preserveAspectRatio="none" aria-hidden="true">'
+        f'<rect width="{s[key]}" height="10"/><path d="M{medians[key]},0v10"/></svg>'
+        f'<span class="reference">Median {medians[key]:g}</span></a>'
+        for key, (label, limit) in PILLARS.items()
     )
+    regulator = f'<a href="{e(pr["regulator_url"])}" target="_blank" rel="noopener noreferrer">'
+    if code in SHORT_FIELDS["regulator"]:
+        regulator = field_summary(code, "regulator", pr["regulator"]) + regulator + "Official site ↗</a>"
+    else:
+        regulator += e(pr["regulator"]) + "</a>"
+    scope = ""
+    if pr.get("local_rep_threshold"):
+        scope = f'<dt>When it applies</dt><dd>{field_summary(code, "local_rep_threshold", pr["local_rep_threshold"])}</dd>'
     sources_html = "".join(
         f'<li>{f"<a href=\"{e(src)}\" target=\"_blank\" rel=\"noopener noreferrer\">{e(src)}</a>" if str(src).startswith("http") else e(src)}</li>'
         for src in (c.get("primary_sources") or [])
@@ -486,58 +536,61 @@ def build_country_page(c: dict, providers: list[dict]) -> str:
     <div class="meta">{code} &nbsp; / &nbsp; {e(c["region"])} &nbsp; / &nbsp; Rank {c["rank"]} of 60</div>
     <h1>{e(c["name"])}</h1>
     <div class="tags">{pill(ver, VERDICT_LABEL[ver])}{pill(mat, MATURITY_LABEL[mat])}</div>
+    <p class="status">{e(LEADS.get(code, c["status_2026"]))}</p>
   </div>
+  {locator(c, world)}
   <div class="total {s["tier"]}">
     <div>Friction score</div><b>{s["total"]}<small> / 100</small></b>
     {pill(s["tier"], s["tier"])}
   </div>
 </div>
-<p class="status">{e(c["status_2026"])}</p>
+<details class="context"><summary>2026 regulatory notes</summary><p>{e(c["status_2026"])}</p></details>
 <div class="kpis panel">{kpis}</div>
-<div class="row"><h2>Score breakdown</h2><a href="/methodology/">Methodology →</a></div>
+<div class="row"><h2>Score breakdown</h2><a href="/methodology/">Scoring rules →</a></div>
 <div class="grid2">
   <div class="card" id="tax">
     <h3><span>01</span> Billing &amp; digital tax</h3>
-    <p>{e(vb["notes"])}</p>
     <dl class="kv">
-      <dt>Digital VAT / GST</dt><dd>{e(vb["digital_vat_rate"])}</dd>
-      <dt>Threshold</dt><dd>{e(vb["non_resident_threshold"])}</dd>
+      <dt>Digital VAT / GST</dt><dd>{field_summary(code, "digital_vat_rate", vb["digital_vat_rate"])}</dd>
+      <dt>Threshold</dt><dd>{field_summary(code, "non_resident_threshold", vb["non_resident_threshold"])}</dd>
       <dt>B2B reverse charge</dt><dd>{"Yes" if vb["b2b_reverse_charge"] else "No / Conditional"}</dd>
       <dt>Local fiscal rep</dt><dd>{"Required (direct)" if vb["fiscal_rep_required"] else "Not required"}</dd>
-      <dt>MoR handles cleanly</dt><dd>{"Yes (e.g. Paddle)" if vb["mor_handles_cleanly"] else "No / Partial"}</dd>
+      <dt>MoR tax coverage</dt><dd>{"Yes" if vb["mor_handles_cleanly"] else "No / Partial"}</dd>
     </dl>
+    <details><summary>Details and exceptions</summary><p>{e(vb["notes"])}</p></details>
   </div>
   <div class="card" id="rep">
     <h3><span>02</span> Privacy &amp; local representation</h3>
-    <p>{e(pr["notes"])}</p>
     <dl class="kv">
-      <dt>Statute</dt><dd>{e(pr["statute"])}</dd>
-      <dt>Regulator</dt><dd><a href="{e(pr["regulator_url"])}" target="_blank" rel="noopener noreferrer">{e(pr["regulator"])}</a></dd>
-      <dt>Local rep rule</dt><dd>{e(human(pr["local_rep_required"]))}{f" ({e(pr['local_rep_threshold'])})" if pr.get("local_rep_threshold") else ""}</dd>
+      <dt>Statute</dt><dd>{field_summary(code, "statute", pr["statute"])}</dd>
+      <dt>Regulator</dt><dd>{regulator}</dd>
+      <dt>Local rep rule</dt><dd>{e(human(pr["local_rep_required"]))}</dd>
+      {scope}
       <dt>Unlimited rep liability</dt><dd>{"Yes" if pr["unlimited_rep_liability"] else "No"}</dd>
-      <dt>Self-serve rep today</dt><dd>{e(human(pr["self_serve_rep_available"]))}</dd>
+      <dt>Self-service</dt><dd>{e(human(pr["self_serve_rep_available"]))}</dd>
     </dl>
+    <details><summary>Details and exceptions</summary><p>{e(pr["notes"])}</p></details>
   </div>
   <div class="card" id="portals">
     <h3><span>03</span> Government portals &amp; filings</h3>
-    <p>{e(pf["notes"])}</p>
     <dl class="kv">
       <dt>Mandatory registration</dt><dd>{"Yes" if pf["mandatory_registration"] else "No"}</dd>
-      <dt>Local ID / attestation wall</dt><dd>{"Yes" if pf["local_id_or_attestation_wall"] else "No"}</dd>
+      <dt>Local ID or attestation</dt><dd>{"Yes" if pf["local_id_or_attestation_wall"] else "No"}</dd>
       <dt>Pre-approval / dossier</dt><dd>{"Yes" if pf["pre_approval_license_or_dossier"] else "No"}</dd>
       <dt>ISP blocking risk</dt><dd>{"Yes" if pf["isp_blocking_risk"] else "No"}</dd>
-      <dt>Filing clock / SLA</dt><dd>{e(pf["filing_clock_or_sla"])}</dd>
+      <dt>Filing timeline</dt><dd>{field_summary(code, "filing_clock_or_sla", pf["filing_clock_or_sla"])}</dd>
     </dl>
+    <details><summary>Details and exceptions</summary><p>{e(pf["notes"])}</p></details>
   </div>
   <div class="card" id="cloud">
     <h3><span>04</span> Cloud hosting &amp; transfers</h3>
-    <p>{e(ct["notes"])}</p>
     <dl class="kv">
       <dt>US/EU cloud hosting</dt><dd>{e(human(ct["us_eu_cloud_allowed"]))}</dd>
       <dt>Overseas storage permit</dt><dd>{"Required" if ct["overseas_storage_permit_required"] else "Not required"}</dd>
-      <dt>Breach notice clock</dt><dd>{e(ct["breach_notice_window"])}</dd>
+      <dt>Breach notice</dt><dd>{field_summary(code, "breach_notice_window", ct["breach_notice_window"])}</dd>
       <dt>DPO requirement</dt><dd>{e(human(ct["dpo_required"]))}</dd>
     </dl>
+    <details><summary>Details and exceptions</summary><p>{e(ct["notes"])}</p></details>
   </div>
 </div>
 
@@ -579,6 +632,17 @@ def build_country_page(c: dict, providers: list[dict]) -> str:
     )
 
 
+def starting_price(provider: dict) -> str:
+    """Separate billing and market qualifiers without losing them on small screens."""
+    price, _, qualifiers = provider["starting_price_display"].partition(" (")
+    label = f'<b>{e(price)}</b>'
+    if provider.get("pricing_url"):
+        label = f'<a href="{e(provider["pricing_url"])}">{label} ↗</a>'
+    if qualifiers:
+        label += f'<small>({e(qualifiers)}</small>'
+    return f'<div class="price">{label}</div>'
+
+
 def build_providers_page(pdoc: dict) -> str:
     providers = pdoc["providers"]
     mors = pdoc["mor_tax_providers"]
@@ -588,13 +652,8 @@ def build_providers_page(pdoc: dict) -> str:
         live = p.get("countries_live") or []
         planned = p.get("countries_planned") or []
         non_eu_live = [x for x in live if x not in EU_CODES and x not in {"GB", "CH", "NO", "IS", "LI", "MC"}]
-        price_cell = (
-            f'<a href="{e(p["pricing_url"])}" target="_blank" rel="noopener noreferrer">{e(p["starting_price_display"])}</a>'
-            if p.get("pricing_url")
-            else e(p["starting_price_display"])
-        )
         prows.append([
-            provider_link(p), pill(p["model"], human(p["model"])), price_cell, str(len(live)),
+            provider_link(p), pill(p["model"], human(p["model"])), starting_price(p), str(len(live)),
             e(", ".join(non_eu_live)) or "—", e(", ".join(planned)) or "—", *services(p),
         ])
 
@@ -622,42 +681,48 @@ def build_providers_page(pdoc: dict) -> str:
          "Portal filings", "DPO", "API / MCP"], prows
     )
 
+    tax_notes = {
+        "paddle": "Paddle resells the product and handles checkout, billing and indirect tax.",
+        "stripe_tax": "Stripe Tax calculates tax and tracks thresholds. The merchant registers, files and pays.",
+        "lemon_squeezy": "New store sign-ups closed in November 2026. Processing ends March 31, 2027.",
+        "dodo_payments": "Buyer coverage is broader than merchant eligibility. Some countries restrict onboarding.",
+    }
     mor_cards = "".join(
         f'<div class="card"><h3><a href="{e(m.get("url", "#"))}" target="_blank" rel="noopener noreferrer">{e(m["name"])}</a>'
         f' <span class="pill {"green_mor" if m.get("status_2026") == "active" else "yellow_caution"}">{e(human(m.get("status_2026", "active")))}</span></h3>'
-        f'<p>{e(m.get("notes") or "")}</p>'
+        f'<p>{e(tax_notes.get(m["id"], m["notes"]))}</p>'
         f'<dl class="kv"><dt>Model</dt><dd>{e(human(m.get("model", "")))}</dd>'
         f'<dt>Tax / VAT scope</dt><dd>{e(m.get("vat_tax_countries_coverage") or "Indirect tax / VAT")}</dd>'
-        f'<dt>Remits tax for you?</dt><dd>{"Yes (as Merchant of Record)" if m.get("handles_tax_remittance") else "No (calculation only — merchant files)"}</dd>'
-        f'<dt>Privacy / PDPL rep</dt><dd>None (does not cover GDPR Art. 27, PDPL, or local privacy filings)</dd></dl></div>'
+        f'<dt>Tax remittance</dt><dd>{"Provider" if m.get("handles_tax_remittance") else "Merchant"}</dd></dl>'
+        f'<details><summary>Coverage notes</summary><p>{e(m["notes"])}</p></details></div>'
         for m in mors
     )
 
     body = f"""
 <div class="intro">
   <div><h1>Provider benchmark</h1>
-    <p>Compare {len(providers)} privacy representative providers by published prices, live coverage, filing support and developer tools.</p>
+    <p>Compare pricing and coverage for {len(providers)} privacy representatives and {len(mors)} tax services.</p>
   </div>
   <div class="date">{icon("calendar")} Updated {e(pdoc["updated_at"])}</div>
 </div>
-<div class="jump"><a href="#providers">Privacy representatives</a><a href="#coverage">Coverage matrix</a><a href="#tax">MoR &amp; tax engines</a></div>
+<div class="jump"><a href="#providers">Representatives</a><a href="#coverage">Coverage</a><a href="#tax">Tax services</a></div>
 <section id="providers">
   <h2>Privacy representatives</h2>
   {provider_table}
-  <p class="note">Live counts exclude waitlists and referral networks. “Outside Europe” excludes the EU, UK, Switzerland, Norway, Iceland, Liechtenstein and Monaco.</p>
+  <p class="note">Live counts exclude referrals and waitlists. “Outside Europe” excludes the EU, UK, Switzerland, Norway, Iceland, Liechtenstein and Monaco.</p>
 </section>
 <section id="coverage">
   <h2>Coverage by market</h2>
   <div class="insights">
-    <p><strong>€150–€420 / year</strong>Entry prices for European self-service plans at DataRep, Prighter and Engage Compliance.</p>
-    <p><strong>Self-service gaps</strong>No provider in this sample lists live coverage in Egypt, Saudi Arabia, Vietnam, Indonesia, Ecuador, Peru or Rwanda.</p>
+    <p><strong>€150–€420 / year</strong>European entry plans from DataRep, Prighter and Engage Compliance.</p>
+    <p><strong>Self-service gaps</strong>No live coverage in this sample for Egypt, Saudi Arabia, Vietnam, Indonesia, Ecuador, Peru or Rwanda.</p>
   </div>
   <div class="panel">{heat}</div>
-  <p class="note">Partner means referral or advisory support. Waitlist marks planned coverage. Live includes both self-service and quoted plans.</p>
+  <p class="note">Live includes quoted plans. Partner means referral or advice. Waitlist means planned coverage.</p>
 </section>
 <section id="tax">
   <h2>Merchant of Record &amp; tax engines</h2>
-  <p class="lead">These services address billing and tax. None of the four offers statutory privacy representation or regulator filings.</p>
+  <p class="lead">None of these services provides privacy representation, DPO appointments or regulator filings.</p>
   <div class="grid2">{mor_cards}</div>
 </section>
 """
@@ -680,6 +745,11 @@ def build_providers_page(pdoc: dict) -> str:
 
 def build_methodology_page(portal_doc: dict) -> str:
     probes = portal_doc.get("probes") or []
+    statuses = dict.fromkeys(r["status"] for r in probes)
+    results = "".join(
+        pill(status, f'{sum(r["status"] == status for r in probes)} {human(status)}')
+        for status in statuses
+    )
     probe_rows = [
         [
             f'<strong><a href="/countries/{r["code"].lower()}/">{e(r["country"])}</a></strong>',
@@ -693,62 +763,64 @@ def build_methodology_page(portal_doc: dict) -> str:
     body = f"""
 <div class="intro">
   <div><h1>Methodology</h1>
-    <p>RegBench adds four scores to measure launch friction from 0 to 100. Higher scores indicate more obstacles for a foreign SaaS company without a local entity.</p>
+    <p>Scores range from 0 to 100. Higher scores mean more friction for a foreign SaaS company without a local entity.</p>
   </div>
   <a class="btn" href="{REPO}/blob/main/scripts/score.py">{icon("code")} Scoring code {icon("external")}</a>
 </div>
-<div class="jump"><a href="#rubric">Scoring rubric</a><a href="#maturity">Law status</a><a href="#monitor">Portal monitor</a><a href="#exports">Data exports</a></div>
+<div class="jump"><a href="#rubric">Scoring</a><a href="#maturity">Law status</a><a href="#monitor">Portals</a><a href="#exports">Exports</a></div>
 <section id="rubric">
-<h2>Scoring rubric</h2>
+<h2>How scores add up</h2>
 <div class="grid2">
   <div class="card">
-    <h3><span>01</span>Billing &amp; digital tax · 20 pts</h3>
-    <ul>
-      <li><strong>+12</strong> if major Merchants of Record (e.g. Paddle) cannot cleanly handle B2C digital VAT/tax</li>
-      <li><strong>+6</strong> if direct non-resident registration requires a local fiscal representative</li>
-      <li><strong>+2</strong> if no clean B2B reverse-charge exclusion applies</li>
-    </ul>
+    <h3>Billing &amp; digital tax <span>20 pts</span></h3>
+    <dl>
+      <dt>Merchant of Record cannot fully handle consumer tax</dt><dd>+12</dd>
+      <dt>Direct registration requires a local fiscal rep</dt><dd>+6</dd>
+      <dt>No clear B2B reverse-charge exclusion</dt><dd>+2</dd>
+    </dl>
   </div>
   <div class="card">
-    <h3><span>02</span>Local privacy representative · 25 pts</h3>
-    <ul>
-      <li><strong>+11</strong> mandatory rep / <strong>+6</strong> draft or partial / <strong>+4</strong> high-threshold only (0 if no omnibus privacy law is enacted)</li>
-      <li><strong>+5</strong> if statute imposes unlimited liability on the local representative (e.g. Thailand PDPA §37(5))</li>
-      <li><strong>+9</strong> if a rep rule applies and no self-serve provider exists / <strong>+6</strong> niche high-cost or quote-only / <strong>+0</strong> commodity self-serve live</li>
-    </ul>
+    <h3>Privacy representative <span>25 pts</span></h3>
+    <dl>
+      <dt>Mandatory, draft or partial, or high-threshold rule</dt><dd>+11 / 6 / 4</dd>
+      <dt>Unlimited representative liability</dt><dd>+5</dd>
+      <dt>No provider, high-cost or quote-only options, or self-service</dt><dd>+9 / 6 / 0</dd>
+    </dl>
+    <p class="note">Provider points apply only when a rep rule exists. Without an omnibus law, this pillar scores zero.</p>
   </div>
   <div class="card">
-    <h3><span>03</span>Portals, licenses &amp; blocking · 30 pts</h3>
-    <ul>
-      <li><strong>+8</strong> mandatory regulator database/controller registration</li>
-      <li><strong>+8</strong> local National ID, consular/MOFA attestation, or local-branch portal wall</li>
-      <li><strong>+8</strong> pre-approval license or mandatory fixed-clock filing dossier</li>
-      <li><strong>+6</strong> statutory ISP / network blocking enforcement risk</li>
-    </ul>
+    <h3>Portals &amp; filings <span>30 pts</span></h3>
+    <dl>
+      <dt>Mandatory registration</dt><dd>+8</dd>
+      <dt>Local ID, attestation or branch requirement</dt><dd>+8</dd>
+      <dt>Prior approval, license or time-sensitive filing</dt><dd>+8</dd>
+      <dt>Risk of network blocking</dt><dd>+6</dd>
+    </dl>
   </div>
   <div class="card">
-    <h3><span>04</span>Cloud &amp; cross-border transfers · 25 pts</h3>
-    <ul>
-      <li><strong>+18</strong> strict data localization / <strong>+12</strong> prior transfer permit or mandatory government TIA / <strong>+5</strong> SCCs or safeguards / <strong>+0</strong> free transfer</li>
-      <li><strong>+4</strong> explicit overseas-storage authorization certificate required</li>
-      <li><strong>+3</strong> mandatory DPO / <strong>+1</strong> conditional DPO</li>
-    </ul>
+    <h3>Cloud &amp; transfers <span>25 pts</span></h3>
+    <dl>
+      <dt>Strict localization, permit or impact assessment, safeguards, or free transfer</dt><dd>+18 / 12 / 5 / 0</dd>
+      <dt>Separate overseas storage approval</dt><dd>+4</dd>
+      <dt>Mandatory or conditional data protection officer</dt><dd>+3 / 1</dd>
+    </dl>
   </div>
 </div>
-
+<p class="note">For rows with multiple values, use the points for the matching condition. Country profiles show the median for each pillar across all 60 jurisdictions.</p>
 </section>
 <section class="card" id="maturity">
   <h2>Law status &amp; missing data</h2>
   <dl class="kv">
-    <dt>{pill("enacted_active", "Enacted")}</dt><dd>The benchmark records an active law.</dd>
-    <dt>{pill("partial_or_pending", "Partial / Pending")}</dt><dd>The framework is incomplete or pending. Check the country profile for scope and timing.</dd>
-    <dt>{pill("no_comprehensive_law", "No Omnibus Law")}</dt><dd>Draft bills contribute zero local representative points. Tax and sector rules can still affect the score.</dd>
+    <dt>{pill("enacted_active", "Enacted")}</dt><dd>The law is in effect.</dd>
+    <dt>{pill("partial_or_pending", "Partial / Pending")}</dt><dd>Some rules are pending or have limited scope.</dd>
+    <dt>{pill("no_comprehensive_law", "No Omnibus Law")}</dt><dd>Draft bills add no rep points. Tax and sector rules can still apply.</dd>
   </dl>
-  <p>Gray areas on the map have no score. The EU baseline counts as one jurisdiction representing 27 countries. Rank 1 has the highest friction. Ties are ordered by name.</p>
+  <p>Gray areas are unscored. The EU counts as one jurisdiction for 27 countries. Rank 1 has the most friction. Ties go in alphabetical order.</p>
 </section>
 <section id="monitor">
   <h2>Regulator portal monitor</h2>
-  <p class="lead">The daily check tests whether an automated request can reach each portal. A blocked request (HTTP 403, 405 or 429) does not establish a general outage.</p>
+  <p class="lead">A daily probe checks each portal. A blocked probe (HTTP 403, 405 or 429) can still mean the site works in a browser.</p>
+  <div class="tags">{results}</div>
   <div class="date">{icon("calendar")} Last check {e(portal_doc.get("checked_at", "—"))}</div>
   {monitor}
 </section>
@@ -760,7 +832,7 @@ def build_methodology_page(portal_doc: dict) -> str:
     <a class="btn" href="/api/v1/portal-status.json">Portal status · JSON</a>
     <a class="btn" href="/api/v1/leaderboard.csv">Rankings · CSV</a>
   </div>
-  <p><a href="https://vitko.inc">Vitko, Inc.</a> maintains RegBench and makes Porterly. The provider benchmark applies the same criteria to Porterly, which has zero live markets. Submit corrections with statutory sources on <a href="{REPO}">GitHub</a> under the MIT license.</p>
+  <p><a href="https://vitko.inc">Vitko, Inc.</a> maintains RegBench. Its product, Porterly, has zero live markets and uses the same criteria as every provider. Submit sourced corrections on <a href="{REPO}">GitHub</a> under the MIT license.</p>
 </section>
 """
     jsonld = {
@@ -803,8 +875,13 @@ def build() -> None:
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
     shutil.copytree(ASSETS, OUT / "assets")
+    land = world_map["unbenchmarked"] + "".join(world_map["jurisdictions"].values())
+    (OUT / "assets/world.svg").write_text(
+        f'<svg xmlns="http://www.w3.org/2000/svg"><path id="land" d="{land}"/></svg>', encoding="utf-8"
+    )
+    medians = {key: median(c["score"][key] for c in jdoc["jurisdictions"]) for key in PILLARS}
 
-    (OUT / "index.html").write_text(build_home(jdoc, world_map), encoding="utf-8")
+    (OUT / "index.html").write_text(build_home(jdoc, world_map, len(pdoc["providers"])), encoding="utf-8")
     (OUT / "providers").mkdir()
     (OUT / "providers" / "index.html").write_text(build_providers_page(pdoc), encoding="utf-8")
     (OUT / "methodology").mkdir()
@@ -816,7 +893,7 @@ def build() -> None:
         slug = c["code"].lower()
         cdir = OUT / "countries" / slug
         cdir.mkdir(parents=True)
-        (cdir / "index.html").write_text(build_country_page(c, pdoc["providers"]), encoding="utf-8")
+        (cdir / "index.html").write_text(build_country_page(c, pdoc["providers"], world_map, medians), encoding="utf-8")
         urls.append(f"{ORIGIN}/countries/{slug}/")
 
     # Machine-readable public JSON & CSV API exports
@@ -855,7 +932,7 @@ def build() -> None:
         "  Referrer-Policy: strict-origin-when-cross-origin\n"
         "  Strict-Transport-Security: max-age=31536000; includeSubDomains\n"
         "  Permissions-Policy: camera=(), microphone=(), geolocation=()\n"
-        "  Content-Security-Policy: default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'\n",
+        "  Content-Security-Policy: default-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'\n",
         encoding="utf-8",
     )
     (OUT / "llms.txt").write_text(
