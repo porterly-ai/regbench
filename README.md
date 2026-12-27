@@ -1,0 +1,32 @@
+# RegBench — Global SaaS Launch & Privacy Compliance Benchmark
+
+Open-source, source-cited **0–100 Foreign SaaS Launch Friction Index** across **60 jurisdictions (86 countries including all 27 EU member states)** and **10 privacy representative providers**, published at **[regbench.dev](https://regbench.dev/)**.
+
+> **Not legal or tax advice.** Operational reference data as of December 27, 2026. Verify official statutory texts and regulator instructions with qualified local counsel before launching or filing.
+
+## What RegBench measures
+
+1. **Country Friction Leaderboard (`/` & `/countries/<code>/`):** Ranks 60 jurisdictions on a deterministic, transparent 4-pillar rubric:
+   - **Billing & Digital Tax (0–20):** Non-resident VAT/GST rates, thresholds, B2B reverse charge, local fiscal reps, and Merchant of Record coverage.
+   - **Local Privacy Representative (0–25):** Statutory rep mandate, unlimited liability (e.g., Thailand PDPA §37(5)), and availability of self-serve rep providers.
+   - **Portals, Licenses & Blocking (0–30):** Mandatory regulator registration, local National ID / MOFA / attestation walls, pre-approval licenses/dossiers, and statutory ISP blocking risk.
+   - **Cloud & Cross-Border Transfers (0–25):** US/EU cloud hosting rules, overseas-storage permits, DPO mandates, and breach notice windows.
+2. **Global Provider Benchmark (`/providers/`):** Quantitative coverage, transparent pricing, portal-filing depth, DPO bundling, and API/MCP matrix across Prighter, DataRep, EDPO, Kooru, Formiti, Engage Compliance, GDPRLocal, VeraSafe, KoreaAgent, and Porterly (prelaunch waitlist), plus MoR/tax engines (Paddle, Dodo Payments, Stripe Tax, Lemon Squeezy).
+3. **Live Regulator Portal Monitor (`/methodology/`):** Automated daily HTTP reachability & WAF/geo-block checks against 12 national privacy regulator portals.
+4. **Public JSON & CSV Exports:** `/api/v1/jurisdictions.json`, `/api/v1/providers.json`, `/api/v1/portal-status.json`, and `/api/v1/leaderboard.csv`.
+
+## Build & test locally
+
+```bash
+python3 scripts/score.py
+python3 scripts/build.py
+python3 -m unittest scripts/test_build.py
+```
+
+## Contributing
+
+Pull requests updating [`data/jurisdictions.json`](data/jurisdictions.json) or [`data/providers.json`](data/providers.json) with primary statutory or official provider pricing URLs are welcome. Countries without enacted omnibus privacy laws are explicitly tagged `no_comprehensive_law` (never guessed).
+
+## Attribution & License
+
+Open-source MIT project maintained by **[Vitko, Inc.](https://vitko.inc)** (makers of **[Porterly](https://porterly.ai)**).

@@ -1,0 +1,62 @@
+name: regbench.dev
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: regbench-site-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Score, build, and test
+        run: |
+          python3 scripts/score.py
+          python3 scripts/build.py
+          python3 -m unittest -v scripts/test_build.py
+
+      - uses: actions/setup-node@v4
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.REGBENCH_SITE_DEPLOY == 'true'
+        with:
+          node-version: 22
+
+      - name: Deploy to Cloudflare Pages
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.REGBENCH_SITE_DEPLOY == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 1f3d434bf8e14e81e0e1043a927bb894
+        run: |
+          set -euo pipefail
+          npx --yes wrangler@4 pages deploy out --project-name=regbench-site --branch=main
+          npx --yes wrangler@4 pages deploy redirect --project-name=regbench-redirect --branch=main
+
+      - name: Notify IndexNow
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.REGBENCH_SITE_DEPLOY == 'true'
+        run: |
+          python3 - <<'PY'
+          import json, re, urllib.request
+          key = "9d4b7c2e5f81a306e7c4128b5a09d3f1"
+          urls = re.findall(r"<loc>([^<]+)</loc>", open("out/sitemap.xml", encoding="utf-8").read())
+          payload = json.dumps({"host": "regbench.dev", "key": key, "keyLocation": f"https://regbench.dev/{key}.txt", "urlList": urls}).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=payload, headers={"Content-Type": "application/json; charset=utf-8"}, method="POST")
+          try:
+              with urllib.request.urlopen(req, timeout=15) as r:
+                  print(f"IndexNow submitted {len(urls)} URLs -> HTTP {r.status}")
+          except Exception as e:
+              print(f"::warning::IndexNow ping failed: {e}")
+          PY
