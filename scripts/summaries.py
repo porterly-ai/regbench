@@ -227,3 +227,43 @@ SHORT_FIELDS = {
         "TW": "Prompt individual notice. The proposed 72-hour regulator window is pending.",
     },
 }
+
+# Edited reading copy. The corresponding dataset wording is available under Sources.
+NOTE_SUMMARIES = {
+    "vat_billing": {
+        "BI": "Burundi applies 18% VAT to imported digital services. If the supplier has no local tax representative, the customer accounts for VAT and the supplier need not register directly. Paddle accepts buyers in Burundi but charges no tax at checkout.",
+        "LK": "Since July 2026, foreign sellers above the threshold pay 18% VAT on consumer sales and file quarterly through RAMIS. A local representative is optional. Sales to VAT-registered businesses are excluded. Merchant of record coverage is still uncertain.",
+        "LR": "Liberia raised GST to 13% in 2026. A 15% VAT with a USD 20,000 registration threshold starts in January 2027. Paddle accepts local buyers, but automatic tax remittance during the transition is uncertain.",
+        "MR": "The 2026 Finance Act introduced 16% VAT on digital sales to consumers. Businesses with a valid local tax ID account for VAT by reverse charge. Payment providers report transactions monthly, and noncompliance can lead to network blocking. Paddle accepts local buyers but does not remit this VAT automatically.",
+        "PS": "The standard VAT rate is 16%. Foreign software sellers lack a simplified registration portal. Stripe and PayPal lack native support, and sanctions screening creates additional constraints in Gaza. Payment coverage varies across the territory.",
+        "SL": "Foreign digital sellers register for 15% GST from the first taxable sale and file monthly. Businesses with valid GST numbers use reverse charge. Section 100 requires a written appointment of a representative with a local presence. A payment provider alone does not meet that requirement.",
+        "SY": "Syria uses selective consumption taxes and has no digital VAT portal for foreign sellers. After the US lifted broad sanctions in 2025, targeted sanctions and export controls remained. Banking restrictions still limit payments through Paddle and Stripe.",
+    },
+    "privacy_rep": {
+        "AL": "Article 25 of Law 124/2024 covers foreign sellers offering services to people in Albania or monitoring their activity. Controllers must appoint a local representative in writing and notify the commissioner. The controller retains primary liability.",
+        "AO": "Article 3 of Law 22/11 covers foreign controllers using processing resources in Angola. They need a local contact for filings. The data protection agency has fined companies for undeclared processing and unauthorized foreign hosting.",
+        "BN": "Brunei’s rules cover private organizations processing personal data in the country, even without a local office. Section 7 requires a data protection officer with public contact details. The role can be outsourced. A separate local representative is optional.",
+        "CF": "Law 24.001 requires covered foreign controllers to appoint a resident data protection officer to maintain records and act as local contact. The ministry and communications regulator oversee compliance while the independent authority is pending.",
+        "GM": "The Information Commission oversees Act 11 of 2025. It covers foreign controllers processing personal data of people in The Gambia. The research found no general requirement for a local representative.",
+        "GN": "Law L/2016/037/AN calls for foreign controllers to identify a local representative in filings. The dedicated authority has yet to open, so the filing process remains unclear. Serious violations can carry criminal penalties.",
+        "LR": "The August 2026 privacy law designates the Independent Information Commission as regulator. Implementing rules are pending during the transition. No general requirement for foreign software sellers to appoint a local representative is in operation.",
+        "PA": "Law 81 and Executive Decree 285 cover foreign software providers serving Panama. Neither requires a local representative.",
+        "PS": "Decree-Law 24/2026 took effect on November 26, 2026. Foreign businesses targeting Palestinian residents have until October 27, 2027 to comply. Enforcement is limited to areas governed by the Palestinian Authority.",
+        "RS": "Article 44 requires a local representative appointed in writing, including for covered EU companies. The representative serves as a contact and does not assume the controller’s liability. Self-service plans are available.",
+        "SO": "Law 005 of 2023 covers foreign controllers processing data about people in Somalia. Article 32 requires controllers of major importance to register and maintain a compliance contact. Payments to local intermediaries may also require sanctions screening.",
+        "SV": "Decree 144 covers foreign controllers processing data about Salvadoran residents. Since September 2026, only public entities must appoint a data protection officer. Foreign software sellers need a clear way to handle rights requests, but no separate local representative.",
+        "UG": "Section 1(b) covers foreign companies processing Ugandan citizens’ data. In July 2025, the regulator ordered Google to register and document transfer safeguards. Covered companies must register and name a data protection officer. A separate local representative is unnecessary.",
+        "ZA": "Section 3 of POPIA covers foreign companies using processing resources in South Africa beyond transit. It protects individuals and companies. Covered firms must register an information officer but need no separate local representative.",
+    },
+    "portals_filings": {
+        "IR": "US sanctions restrict registration and software delivery unless an applicable license covers the service. Iran also filters network traffic and periodically shuts down internet access.",
+        "RU": "Operators notify Roskomnadzor before processing. Secondary transfers to the US require a ten-business-day wait and the regulator can prohibit them. Enforcement measures include fines, search warnings, advertising restrictions and network blocking.",
+    },
+    "cloud_transfers": {
+        "GE": "EU and EEA hosting requires no permit. The US is outside Georgia’s adequacy list. Transfers based on contractual safeguards need prior permission from the State Audit Office. Informed written consent or contractual necessity can provide separate grounds.",
+        "MA": "Morocco recognizes the EEA, UK, Switzerland and Canada as adequate. US cloud transfers require prior authorization plus explicit consent or approved contractual safeguards. Law 09-08 has no general officer appointment or breach notification duty.",
+        "MK": "The 2025 amendment extended the notification procedure to NATO countries, including the US and UK. Other destinations outside the EU and EEA need an adequacy finding, standard contract clauses or binding corporate rules. The breach reporting window is 72 hours.",
+        "TG": "Article 28 requires an adequate destination and prior notice to the regulator for its opinion. Limited, occasional transfers elsewhere need explicit consent or a statutory exception. Law 2019-014 sets no fixed breach reporting period. Appointing a data protection officer is optional.",
+        "TN": "Transfers abroad require prior approval and an adequate destination under Law 2004-63. Unauthorized exports carry criminal penalties. Healthcare has specific officer requirements. Broader appointments and a 72-hour reporting deadline remain proposals.",
+    },
+}

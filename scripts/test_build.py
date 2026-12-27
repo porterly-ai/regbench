@@ -142,6 +142,31 @@ class TestRegBench(unittest.TestCase):
                         if isinstance(value, str) and len(value) > 145:
                             self.assertIn(html.escape(value), page, f"Missing original {key} in {code}")
 
+    def test_named_sources_preserve_destinations_and_annotations(self) -> None:
+        countries = json.loads((DATA / "jurisdictions.json").read_text(encoding="utf-8"))["jurisdictions"]
+        for country in countries:
+            code = country["code"]
+            with self.subTest(code=code):
+                page = (OUT / "countries" / code.lower() / "index.html").read_text(encoding="utf-8")
+                sources = page.split('<section class="sources">', 1)[1].split('<details', 1)[0]
+                expected = []
+                for source in country["primary_sources"]:
+                    link = re.search(r"https?://\S+", source)
+                    if not link:
+                        self.assertIn(html.escape(source), sources)
+                        continue
+                    expected.append(link.group())
+                    note = source.replace(link.group(), "").strip().removesuffix(" —").strip("()")
+                    if note:
+                        self.assertIn(html.escape(note), sources)
+                links = re.findall(r'<li><a href="([^"]+)"[^>]*><span>([^<]+)</span><small>([^<]+)', sources)
+                self.assertCountEqual([html.unescape(url) for url, _, _ in links], expected)
+                self.assertEqual(sources.count("<li>"), len(country["primary_sources"]))
+                for url, title, domain in links:
+                    self.assertNotIn("://", title)
+                    self.assertNotEqual(title, domain.strip(), f"Label needed for {url}")
+                    self.assertIn(domain.strip(), url)
+
     def test_local_theme_assets(self) -> None:
         for asset in ("theme.js", "world.svg", "fonts/Geist.woff2", "fonts/GeistMono.woff2", "fonts/OFL.txt"):
             self.assertTrue((OUT / "assets" / asset).is_file(), asset)

@@ -24,6 +24,29 @@ function matchesName(code, name, query) {
   return normalize(name).includes(query) || aliases[code]?.includes(query);
 }
 
+const toggleFilters = $('toggleFilters');
+toggleFilters.onclick = () => {
+  const open = toggleFilters.getAttribute('aria-expanded') === 'true';
+  toggleFilters.setAttribute('aria-expanded', String(!open));
+};
+$('filterOptions').addEventListener('keydown', event => {
+  if (event.key === 'Escape' && toggleFilters.offsetWidth) {
+    toggleFilters.setAttribute('aria-expanded', 'false');
+    toggleFilters.focus();
+  }
+});
+
+function describeFilters() {
+  const labels = fields.filter(key => $(key).value)
+    .map(key => $(key).selectedOptions[0].textContent.replace(/ \(\d+\)$/, ''));
+  if (tier) labels.push(tier);
+  if (sort !== 'rank' || !ascending) {
+    labels.push($('order').selectedOptions[0].textContent + (ascending ? ' ↑' : ' ↓'));
+  }
+  $('filterSummary').textContent = labels.join(' · ');
+  $('filterSummary').hidden = !labels.length;
+}
+
 function filter() {
   const query = normalize($('q').value.trim());
   const code = query === 'uk' ? 'GB' : query.toUpperCase();
@@ -55,6 +78,7 @@ function filter() {
   for (const button of tiers) button.setAttribute('aria-pressed', tier === button.dataset.tier);
   $('count').textContent = active.size;
   $('empty').hidden = active.size > 0;
+  describeFilters();
   $('clear').hidden = !query && !tier && fields.every(key => !$(key).value);
 }
 
@@ -87,6 +111,7 @@ function reorder(key) {
   }
   $('order').value = key;
   $('direction').textContent = ascending ? '↑' : '↓';
+  describeFilters();
   rows.sort((a,b) => {
     const x = value(a), y = value(b);
     const cmp = typeof x === 'number' ? x - y : x.localeCompare(y);

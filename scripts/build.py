@@ -11,9 +11,11 @@ from pathlib import Path
 from statistics import median
 
 if __package__:
-    from .summaries import LEADS, SHORT_FIELDS
+    from .sources import citations
+    from .summaries import LEADS, NOTE_SUMMARIES, SHORT_FIELDS
 else:
-    from summaries import LEADS, SHORT_FIELDS
+    from sources import citations
+    from summaries import LEADS, NOTE_SUMMARIES, SHORT_FIELDS
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -124,6 +126,7 @@ def icon(name: str) -> str:
         "minus": "M5 12h14",
         "close": "M6 6l12 12M6 18 18 6",
         "back": "M20 12H4m6 6-6-6 6-6",
+        "filters": "M3 7h4m4 0h10M3 17h10m4 0h4M7 5h4v4H7zM13 15h4v4h-4z",
         "sort": "M8 19V5M4 9l4-4 4 4m4-4v14m-4-4 4 4 4-4",
         "calendar": "M4 5h16v16H4zM8 3v4m8-4v4M4 10h16",
     }
@@ -353,7 +356,6 @@ def build_home(jdoc: dict, world_map: dict, provider_count: int) -> str:
 <a class="skip" href="#rankings">Skip to rankings</a>
 <section class="atlas" aria-label="Global friction map">
   <div class="overview">
-    <div class="meta edition">Open-source benchmark</div>
     <h1>SaaS launch <br>friction index</h1>
     <p>Compare tax, privacy, filing and cloud rules for SaaS companies selling abroad without a local entity.</p>
     <div class="numbers">
@@ -389,11 +391,15 @@ def build_home(jdoc: dict, world_map: dict, provider_count: int) -> str:
   </div>
   <div class="filters">
     <label class="search">{icon("search")}<input id="q" type="search" placeholder="Country or code" aria-label="Search by country or code" aria-keyshortcuts="/"><kbd>/</kbd></label>
-    <select id="region" aria-label="Region"><option value="">All regions</option>{options({region: region for region in regions})}</select>
-    <select id="verdict" aria-label="Launch verdict"><option value="">All verdicts</option>{options(verdict_options)}</select>
-    <select id="maturity" aria-label="Regulatory maturity"><option value="">Law status</option>{options(MATURITY_LABEL)}</select>
-    <select id="order" aria-label="Sort rankings">{options(headings | {"rank": "Rank"})}</select>
-    <button id="direction" class="btn" aria-label="Reverse order">↑</button>
+    <button type="button" class="btn" id="toggleFilters" aria-expanded="false" aria-controls="filterOptions">{icon("filters")} Filter &amp; sort</button>
+    <div id="filterOptions">
+      <select id="region" aria-label="Region"><option value="">All regions</option>{options({region: region for region in regions})}</select>
+      <select id="verdict" aria-label="Launch verdict"><option value="">All verdicts</option>{options(verdict_options)}</select>
+      <select id="maturity" aria-label="Regulatory maturity"><option value="">Law status</option>{options(MATURITY_LABEL)}</select>
+      <select id="order" aria-label="Sort rankings">{options(headings | {"rank": "Rank"})}</select>
+      <button id="direction" class="btn" aria-label="Reverse order">↑</button>
+    </div>
+    <span id="filterSummary" hidden></span>
     <button id="clear" hidden>Reset filters</button>
   </div>
   <div class="panel rankings">
@@ -489,6 +495,23 @@ def locator(c: dict, world: dict) -> str:
     )
 
 
+def source_list(sources: list[str]) -> str:
+    groups = []
+    for heading, entries in citations(sources).items():
+        items = []
+        for url, title, domain, note in entries:
+            label = e(title)
+            if url:
+                label = (
+                    f'<a href="{e(url)}" target="_blank" rel="noopener noreferrer">'
+                    f'<span>{label}</span><small>{e(domain)} {icon("external")}</small></a>'
+                )
+            annotation = f'<p>{e(note)}</p>' if note else ""
+            items.append(f"<li>{label}{annotation}</li>")
+        groups.append(f'<div><h3>{heading}</h3><ul>{"".join(items)}</ul></div>')
+    return "".join(groups)
+
+
 def build_country_page(c: dict, providers: list[dict], world: dict, medians: dict, total_count: int) -> str:
     code = c["code"]
     s = c["score"]
@@ -506,10 +529,18 @@ def build_country_page(c: dict, providers: list[dict], world: dict, medians: dic
             provider_link(p), pill(st, st_label), starting_price(p), *services(p),
         ])
     if not prov_rows:
-        prov_table = '<p class="notice">No benchmarked provider lists live or advisory coverage here.</p>'
+        coverage = (
+            '<p class="coverageNote">No live or advisory coverage among the <a href="/providers/">'
+            f'{len(providers)} providers reviewed</a>.</p>'
+        )
     else:
         prov_table = responsive_table(
             ["Provider", "Status", "Starting price", "Portal filings", "DPO", "API / MCP"], prov_rows
+        )
+
+        coverage = (
+            '<section><div class="row"><h2>Provider availability</h2>'
+            f'<a href="/providers/">All providers →</a></div>{prov_table}</section>'
         )
 
     deep_guide = PORTERLY_GUIDES.get(code)
@@ -532,11 +563,6 @@ def build_country_page(c: dict, providers: list[dict], world: dict, medians: dic
     scope = ""
     if pr.get("local_rep_threshold"):
         scope = f'<dt>When it applies</dt><dd>{field_summary(code, "local_rep_threshold", pr["local_rep_threshold"])}</dd>'
-    sources_html = "".join(
-        f'<li>{f"<a href=\"{e(src)}\" target=\"_blank\" rel=\"noopener noreferrer\">{e(src)}</a>" if str(src).startswith("http") else e(src)}</li>'
-        for src in (c.get("primary_sources") or [])
-    )
-
     lead = LEADS.get(code, c["status_2026"])
     context = ""
     if code == "EU":
@@ -545,10 +571,21 @@ def build_country_page(c: dict, providers: list[dict], world: dict, medians: dic
             f'<p>This baseline covers EU-wide rules. National requirements can vary.</p>'
             f'<p>{", ".join(EU_MEMBERS.values())}</p></details>'
         )
+    original_notes = []
     if lead != c["status_2026"]:
-        context += (
-            '<details class="context"><summary>2026 regulatory notes</summary>'
-            f'<p>{e(c["status_2026"])}</p></details>'
+        original_notes.append(f'<p>{e(c["status_2026"])}</p>')
+    notes = {}
+    for key, label in (("vat_billing", "Billing and tax"), ("privacy_rep", "Privacy"),
+                       ("portals_filings", "Filings"), ("cloud_transfers", "Cloud transfers")):
+        raw_note = c[key]["notes"]
+        notes[key] = NOTE_SUMMARIES[key].get(code, raw_note)
+        if notes[key] != raw_note:
+            original_notes.append(f'<p><strong>{label}</strong>{e(raw_note)}</p>')
+    original = ""
+    if original_notes:
+        original = (
+            '<details class="context"><summary>Original research notes (2026)</summary>'
+            f'{"".join(original_notes)}</details>'
         )
 
     body = f"""
@@ -571,58 +608,56 @@ def build_country_page(c: dict, providers: list[dict], world: dict, medians: dic
 <div class="row"><h2>Score breakdown</h2><a href="/methodology/">Scoring rules →</a></div>
 <div class="grid2">
   <div class="card" id="tax">
-    <h3><span>01</span> Billing &amp; digital tax</h3>
+    <h3>Billing &amp; digital tax</h3>
     <dl class="kv">
       <dt>Digital VAT / GST</dt><dd>{field_summary(code, "digital_vat_rate", vb["digital_vat_rate"])}</dd>
       <dt>Threshold</dt><dd>{field_summary(code, "non_resident_threshold", vb["non_resident_threshold"])}</dd>
       <dt>B2B reverse charge</dt><dd>{"Yes" if vb["b2b_reverse_charge"] else "No / Conditional"}</dd>
-      <dt>Local fiscal rep</dt><dd>{"Required (direct)" if vb["fiscal_rep_required"] else "Not required"}</dd>
-      <dt>MoR tax coverage</dt><dd>{"Yes" if vb["mor_handles_cleanly"] else "No / Partial"}</dd>
+      <dt>Local tax representative</dt><dd>{"Required for direct sales" if vb["fiscal_rep_required"] else "Not required"}</dd>
+      <dt>Merchant of record</dt><dd>{"Handles tax" if vb["mor_handles_cleanly"] else "Limited or no tax coverage"}</dd>
     </dl>
-    <details><summary>Details and exceptions</summary><p>{e(vb["notes"])}</p></details>
+    <details><summary>Tax collection and exemptions</summary><p>{e(notes["vat_billing"])}</p></details>
   </div>
   <div class="card" id="rep">
-    <h3><span>02</span> Privacy &amp; local representation</h3>
+    <h3>Privacy &amp; local representation</h3>
     <dl class="kv">
       <dt>Statute</dt><dd>{field_summary(code, "statute", pr["statute"])}</dd>
       <dt>Regulator</dt><dd>{regulator}</dd>
-      <dt>Local rep rule</dt><dd>{e(human(pr["local_rep_required"]))}</dd>
+      <dt>Local representative</dt><dd>{e(human(pr["local_rep_required"]))}</dd>
       {scope}
-      <dt>Unlimited rep liability</dt><dd>{"Yes" if pr["unlimited_rep_liability"] else "No"}</dd>
-      <dt>Self-service</dt><dd>{e(human(pr["self_serve_rep_available"]))}</dd>
+      <dt>Unlimited representative liability</dt><dd>{"Yes" if pr["unlimited_rep_liability"] else "No"}</dd>
+      <dt>Self-service options</dt><dd>{e(human(pr["self_serve_rep_available"]))}</dd>
     </dl>
-    <details><summary>Details and exceptions</summary><p>{e(pr["notes"])}</p></details>
+    <details><summary>Who needs a representative</summary><p>{e(notes["privacy_rep"])}</p></details>
   </div>
   <div class="card" id="portals">
-    <h3><span>03</span> Government portals &amp; filings</h3>
+    <h3>Government portals &amp; filings</h3>
     <dl class="kv">
       <dt>Mandatory registration</dt><dd>{"Yes" if pf["mandatory_registration"] else "No"}</dd>
       <dt>Local ID or attestation</dt><dd>{"Yes" if pf["local_id_or_attestation_wall"] else "No"}</dd>
-      <dt>Pre-approval / dossier</dt><dd>{"Yes" if pf["pre_approval_license_or_dossier"] else "No"}</dd>
+      <dt>Prior approval or dossier</dt><dd>{"Yes" if pf["pre_approval_license_or_dossier"] else "No"}</dd>
       <dt>ISP blocking risk</dt><dd>{"Yes" if pf["isp_blocking_risk"] else "No"}</dd>
       <dt>Filing timeline</dt><dd>{field_summary(code, "filing_clock_or_sla", pf["filing_clock_or_sla"])}</dd>
     </dl>
-    <details><summary>Details and exceptions</summary><p>{e(pf["notes"])}</p></details>
+    <details><summary>Registration and filing rules</summary><p>{e(notes["portals_filings"])}</p></details>
   </div>
   <div class="card" id="cloud">
-    <h3><span>04</span> Cloud hosting &amp; transfers</h3>
+    <h3>Cloud hosting &amp; transfers</h3>
     <dl class="kv">
       <dt>US/EU cloud hosting</dt><dd>{e(human(ct["us_eu_cloud_allowed"]))}</dd>
       <dt>Overseas storage permit</dt><dd>{"Required" if ct["overseas_storage_permit_required"] else "Not required"}</dd>
       <dt>Breach notice</dt><dd>{field_summary(code, "breach_notice_window", ct["breach_notice_window"])}</dd>
-      <dt>DPO requirement</dt><dd>{e(human(ct["dpo_required"]))}</dd>
+      <dt>Data protection officer</dt><dd>{e(human(ct["dpo_required"]))}</dd>
     </dl>
-    <details><summary>Details and exceptions</summary><p>{e(ct["notes"])}</p></details>
+    <details><summary>Transfers and breach reporting</summary><p>{e(notes["cloud_transfers"])}</p></details>
   </div>
 </div>
 
-<section>
-  <div class="row"><h2>Provider availability</h2><a href="/providers/">All providers →</a></div>
-  {prov_table}
-</section>
-<section class="card sources">
+{coverage}
+<section class="sources">
   <h2>Sources</h2>
-  <ul>{sources_html}</ul>
+  {source_list(c.get("primary_sources") or [])}
+  {original}
   {guide_callout}
 </section>
 """
@@ -633,7 +668,7 @@ def build_country_page(c: dict, providers: list[dict], world: dict, medians: dic
             "@type": "WebPage",
             "name": f"{c['name']} Foreign SaaS Launch & Privacy Compliance Benchmark (2026)",
             "url": f"{ORIGIN}/countries/{code.lower()}/",
-            "description": f"{c['name']} scores {s['total']}/100 ({s['tier']}) on the RegBench Foreign SaaS Launch Friction Index. {c['status_2026']}.",
+            "description": f"{c['name']} scores {s['total']}/100 ({s['tier']}) on the RegBench Foreign SaaS Launch Friction Index. {lead}",
         },
         {
             "@context": "https://schema.org",
