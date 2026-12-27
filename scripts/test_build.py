@@ -168,7 +168,8 @@ class TestRegBench(unittest.TestCase):
                     self.assertIn(domain.strip(), url)
 
     def test_local_theme_assets(self) -> None:
-        for asset in ("theme.js", "world.svg", "fonts/Geist.woff2", "fonts/GeistMono.woff2", "fonts/OFL.txt"):
+        for asset in ("theme.js", "world.svg", "fonts/Geist.woff2", "fonts/GeistMono.woff2", "fonts/OFL.txt",
+                      "fonts/SpaceGrotesk.woff2", "fonts/SpaceGrotesk-OFL.txt"):
             self.assertTrue((OUT / "assets" / asset).is_file(), asset)
         self.assertIn("font-src 'self'", (OUT / "_headers").read_text(encoding="utf-8"))
         for page in OUT.rglob("*.html"):

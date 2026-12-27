@@ -177,6 +177,7 @@ def shell(title: str, desc: str, canonical_path: str, current: str, body: str, j
 <meta name="twitter:description" content="{e(desc)}">
 <title>{e(title)} | RegBench</title>
 <link rel="icon" type="image/svg+xml" href="/assets/mark.svg">
+<link rel="preload" as="font" href="/assets/fonts/SpaceGrotesk.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="font" href="/assets/fonts/Geist.woff2" type="font/woff2" crossorigin>
 <script src="/assets/theme.js"></script>
 <link rel="stylesheet" href="/assets/site.css">
