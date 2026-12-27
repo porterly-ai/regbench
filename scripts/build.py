@@ -36,10 +36,15 @@ PORTERLY_GUIDES = {
     "GH": "https://porterly.ai/guides/africa-privacy-registrations-rwanda-kenya-ghana/",
 }
 
-EU_CODES = {
-    "AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE",
-    "IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE",
+EU_MEMBERS = {
+    "AT": "Austria", "BE": "Belgium", "BG": "Bulgaria", "HR": "Croatia", "CY": "Cyprus",
+    "CZ": "Czechia", "DK": "Denmark", "EE": "Estonia", "FI": "Finland", "FR": "France",
+    "DE": "Germany", "GR": "Greece", "HU": "Hungary", "IE": "Ireland", "IT": "Italy",
+    "LV": "Latvia", "LT": "Lithuania", "LU": "Luxembourg", "MT": "Malta", "NL": "Netherlands",
+    "PL": "Poland", "PT": "Portugal", "RO": "Romania", "SK": "Slovakia", "SI": "Slovenia",
+    "ES": "Spain", "SE": "Sweden",
 }
+EU_CODES = EU_MEMBERS.keys()
 
 VERDICT_LABEL = {
     "green_mor": "MoR-Ready",
@@ -62,7 +67,7 @@ ENUM_LABEL = {
     "none": "None",
     "read_only_mcp": "Read-only MCP",
     "mandatory": "Mandatory",
-    "threshold": "High threshold only",
+    "threshold": "Conditional",
     "live": "Live",
     "strict_localization": "Strict localization",
     "with_safeguards_or_sccs": "Allowed with SCCs / safeguards",
@@ -299,12 +304,13 @@ def build_home(jdoc: dict, world_map: dict, provider_count: int) -> str:
             f'<td class="metric" data-label="{label}">{s[key]}<small>/{maximum}</small></td>'
             for key, (label, maximum) in PILLARS.items()
         )
+        member_match = '<small id="memberMatch" hidden></small>' if code == "EU" else ""
         rows.append(
             f'<tr data-code="{code}" data-region="{e(c["region"])}" data-tier="{s["tier"]}" '
             f'data-verdict="{ver}" data-maturity="{mat}" data-rank="{c["rank"]}">'
             f'<td class="check"><input type="checkbox" value="{code}" aria-label="Compare {name}"></td>'
             f'<td class="rank">{c["rank"]:02}</td>'
-            f'<th scope="row"><a href="/countries/{code.lower()}/">{name}<span class="cc">{code}</span></a></th>'
+            f'<th scope="row"><a href="/countries/{code.lower()}/">{name}<span class="cc">{code}</span></a>{member_match}</th>'
             f'<td class="region">{e(c["region"])}</td>'
             f'<td class="score"><div>{s["total"]}{bar(s["total"], 100, s["tier"])}</div></td>'
             f'{metrics}<td class="verdict">{pill(ver, VERDICT_LABEL[ver])}</td>'
@@ -341,8 +347,10 @@ def build_home(jdoc: dict, world_map: dict, provider_count: int) -> str:
         for c in jurisdictions
     }
 
+    compact_compare["EU"]["members"] = EU_MEMBERS
     compare_data = json.dumps(compact_compare, ensure_ascii=False).replace("<", "\\u003c")
     body = f"""
+<a class="skip" href="#rankings">Skip to rankings</a>
 <section class="atlas" aria-label="Global friction map">
   <div class="overview">
     <div class="meta edition">Open-source benchmark</div>
@@ -380,7 +388,7 @@ def build_home(jdoc: dict, world_map: dict, provider_count: int) -> str:
     <a class="btn" href="/api/v1/leaderboard.csv" download>{icon("download")} Download CSV</a>
   </div>
   <div class="filters">
-    <label class="search">{icon("search")}<input id="q" type="search" placeholder="Search jurisdictions" aria-label="Search jurisdictions" aria-keyshortcuts="/"><kbd>/</kbd></label>
+    <label class="search">{icon("search")}<input id="q" type="search" placeholder="Country or code" aria-label="Search by country or code" aria-keyshortcuts="/"><kbd>/</kbd></label>
     <select id="region" aria-label="Region"><option value="">All regions</option>{options({region: region for region in regions})}</select>
     <select id="verdict" aria-label="Launch verdict"><option value="">All verdicts</option>{options(verdict_options)}</select>
     <select id="maturity" aria-label="Regulatory maturity"><option value="">Law status</option>{options(MATURITY_LABEL)}</select>
@@ -529,6 +537,20 @@ def build_country_page(c: dict, providers: list[dict], world: dict, medians: dic
         for src in (c.get("primary_sources") or [])
     )
 
+    lead = LEADS.get(code, c["status_2026"])
+    context = ""
+    if code == "EU":
+        context = (
+            f'<details class="context"><summary>{len(EU_MEMBERS)} countries share this score</summary>'
+            f'<p>This baseline covers EU-wide rules. National requirements can vary.</p>'
+            f'<p>{", ".join(EU_MEMBERS.values())}</p></details>'
+        )
+    if lead != c["status_2026"]:
+        context += (
+            '<details class="context"><summary>2026 regulatory notes</summary>'
+            f'<p>{e(c["status_2026"])}</p></details>'
+        )
+
     body = f"""
 <a class="back" href="/#rankings">{icon("back")} Country index</a>
 <div class="country">
@@ -536,7 +558,7 @@ def build_country_page(c: dict, providers: list[dict], world: dict, medians: dic
     <div class="meta">{code} &nbsp; / &nbsp; {e(c["region"])} &nbsp; / &nbsp; Rank {c["rank"]} of {total_count}</div>
     <h1>{e(c["name"])}</h1>
     <div class="tags">{pill(ver, VERDICT_LABEL[ver])}{pill(mat, MATURITY_LABEL[mat])}</div>
-    <p class="status">{e(LEADS.get(code, c["status_2026"]))}</p>
+    <p class="status">{e(lead)}</p>
   </div>
   {locator(c, world)}
   <div class="total {s["tier"]}">
@@ -544,7 +566,7 @@ def build_country_page(c: dict, providers: list[dict], world: dict, medians: dic
     {pill(s["tier"], s["tier"])}
   </div>
 </div>
-<details class="context"><summary>2026 regulatory notes</summary><p>{e(c["status_2026"])}</p></details>
+{context}
 <div class="kpis panel">{kpis}</div>
 <div class="row"><h2>Score breakdown</h2><a href="/methodology/">Scoring rules →</a></div>
 <div class="grid2">
@@ -782,7 +804,7 @@ def build_methodology_page(portal_doc: dict, total_count: int) -> str:
   <div class="card">
     <h3>Privacy representative <span>25 pts</span></h3>
     <dl>
-      <dt>Mandatory, draft or partial, or high-threshold rule</dt><dd>+11 / 6 / 4</dd>
+      <dt>Mandatory, draft or partial, or conditional rule</dt><dd>+11 / 6 / 4</dd>
       <dt>Unlimited representative liability</dt><dd>+5</dd>
       <dt>No provider, high-cost or quote-only options, or self-service</dt><dd>+9 / 6 / 0</dd>
     </dl>
@@ -947,6 +969,7 @@ def build() -> None:
         f"## Machine-readable exports\n"
         f"- Jurisdictions JSON ({jdoc['jurisdiction_count']} jurisdictions): {ORIGIN}/api/v1/jurisdictions.json\n"
         f"- Providers JSON (10 privacy rep + 4 MoR providers): {ORIGIN}/api/v1/providers.json\n"
+        f"- Portal status JSON: {ORIGIN}/api/v1/portal-status.json\n"
         f"- Leaderboard CSV: {ORIGIN}/api/v1/leaderboard.csv\n"
         f"- Source repository (MIT): https://github.com/porterly-ai/regbench\n",
         encoding="utf-8",

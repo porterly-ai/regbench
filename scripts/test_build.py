@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Offline integrity & build checks for regbench.dev."""
 
+import csv
 import html
 import json
 import re
@@ -71,6 +72,39 @@ class TestRegBench(unittest.TestCase):
                 self.assertIn(country["regulatory_maturity"], profile)
                 self.assertIn(f'<b>{country["score"]["total"]}<small> / 100', profile)
 
+    def test_coverage_across_map_search_and_exports(self) -> None:
+        data = json.loads((DATA / "jurisdictions.json").read_text(encoding="utf-8"))
+        countries = data["jurisdictions"]
+        codes = [c["code"] for c in countries]
+        world = json.loads((DATA / "world_map.json").read_text(encoding="utf-8"))
+        self.assertEqual(set(codes), set(world["jurisdictions"]) | set(world["pins"]))
+        home = (OUT / "index.html").read_text(encoding="utf-8")
+        self.assertEqual(re.findall(r'<tr data-code="([A-Z]{2})"', home), codes)
+        records = json.loads(home.split('id="data">', 1)[1].split('</script>', 1)[0])
+        self.assertEqual(set(records), set(codes))
+        members = records["EU"]["members"]
+        self.assertEqual(len(members), 27)
+        self.assertTrue(set(members).isdisjoint(codes))
+        self.assertEqual(len(codes) - 1 + len(members), data["countries_represented"])
+        eu = (OUT / "countries/eu/index.html").read_text(encoding="utf-8")
+        for name in members.values():
+            self.assertIn(name, eu)
+
+        api = OUT / "api/v1"
+        self.assertEqual(json.loads((api / "jurisdictions.json").read_text(encoding="utf-8")), data)
+        with (api / "leaderboard.csv").open(encoding="utf-8", newline="") as stream:
+            rows = list(csv.DictReader(stream))
+        self.assertEqual([row["code"] for row in rows], codes)
+        sitemap = (OUT / "sitemap.xml").read_text(encoding="utf-8")
+        for rank, (country, row) in enumerate(zip(countries, rows), 1):
+            code = country["code"]
+            with self.subTest(code=code):
+                self.assertIn(f"/countries/{code.lower()}/</loc>", sitemap)
+                self.assertEqual(records[code]["score"], country["score"])
+                self.assertEqual(records[code]["rank"], rank)
+                self.assertEqual(int(row["rank"]), rank)
+                self.assertEqual(int(row["total_score"]), country["score"]["total"])
+
     def test_provider_disclosure_and_monitor(self) -> None:
         providers = (OUT / "providers/index.html").read_text(encoding="utf-8")
         rows = providers.split("<tbody>", 1)[1].split("</tbody>", 1)[0].split("</tr>")[:-1]
@@ -95,6 +129,9 @@ class TestRegBench(unittest.TestCase):
             with self.subTest(code=code):
                 page = (OUT / "countries" / code.lower() / "index.html").read_text(encoding="utf-8")
                 self.assertIn(html.escape(country["status_2026"]), page)
+                lead = re.search(r'<p class="status">(.+?)</p>', page)
+                self.assertIsNotNone(lead)
+                self.assertNotEqual(lead.group(1), html.escape(country["status_2026"]))
                 self.assertIn('/assets/world.svg#land', page)
                 labels = re.findall(r'<span class="reference">Median ([0-9.]+)</span>', page)
                 self.assertEqual(list(map(float, labels)), expected)

@@ -171,6 +171,7 @@ th a:hover,td strong a:hover{color:var(--blue)}
 .metric small,.score small{color:var(--dim);font-size:.8rem}
 #index th a,.score div,[data-sort] button{display:flex;align-items:center;gap:10px}
 #index th a{font-size:.97rem;letter-spacing:-.016em}
+#memberMatch{color:var(--dim);font-weight:450}
 [data-sort] button{gap:5px;white-space:nowrap}
 [data-sort] svg{width:13px;color:#7c889f}
 [data-sort] button:hover,th:is([aria-sort=ascending],[aria-sort=descending]){color:var(--blue)}
@@ -384,7 +385,7 @@ section>h2{margin-bottom:18px}
  .credit{bottom:3px}
  .filters .search{flex-basis:100%}
  .grid2{grid-template-columns:1fr}
- #index tbody tr{grid-template-columns:22px 24px 1fr 1fr 1fr 1fr;gap:10px}
+ #index tbody tr{grid-template-columns:22px 30px 1fr 1fr 1fr 1fr;gap:10px}
  #index th{grid-column:3/6}
  #index .region{grid-area:2/3/3/4}
  #index .score{grid-column:6;grid-row:1}
@@ -492,8 +493,8 @@ section>h2{margin-bottom:18px}
  #index tbody tr{grid-template-columns:repeat(4,minmax(0,1fr));padding:15px 12px;gap:10px 6px;position:relative}
  #index .check{position:absolute;top:14px;left:12px}
  #index .check input{width:18px;height:18px}
- #index .rank{position:absolute;top:20px;left:40px;font-size:.8rem}
- #index th{grid-column:1/4;padding-left:54px}
+ #index .rank{position:absolute;top:17px;left:40px;font-size:.8rem}
+ #index th{grid-column:1/4;padding-left:62px}
  #index .cc{display:none}
  #index .score{grid-area:1/4}
  #index .region{grid-area:2/1;font-size:.8rem}

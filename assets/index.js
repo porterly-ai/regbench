@@ -13,17 +13,36 @@ let sort = 'rank';
 let ascending = true;
 
 function normalize(text) {
-  return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’'. -]/g, '');
+}
+
+const aliases = { AE: 'uae', CD: 'drc', CI: 'ivorycoast', CZ: 'czechrepublic',
+  MM: 'burma', TL: 'easttimor', TR: 'turkey', US: 'usa' };
+const members = records.EU.members;
+
+function matchesName(code, name, query) {
+  return normalize(name).includes(query) || aliases[code]?.includes(query);
 }
 
 function filter() {
   const query = normalize($('q').value.trim());
+  const code = query === 'uk' ? 'GB' : query.toUpperCase();
+  const byCode = Object.hasOwn(records, code) || Object.hasOwn(members, code);
+  const memberNames = query ? Object.entries(members)
+    .filter(([key, name]) => byCode ? key === code : matchesName(key, name, query))
+    .map(([, name]) => name) : [];
+  const label = $('memberMatch');
+  label.hidden = !memberNames.length;
+  label.textContent = memberNames.length === 1
+    ? memberNames[0] + ' · Shared EU score'
+    : memberNames.length + ' matching EU countries';
   const active = new Set();
   for (const row of rows) {
     const d = row.dataset;
     const matches = (!tier || d.tier === tier) &&
       fields.every(key => !$(key).value || $(key).value === d[key]) &&
-      (normalize(records[d.code].name).includes(query) || d.code.toLowerCase() === query);
+      ((d.code === 'EU' && memberNames.length > 0) ||
+        (byCode ? d.code === code : matchesName(d.code, records[d.code].name, query)));
     row.hidden = !matches;
     if (matches) active.add(d.code);
   }
