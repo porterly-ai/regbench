@@ -106,9 +106,11 @@ class TestRegBench(unittest.TestCase):
                 self.assertEqual(int(row["total_score"]), country["score"]["total"])
 
     def test_provider_disclosure_and_monitor(self) -> None:
+        pdoc = json.loads((DATA / "providers.json").read_text(encoding="utf-8"))
         providers = (OUT / "providers/index.html").read_text(encoding="utf-8")
         rows = providers.split("<tbody>", 1)[1].split("</tbody>", 1)[0].split("</tr>")[:-1]
-        self.assertEqual(len(rows), 10)
+        self.assertEqual(len(rows), len(pdoc["providers"]))
+        self.assertGreaterEqual(len(rows), 20)
         porterly, = [row for row in rows if ">Porterly<" in row]
         self.assertIn(">Waitlist<", porterly)
         self.assertIn('data-label="Live countries">0<', porterly)
@@ -119,6 +121,30 @@ class TestRegBench(unittest.TestCase):
         self.assertIn(snapshot["checked_at"], monitor)
         for probe in snapshot["probes"]:
             self.assertIn(f'href="/countries/{probe["code"].lower()}/"', monitor)
+
+    def test_country_specific_provider_pricing(self) -> None:
+        eg = (OUT / "countries/eg/index.html").read_text(encoding="utf-8")
+        self.assertIn("Quote only", eg)
+        self.assertNotIn("€420/yr", eg)
+
+        th = (OUT / "countries/th/index.html").read_text(encoding="utf-8")
+        self.assertIn("£333/mo", th)
+        self.assertNotIn("£1,200/yr", th)
+        self.assertNotIn("€420/yr", th)
+
+        sg = (OUT / "countries/sg/index.html").read_text(encoding="utf-8")
+        self.assertIn("S$3,000/yr", sg)
+        self.assertIn("Quote only", sg)
+        self.assertNotIn("£99/mo", sg)
+        self.assertNotIn("£999/yr", sg)
+
+        tr = (OUT / "countries/tr/index.html").read_text(encoding="utf-8")
+        self.assertIn("€2,000 setup", tr)
+        self.assertIn("$1,500/yr", tr)
+
+        gb = (OUT / "countries/gb/index.html").read_text(encoding="utf-8")
+        self.assertIn("€550/yr", gb)
+        self.assertIn("£120/yr", gb)
 
     def test_profile_summaries_preserve_source_fields(self) -> None:
         data = json.loads((DATA / "jurisdictions.json").read_text(encoding="utf-8"))

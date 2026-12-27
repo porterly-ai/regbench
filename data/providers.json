@@ -9,7 +9,7 @@
       "model": "self_serve",
       "pricing_transparent": true,
       "starting_price_usd_approx": 455,
-      "starting_price_display": "€420/yr (€35/mo annual; Türkiye KVKK + €2,000 setup)",
+      "starting_price_display": "€420/yr (EU/UK/CH; TR €420/yr + €2,000 setup; CN/KR/TH waitlist)",
       "handles_portal_filings": "partial",
       "dpo_available": false,
       "api_or_mcp": "none",
@@ -60,7 +60,16 @@
         "https://prighter.com/privacy-representation/korea-pipa",
         "https://prighter.com/privacy-representation/pipl",
         "https://prighter.com/privacy-representation/thai-pdpa"
-      ]
+      ],
+      "country_pricing": {
+        "EU": "€420/yr (€35/mo billed annually; Growth <10 emp; €0 setup)",
+        "GB": "€420/yr (€35/mo billed annually; Growth <10 emp; €0 setup)",
+        "CH": "€420/yr (€35/mo billed annually; Growth <10 emp; €0 setup)",
+        "TR": "€420/yr + €2,000 setup (€2,420 Year 1; includes VERBIS)",
+        "CN": "Planned waitlist (no published price)",
+        "KR": "Planned waitlist (no published price)",
+        "TH": "Planned waitlist (no published price)"
+      }
     },
     {
       "id": "datarep",
@@ -70,7 +79,7 @@
       "model": "self_serve",
       "pricing_transparent": true,
       "starting_price_usd_approx": 162,
-      "starting_price_display": "€150/yr",
+      "starting_price_display": "€150/yr (EU/EEA/CH; UK standalone £120/yr)",
       "handles_portal_filings": "address_only",
       "dpo_available": false,
       "api_or_mcp": "none",
@@ -114,7 +123,14 @@
         "https://www.datarep.com/",
         "https://www.datarep.com/shop/",
         "https://www.datarep.uk"
-      ]
+      ],
+      "country_pricing": {
+        "EU": "€150/yr (Small company, ≤1,000 non-sensitive data subjects)",
+        "IS": "€150/yr (included in EU/EEA package)",
+        "NO": "€150/yr (included in EU/EEA package)",
+        "GB": "£120/yr standalone (datarep.uk; or included in €150/yr EU/EEA+UK package)",
+        "CH": "€150/yr standalone (€100/yr bundled with EU)"
+      }
     },
     {
       "id": "edpo",
@@ -124,7 +140,7 @@
       "model": "self_serve",
       "pricing_transparent": true,
       "starting_price_usd_approx": 1170,
-      "starting_price_display": "€1,080/yr (Monaco) / £1,080/yr (UK) / €1,920/yr (EU GDPR)",
+      "starting_price_display": "€1,080/yr (MC) / £1,080/yr (UK) / CHF 1,740/yr (CH) / €1,920/yr (EU/EEA)",
       "handles_portal_filings": "address_only",
       "dpo_available": false,
       "api_or_mcp": "none",
@@ -169,7 +185,16 @@
       "sources": [
         "https://edpo.com/llms.txt",
         "https://edpo.com/data-protection-representative-price/"
-      ]
+      ],
+      "country_pricing": {
+        "EU": "€1,920/yr (Small, ≤50 employees)",
+        "IS": "€1,920/yr (included in EU/EEA GDPR rep)",
+        "LI": "€1,920/yr (included in EU/EEA GDPR rep)",
+        "NO": "€1,920/yr (included in EU/EEA GDPR rep)",
+        "GB": "£1,080/yr (Small, ≤50 employees)",
+        "CH": "CHF 1,740/yr (Small, ≤50 employees)",
+        "MC": "€1,080/yr (Small, ≤50 employees)"
+      }
     },
     {
       "id": "kooru",
@@ -179,7 +204,7 @@
       "model": "self_serve",
       "pricing_transparent": true,
       "starting_price_usd_approx": 4190,
-      "starting_price_display": "$4,190/yr (PDPA Rep + DPO; ETDA Coordinator $890/yr)",
+      "starting_price_display": "$4,190/yr (TH PDPA Rep + DPO; ETDA Coordinator $890/yr)",
       "handles_portal_filings": "yes",
       "dpo_available": true,
       "api_or_mcp": "none",
@@ -192,7 +217,10 @@
       "sources": [
         "https://rep.kooru.com/",
         "https://rep.kooru.com/llms.txt"
-      ]
+      ],
+      "country_pricing": {
+        "TH": "$4,190/yr (PDPA Rep + Thai lawyer DPO, 1–49 emp; ETDA Coordinator $890/yr flat)"
+      }
     },
     {
       "id": "formiti",
@@ -202,7 +230,7 @@
       "model": "sales_quote",
       "pricing_transparent": true,
       "starting_price_usd_approx": 1525,
-      "starting_price_display": "£1,200/yr (EU or UK rep; £2,040/yr bundle; CH/TH quote)",
+      "starting_price_display": "£1,200/yr (EU/UK; £2,040/yr bundle; CH from £1,200/yr & TH from £333/mo via calculator)",
       "handles_portal_filings": "partial",
       "dpo_available": true,
       "api_or_mcp": "none",
@@ -253,7 +281,18 @@
         "https://formiti.com/swiss-fadp-representative-service/",
         "https://formiti.com/services-thailand-pdpa-compliance-services/",
         "https://formiti.com/formiti-global-presence-2026/"
-      ]
+      ],
+      "country_pricing": {
+        "EU": "£1,200/yr (fixed annual; £2,040/yr EU+UK bundle)",
+        "GB": "£1,200/yr (fixed annual; £2,040/yr EU+UK bundle)",
+        "CH": "From £1,200/yr (email-gated calculator; 1–100 emp, 1 entity)",
+        "TH": "From £333/mo (£3,996/yr; email-gated calculator; 1–100 emp, 1 entity)",
+        "IN": "Quote only (advisory)",
+        "US": "Quote only (advisory)",
+        "CN": "Quote only (advisory)",
+        "BR": "Quote only (advisory)",
+        "SG": "Quote only (advisory)"
+      }
     },
     {
       "id": "engage_compliance",
@@ -263,7 +302,7 @@
       "model": "self_serve",
       "pricing_transparent": true,
       "starting_price_usd_approx": 455,
-      "starting_price_display": "€420/yr (EU GDPR; CH €790/yr; non-EU partner quotes)",
+      "starting_price_display": "€420/yr (EU) / €550/yr (UK) / €790/yr (CH); non-EU partner quotes",
       "handles_portal_filings": "partial",
       "dpo_available": true,
       "api_or_mcp": "none",
@@ -325,7 +364,29 @@
         "https://www.engagecompliance.co/turkey-kvkk-representative-services",
         "https://www.engagecompliance.co/korea-pipa-representative-services",
         "https://www.engagecompliance.co/thailand-pdpa-representative-services"
-      ]
+      ],
+      "country_pricing": {
+        "EU": "€420/yr (Band 0: ≤10 emp, <€2M rev, <5k EU/UK data subjects)",
+        "GB": "€550/yr standalone (€445/yr add-on with EU; €865/yr EU+UK bundle)",
+        "CH": "€790/yr (Band 0; €990/yr Band 1)",
+        "CN": "Quote only (local partner)",
+        "KR": "Quote only (local partner)",
+        "TH": "Quote only (local partner)",
+        "TR": "Quote only (local partner)",
+        "SA": "Quote only (advisory)",
+        "AE": "Quote only (advisory)",
+        "BR": "Quote only (advisory)",
+        "SG": "Quote only (advisory)",
+        "IN": "Quote only (advisory)",
+        "MY": "Quote only (advisory)",
+        "PH": "Quote only (advisory)",
+        "JP": "Quote only (advisory)",
+        "ZA": "Quote only (advisory)",
+        "KE": "Quote only (advisory)",
+        "EG": "Quote only (advisory)",
+        "NG": "Quote only (advisory)",
+        "MX": "Quote only (advisory)"
+      }
     },
     {
       "id": "gdprlocal",
@@ -334,8 +395,8 @@
       "pricing_url": "https://gdprlocal.com/pricing/",
       "model": "self_serve",
       "pricing_transparent": true,
-      "starting_price_usd_approx": 1510,
-      "starting_price_display": "£99/mo (£1,188/yr)",
+      "starting_price_usd_approx": 1270,
+      "starting_price_display": "£999/yr or £99/mo (EU/UK/CH; EU+UK £1,500/yr; SG DPO quote only)",
       "handles_portal_filings": "partial",
       "dpo_available": true,
       "api_or_mcp": "none",
@@ -377,12 +438,21 @@
         "CA",
         "ZA"
       ],
-      "notes": "UK/Ireland compliance services firm offering EU-27 (Dublin), UK (Brighton), and Swiss FADP representation starting at £99/mo (1–10 employees), outsourced GDPR DPO from £150/mo, and dedicated Singapore PDPA statutory DPO designation. Provides its Compliance Hub web portal for DSR and breach workflows, but has no live non-European local representative services for MENA/APAC and no public API or MCP.",
+      "notes": "UK/Ireland compliance services firm offering EU-27 (Dublin), UK (Brighton), and Swiss FADP representation starting at £999/yr annual (£99/mo monthly, 1–10 employees; EU+UK bundle £1,500/yr), with outsourced GDPR DPO ('DPO Prime') and Singapore PDPA DPO priced on request. Provides its Compliance Hub web portal for DSR and breach workflows, but has no live non-European local representative services for MENA/APAC and no public API or MCP.",
       "sources": [
         "https://gdprlocal.com/llms.txt",
         "https://gdprlocal.com/pricing/",
         "https://gdprlocal.com/singapore-dpo/"
-      ]
+      ],
+      "country_pricing": {
+        "EU": "£999/yr annual (£99/mo monthly; 1–10 emp; EU+UK £1,500/yr)",
+        "GB": "£999/yr annual (£99/mo monthly; 1–10 emp; EU+UK £1,500/yr)",
+        "CH": "£999/yr annual (£99/mo monthly; 1–10 emp)",
+        "SG": "Quote only (Singapore PDPA DPO; price on request)",
+        "US": "Quote only (advisory)",
+        "CA": "Quote only (advisory)",
+        "ZA": "Quote only (advisory)"
+      }
     },
     {
       "id": "verasafe",
@@ -392,7 +462,7 @@
       "model": "sales_quote",
       "pricing_transparent": false,
       "starting_price_usd_approx": null,
-      "starting_price_display": "Quote only",
+      "starting_price_display": "Quote only (EU/UK rep; advisory markets quote only)",
       "handles_portal_filings": "partial",
       "dpo_available": true,
       "api_or_mcp": "none",
@@ -444,7 +514,18 @@
         "https://verasafe.com/privacy-operations/dpo-registration-service/",
         "https://verasafe.com/advisory-and-audit/saudi-arabia-pdpl-compliance/",
         "https://verasafe.com/advisory-and-audit/south-korea-pipa-compliance/"
-      ]
+      ],
+      "country_pricing": {
+        "EU": "Quote only (revenue-tiered; not publicly listed)",
+        "GB": "Quote only (separate UK program; not publicly listed)",
+        "SA": "Quote only (advisory)",
+        "KR": "Quote only (advisory)",
+        "SG": "Quote only (advisory)",
+        "ZA": "Quote only (advisory)",
+        "AU": "Quote only (advisory)",
+        "US": "Quote only (advisory)",
+        "CH": "Quote only (advisory)"
+      }
     },
     {
       "id": "koreaagent",
@@ -454,7 +535,7 @@
       "model": "sales_quote",
       "pricing_transparent": false,
       "starting_price_usd_approx": null,
-      "starting_price_display": "Quote only",
+      "starting_price_display": "Quote only (KR flat annual USD fee)",
       "handles_portal_filings": "yes",
       "dpo_available": false,
       "api_or_mcp": "none",
@@ -467,6 +548,508 @@
       "sources": [
         "https://koreaagent.com/",
         "https://koreaagent.com/pricing/"
+      ],
+      "country_pricing": {
+        "KR": "Quote only (flat annual USD fee; 0% KR VAT)"
+      }
+    },
+    {
+      "id": "turkeyrepresentative",
+      "name": "Turkey Representative (IP.TECH / Özdağıstanlı Ekici)",
+      "url": "https://www.turkeyrepresentative.com",
+      "pricing_url": "https://www.turkeyrepresentative.com/pricing",
+      "model": "sales_quote",
+      "pricing_transparent": true,
+      "starting_price_usd_approx": 1500,
+      "starting_price_display": "$1,500/yr (+ $1,500 one-time VERBİS setup; 1–50 employees)",
+      "country_pricing": {
+        "TR": "$1,500/yr + $1,500 one-time VERBİS registration (1–50 emp); $4,000/yr (50–249 emp); $8,500/yr (250+ emp)"
+      },
+      "handles_portal_filings": "yes",
+      "dpo_available": false,
+      "api_or_mcp": "none",
+      "countries_live": [
+        "TR"
+      ],
+      "countries_planned": [],
+      "countries_referral_or_advisory": [],
+      "notes": "Dedicated Türkiye Law No. 6698 (KVKK) data controller representative and VERBİS registration service operated by Istanbul firm IPTECH Legal Danışmanlık Ltd. Şti. and Özdağıstanlı Ekici Attorney Partnership. Publishes transparent annual tiers ($1,500/yr for 1–50 employees, $4,000/yr for 50–249, $8,500/yr for 250+, plus $1,500 one-time VERBİS registration fee excluding VAT and apostille/sworn translation costs). Localizes GDPR RoPAs into Turkish VERBİS categories and manages KVKK Authority correspondence end to end; contracted via fixed-fee quote due to mandatory notarized/apostilled board resolution. No statutory DPO role in Türkiye and no public API or MCP.",
+      "sources": [
+        "https://www.turkeyrepresentative.com/",
+        "https://www.turkeyrepresentative.com/pricing",
+        "https://www.turkeyrepresentative.com/verbis-registration"
+      ]
+    },
+    {
+      "id": "korea_agent_direct",
+      "name": "Korea Agent Direct (KOISRA Co., Ltd.)",
+      "url": "https://korea-agent.com",
+      "pricing_url": null,
+      "model": "sales_quote",
+      "pricing_transparent": false,
+      "starting_price_usd_approx": null,
+      "starting_price_display": "Quote only",
+      "country_pricing": {
+        "KR": "Quote only"
+      },
+      "handles_portal_filings": "yes",
+      "dpo_available": false,
+      "api_or_mcp": "none",
+      "countries_live": [
+        "KR"
+      ],
+      "countries_planned": [],
+      "countries_referral_or_advisory": [],
+      "notes": "Seoul-based Korean domestic representative (국내대리인) service operated by KOISRA Co., Ltd. (established 2009), covering five distinct South Korean regimes: PIPA Art. 31-2 (including enhanced October 2025 affiliate-priority checks), AI Basic Act (in force January 22, 2026), Telecommunications Business Act Art. 22-8, Game Industry Promotion Act, and upcoming Cross-Border E-Commerce domestic representative rules. Offers a browser-based applicability simulator and handles PIPC material submissions, personal-information breach procedures, and privacy complaints under quote-only engagements; no DPO service and no public API or MCP.",
+      "sources": [
+        "https://korea-agent.com/",
+        "https://korea-agent.com/services/",
+        "https://korea-agent.com/services/pipa-domestic-representative-korea/",
+        "https://korea-agent.com/about/"
+      ]
+    },
+    {
+      "id": "privacy_ninja",
+      "name": "Privacy Ninja",
+      "url": "https://www.privacy.com.sg",
+      "pricing_url": "https://www.privacy.com.sg/outsourced-data-protection-officer-dpo-service/",
+      "model": "sales_quote",
+      "pricing_transparent": true,
+      "starting_price_usd_approx": 2230,
+      "starting_price_display": "S$3,000/yr (Singapore PDPA DPO-as-a-Service)",
+      "country_pricing": {
+        "SG": "From S$3,000/yr (Singapore PDPA DPO-as-a-Service incl. ACRA BizFile+ DPO registration)"
+      },
+      "handles_portal_filings": "yes",
+      "dpo_available": true,
+      "api_or_mcp": "none",
+      "countries_live": [
+        "SG"
+      ],
+      "countries_planned": [],
+      "countries_referral_or_advisory": [],
+      "notes": "Singapore-based data protection and cybersecurity provider offering productized PDPA Outsourced DPO (DPO-as-a-Service) starting at S$3,000/yr. Covers statutory DPO designation, ACRA BizFile+ DPO registration, Data Protection Management Programme (DPMP) setup, privacy policy review, PDPA training, and Data Protection Trustmark (DPTM) readiness consultancy. Focused on Singapore PDPA (no EU/UK/other statutory rep coverage) and no public API or MCP.",
+      "sources": [
+        "https://www.privacy.com.sg/",
+        "https://www.privacy.com.sg/outsourced-data-protection-officer-dpo-service/",
+        "https://www.privacy.com.sg/about-us/"
+      ]
+    },
+    {
+      "id": "comply_rs",
+      "name": "Comply",
+      "url": "https://comply.rs/en/",
+      "pricing_url": null,
+      "model": "sales_quote",
+      "pricing_transparent": false,
+      "starting_price_usd_approx": null,
+      "starting_price_display": "Quote only",
+      "country_pricing": {
+        "RS": "Quote only",
+        "RU": "Quote only (advisory)"
+      },
+      "handles_portal_filings": "partial",
+      "dpo_available": true,
+      "api_or_mcp": "none",
+      "countries_live": [
+        "RS"
+      ],
+      "countries_planned": [],
+      "countries_referral_or_advisory": [
+        "RU"
+      ],
+      "notes": "Serbia-based tech and data compliance boutique explicitly acting as statutory Data Protection Representative in Serbia under Article 44 of the Serbian Law on Personal Data Protection (ZZPL) for foreign SaaS, mobile apps, and online services without a Serbian establishment. Handles written designation, Commissioner (Poverenik) and data subject correspondence in Serbian, English, or Russian, RoPA maintenance, and optional Serbian DPO appointments on custom quotes; also provides Russian 152-FZ and EU GDPR advisory. No public API or MCP.",
+      "sources": [
+        "https://comply.rs/en/",
+        "https://comply.rs/en/services/serbian-representative/"
+      ]
+    },
+    {
+      "id": "mydata_trust",
+      "name": "MyData-TRUST",
+      "url": "https://www.mydata-trust.com",
+      "pricing_url": null,
+      "model": "sales_quote",
+      "pricing_transparent": false,
+      "starting_price_usd_approx": null,
+      "starting_price_display": "Quote only",
+      "country_pricing": {
+        "EU": "Quote only",
+        "GB": "Quote only",
+        "CH": "Quote only",
+        "TR": "Quote only",
+        "RS": "Quote only",
+        "GE": "Quote only",
+        "CN": "Quote only",
+        "KR": "Quote only",
+        "TH": "Quote only",
+        "MY": "Quote only",
+        "MK": "Quote only",
+        "PE": "Quote only",
+        "MD": "Quote only",
+        "BA": "Quote only"
+      },
+      "handles_portal_filings": "partial",
+      "dpo_available": true,
+      "api_or_mcp": "none",
+      "countries_live": [
+        "AT",
+        "BE",
+        "BG",
+        "HR",
+        "CY",
+        "CZ",
+        "DK",
+        "EE",
+        "FI",
+        "FR",
+        "DE",
+        "GR",
+        "HU",
+        "IE",
+        "IT",
+        "LV",
+        "LT",
+        "LU",
+        "MT",
+        "NL",
+        "PL",
+        "PT",
+        "RO",
+        "SK",
+        "SI",
+        "ES",
+        "SE",
+        "GB",
+        "CH",
+        "TR",
+        "RS",
+        "GE",
+        "CN",
+        "KR",
+        "TH",
+        "MY",
+        "MK",
+        "PE",
+        "MD",
+        "BA"
+      ],
+      "countries_planned": [],
+      "countries_referral_or_advisory": [
+        "US",
+        "BR",
+        "AR",
+        "CA",
+        "CL",
+        "CO",
+        "MX",
+        "IN",
+        "JP",
+        "SG",
+        "AU",
+        "HK",
+        "NZ",
+        "PH",
+        "TW",
+        "UA",
+        "IL"
+      ],
+      "notes": "Belgium-headquartered specialist Data Protection Representative (DPR) and outsourced DPO provider focused primarily on Life Sciences, clinical research, MedTech, and healthcare organizations, with quote-only global DPR coverage spanning EU-27, UK, Switzerland, Türkiye (KVKK), Serbia (ZZPL), Georgia, China (PIPL), South Korea (PIPA), Thailand (PDPA), Malaysia, North Macedonia, Peru, Moldova, and Bosnia and Herzegovina, plus global advisory across the Americas and APAC. Manages regulator and data subject inquiries, RoPA/disclosure alignment, and DPO mandates; no published pricing and no public API or MCP.",
+      "sources": [
+        "https://www.mydata-trust.com/",
+        "https://www.mydata-trust.com/services/data-protection-representative/",
+        "https://www.mydata-trust.com/services/data-protection-officer/",
+        "https://www.mydata-trust.com/china-pipl/",
+        "https://www.mydata-trust.com/serbia-zzpl/",
+        "https://www.mydata-trust.com/turkey-kvkk/"
+      ]
+    },
+    {
+      "id": "the_data_protection_officers",
+      "name": "The Data Protection Officers (Remova Inc.)",
+      "url": "https://www.thedataprotectionofficers.com",
+      "pricing_url": "https://www.thedataprotectionofficers.com/products/eu-article-27-representative/",
+      "model": "self_serve",
+      "pricing_transparent": true,
+      "starting_price_usd_approx": 1675,
+      "starting_price_display": "€1,548/yr (UK) / €1,788/yr (EU or CH) / €1,188/yr + €1,500 setup (Türkiye KVKK)",
+      "country_pricing": {
+        "EU": "€1,788/yr (€149/mo annual; <10 emp, 2 cases/yr; €2,988/yr 10–49 emp)",
+        "GB": "€1,548/yr (€129/mo annual; <10 emp, 2 cases/yr; €2,628/yr 10–49 emp)",
+        "CH": "€1,788/yr (€149/mo annual; <10 emp, 2 cases/yr; €2,988/yr 10–49 emp)",
+        "TR": "€1,188/yr + €1,500 one-time setup (€2,688 yr 1; VERBİS support, <10 emp, 2 cases/yr)"
+      },
+      "handles_portal_filings": "partial",
+      "dpo_available": true,
+      "api_or_mcp": "none",
+      "countries_live": [
+        "AT",
+        "BE",
+        "BG",
+        "HR",
+        "CY",
+        "CZ",
+        "DK",
+        "EE",
+        "FI",
+        "FR",
+        "DE",
+        "GR",
+        "HU",
+        "IE",
+        "IT",
+        "LV",
+        "LT",
+        "LU",
+        "MT",
+        "NL",
+        "PL",
+        "PT",
+        "RO",
+        "SK",
+        "SI",
+        "ES",
+        "SE",
+        "GB",
+        "CH",
+        "TR"
+      ],
+      "countries_planned": [],
+      "countries_referral_or_advisory": [],
+      "notes": "Productized multi-jurisdiction representation and external DPO storefront operated by Remova Inc. (Delaware) with online checkout and transparent published annual/monthly tiers across EU GDPR (€1,788/yr Growth <10 employees), UK GDPR (€1,548/yr), Swiss FADP Art. 14 (€1,788/yr), and Türkiye KVKK + VERBİS support (€1,188/yr renewal + €1,500 setup = €2,688 year 1). Also sells EU and UK external DPO packages and Swiss/Turkish compliance adviser services; lower tiers cap included case volume (2 cases/yr on Growth, 6 on Small, 18 on Medium). No public API or MCP.",
+      "sources": [
+        "https://www.thedataprotectionofficers.com/",
+        "https://www.thedataprotectionofficers.com/about/",
+        "https://www.thedataprotectionofficers.com/products/eu-article-27-representative/",
+        "https://www.thedataprotectionofficers.com/products/uk-article-27-representative/",
+        "https://www.thedataprotectionofficers.com/products/swiss-article-14-representative/",
+        "https://www.thedataprotectionofficers.com/products/kvkk-data-controller-representative/"
+      ]
+    },
+    {
+      "id": "grc_solutions",
+      "name": "GRC Solutions (IT Governance)",
+      "url": "https://grcsolutions.io/eu-and-uk-representative-services/",
+      "pricing_url": "https://uk.grcsolutions.io/product/gdpr-eu-representative",
+      "model": "self_serve",
+      "pricing_transparent": true,
+      "starting_price_usd_approx": 1210,
+      "starting_price_display": "£950/yr (EU or UK, 1–10 emp; £1,500/yr 11–500 emp; 10% EU+UK bundle discount)",
+      "country_pricing": {
+        "EU": "£950/yr ex. VAT (1–10 emp); £1,500/yr (11–500 emp); 500+ quote; 10% off EU+UK bundle",
+        "GB": "£950/yr ex. VAT (1–10 emp); £1,500/yr (11–500 emp); 500+ quote; 10% off EU+UK bundle"
+      },
+      "handles_portal_filings": "address_only",
+      "dpo_available": true,
+      "api_or_mcp": "none",
+      "countries_live": [
+        "AT",
+        "BE",
+        "BG",
+        "HR",
+        "CY",
+        "CZ",
+        "DK",
+        "EE",
+        "FI",
+        "FR",
+        "DE",
+        "GR",
+        "HU",
+        "IE",
+        "IT",
+        "LV",
+        "LT",
+        "LU",
+        "MT",
+        "NL",
+        "PL",
+        "PT",
+        "RO",
+        "SK",
+        "SI",
+        "ES",
+        "SE",
+        "GB"
+      ],
+      "countries_planned": [],
+      "countries_referral_or_advisory": [],
+      "notes": "Consolidated brand of IT Governance and GRCI Law offering self-serve annual EU GDPR Article 27 representation (fulfilled via sister entity IT Governance Europe Limited in Dublin) and UK GDPR Article 27 representation starting at £950/yr ex. VAT (1–10 employees) or £1,500/yr (11–500 employees), with an automatic 10% basket discount when bundling EU and UK. Also provides NIS/NIS2 and EU AI Act representative services and outsourced DPO-as-a-Service on separate engagements; no non-European representation and no public API or MCP.",
+      "sources": [
+        "https://grcsolutions.io/eu-and-uk-representative-services/",
+        "https://uk.grcsolutions.io/product/gdpr-eu-representative",
+        "https://uk.grcsolutions.io/product/gdpr-uk-representative",
+        "https://grcsolutions.io/dpo-as-a-service/"
+      ]
+    },
+    {
+      "id": "eu_shield",
+      "name": "EU Shield (Veritus s.r.o.)",
+      "url": "https://eushield.eu",
+      "pricing_url": "https://eushield.eu/pricing/",
+      "model": "self_serve",
+      "pricing_transparent": true,
+      "starting_price_usd_approx": 315,
+      "starting_price_display": "€290/yr (up to 20 requests; €490/yr unlimited, flat rate)",
+      "country_pricing": {
+        "EU": "€290/yr (up to 20 forwarded requests/yr) or €490/yr (unlimited requests); flat rate, all EU-27"
+      },
+      "handles_portal_filings": "address_only",
+      "dpo_available": false,
+      "api_or_mcp": "none",
+      "countries_live": [
+        "AT",
+        "BE",
+        "BG",
+        "HR",
+        "CY",
+        "CZ",
+        "DK",
+        "EE",
+        "FI",
+        "FR",
+        "DE",
+        "GR",
+        "HU",
+        "IE",
+        "IT",
+        "LV",
+        "LT",
+        "LU",
+        "MT",
+        "NL",
+        "PL",
+        "PT",
+        "RO",
+        "SK",
+        "SI",
+        "ES",
+        "SE"
+      ],
+      "countries_planned": [],
+      "countries_referral_or_advisory": [],
+      "notes": "Self-serve flat-rate EU GDPR Article 27 representative operated by Veritus s.r.o. (Slovakia), covering all 27 EU member states without employee-count, revenue, or per-country pricing tiers (€290/yr Starter up to 20 forwarded requests or €490/yr Unlimited, €0 setup fee, 1-business-day forwarding, Article 30 RoPA custody, and 30-day money-back guarantee). Also offers a separate €490/yr GPSR Responsible Person service for physical goods, but explicitly excludes UK/Swiss/non-EU representation, DPO services, legal advice, and public API/MCP.",
+      "sources": [
+        "https://eushield.eu/",
+        "https://eushield.eu/pricing/",
+        "https://eushield.eu/llms.txt"
+      ]
+    },
+    {
+      "id": "eu_presence",
+      "name": "EU Presence",
+      "url": "https://eupresence.com",
+      "pricing_url": "https://eupresence.com/pricing",
+      "model": "self_serve",
+      "pricing_transparent": true,
+      "starting_price_usd_approx": 1219,
+      "starting_price_display": "$127/mo ($1,219/yr annual; EU GDPR Art. 27 incl. 25 DSRs/mo)",
+      "country_pricing": {
+        "EU": "$127/mo ($101.60/mo annual prepay; GDPR Art. 27 incl. 25 DSRs/mo on $0 Essentials platform)",
+        "GB": "DPO marketplace only (from $500/mo; no UK Art. 27 rep)",
+        "CH": "DPO marketplace only (from $500/mo; no Swiss Art. 14 rep)"
+      },
+      "handles_portal_filings": "partial",
+      "dpo_available": true,
+      "api_or_mcp": "none",
+      "countries_live": [
+        "AT",
+        "BE",
+        "BG",
+        "HR",
+        "CY",
+        "CZ",
+        "DK",
+        "EE",
+        "FI",
+        "FR",
+        "DE",
+        "GR",
+        "HU",
+        "IE",
+        "IT",
+        "LV",
+        "LT",
+        "LU",
+        "MT",
+        "NL",
+        "PL",
+        "PT",
+        "RO",
+        "SK",
+        "SI",
+        "ES",
+        "SE"
+      ],
+      "countries_planned": [],
+      "countries_referral_or_advisory": [
+        "GB",
+        "CH"
+      ],
+      "notes": "Startup-focused EU compliance and operations platform founded in 2025 offering published self-serve pricing across EU-27 statutory representation mandates via local subsidiaries: GDPR Art. 27 ($127/mo, 20% off annual, 25 DSRs/mo included on $0 Essentials platform; $247/mo Pro), DSA Art. 13 ($127/mo), EU AI Act ($227/mo), NIS2 ($327/mo with unlimited incident filings), and GPSR ($37/mo), alongside Employer of Record and EU company formation. Offers a curated marketplace of independent DPOs across EU, UK, and Switzerland from $500/mo, but statutory representative mandates cover EU-27 only; no non-European coverage and no public API or MCP.",
+      "sources": [
+        "https://eupresence.com/",
+        "https://eupresence.com/pricing",
+        "https://eupresence.com/pricing.md",
+        "https://eupresence.com/llms.txt",
+        "https://eupresence.com/llms-full.txt"
+      ]
+    },
+    {
+      "id": "dp_dock",
+      "name": "DP-Dock GmbH",
+      "url": "https://www.dp-dock.com/en/",
+      "pricing_url": null,
+      "model": "sales_quote",
+      "pricing_transparent": false,
+      "starting_price_usd_approx": null,
+      "starting_price_display": "Quote only",
+      "country_pricing": {
+        "EU": "Quote only",
+        "GB": "Quote only"
+      },
+      "handles_portal_filings": "partial",
+      "dpo_available": true,
+      "api_or_mcp": "none",
+      "countries_live": [
+        "AT",
+        "BE",
+        "BG",
+        "HR",
+        "CY",
+        "CZ",
+        "DK",
+        "EE",
+        "FI",
+        "FR",
+        "DE",
+        "GR",
+        "HU",
+        "IE",
+        "IT",
+        "LV",
+        "LT",
+        "LU",
+        "MT",
+        "NL",
+        "PL",
+        "PT",
+        "RO",
+        "SK",
+        "SI",
+        "ES",
+        "SE",
+        "GB"
+      ],
+      "countries_planned": [],
+      "countries_referral_or_advisory": [],
+      "notes": "ISO/IEC 27001:2022-certified Hamburg compliance consultancy founded in 2018 by data protection lawyers and IT consultants, providing quote-only EU GDPR Art. 27 and UK GDPR Art. 27 representation alongside external Data Protection Officer (DPO) mandates. Covers the full EU digital regulatory stack—including EU AI Act (Art. 22/54), DSA, NIS2, EU Data Act, Cyber Resilience Act (CRA), TCO, and E-Evidence legal representation—with no published sticker prices, no non-European coverage, and no public API or MCP.",
+      "sources": [
+        "https://www.dp-dock.com/en/",
+        "https://www.dp-dock.com/en/european-gdpr-representative",
+        "https://www.dp-dock.com/en/uk-gdpr-representative",
+        "https://www.dp-dock.com/en/external-data-protection-officer",
+        "https://www.dp-dock.com/en/imprint"
       ]
     },
     {
@@ -477,7 +1060,7 @@
       "model": "prelaunch_waitlist",
       "pricing_transparent": false,
       "starting_price_usd_approx": null,
-      "starting_price_display": "Prelaunch waitlist",
+      "starting_price_display": "Prelaunch waitlist (EG/SA/TH/AE planned; no published pricing)",
       "handles_portal_filings": "planned",
       "dpo_available": false,
       "api_or_mcp": "read_only_mcp",
@@ -493,7 +1076,13 @@
       "sources": [
         "https://porterly.ai/",
         "https://github.com/porterly-ai/non-eu-privacy-atlas"
-      ]
+      ],
+      "country_pricing": {
+        "EG": "Prelaunch waitlist (no published price)",
+        "SA": "Prelaunch waitlist (no published price)",
+        "TH": "Prelaunch waitlist (no published price)",
+        "AE": "Prelaunch waitlist (no published price)"
+      }
     }
   ],
   "mor_tax_providers": [
@@ -552,6 +1141,38 @@
       "notes": "Merchant of Record for SaaS and digital goods handling global indirect tax calculation, collection, and remittance across 190+ buyer jurisdictions (note merchant onboarding restricts certain markets such as EG, NG, BD, MA, and UA). Provides zero statutory privacy/PDPL/GDPR representation, DPO appointment, or privacy regulator portal filings.",
       "sources": [
         "https://dodopayments.com/"
+      ]
+    },
+    {
+      "id": "fastspring",
+      "name": "FastSpring",
+      "url": "https://fastspring.com",
+      "model": "merchant_of_record",
+      "vat_tax_countries_coverage": "70+ tax-registered jurisdictions globally (EU-27, UK, 45 U.S. states, AU, IN, JP, SG, KR, TH, SA, AE, EG, ZA, TZ, CA, CL, CO, MX, PE, plus Brazil IOF)",
+      "handles_tax_remittance": true,
+      "handles_privacy_or_pdpl_representation": false,
+      "status_2026": "active",
+      "notes": "Established SaaS and digital commerce Merchant of Record (Bright Market, LLC dba FastSpring) acting as legal reseller and non-resident tax collector across 70+ jurisdictions worldwide, including EU-27, UK, 45 U.S. states, Saudi Arabia, UAE, Egypt, South Africa, Tanzania, India, Indonesia, Japan, South Korea, Singapore, Thailand, and LATAM. Handles checkout indirect tax calculation, filing, remittance, and billing-side compliance only; does not provide statutory privacy/GDPR/PDPL/PIPA representation, DPO appointment, or privacy regulator filings for the SaaS vendor's own product and user data.",
+      "sources": [
+        "https://developer.fastspring.com/docs/welcome-to-fastspring.md",
+        "https://developer.fastspring.com/docs/about-vat-and-sales-tax.md"
+      ]
+    },
+    {
+      "id": "stripe_managed_payments",
+      "name": "Stripe Managed Payments",
+      "url": "https://docs.stripe.com/payments/managed-payments",
+      "model": "merchant_of_record",
+      "vat_tax_countries_coverage": "80+ buyer countries globally (tax calculation, registration, filing, and remittance; merchant onboarding in 35+ countries across NA, Europe, and APAC)",
+      "handles_tax_remittance": true,
+      "handles_privacy_or_pdpl_representation": false,
+      "status_2026": "active",
+      "notes": "Stripe's official Merchant of Record solution (using Link as the customer-facing MoR and succeeding Lemon Squeezy, which winds down March 31, 2027). Handles indirect tax registration, collection, filing, and remittance for digital products and SaaS in 80+ buyer countries (including EU-27, UK, SA, EG, ZA, NG, IN, ID, JP, KR, SG, TH, TR, VN), subject to merchant geographic eligibility, direct-integration-only rules (no Connect/Express), and domestic-sale exceptions in Japan and Singapore B2B. Provides zero statutory privacy/GDPR/PDPL/PIPL representation, DPO services, or privacy authority filings.",
+      "sources": [
+        "https://docs.stripe.com/payments/managed-payments",
+        "https://docs.stripe.com/payments/managed-payments/eligibility",
+        "https://docs.stripe.com/payments/managed-payments/tax-compliance",
+        "https://docs.stripe.com/payments/managed-payments/how-it-works"
       ]
     }
   ]

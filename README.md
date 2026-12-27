@@ -1,6 +1,6 @@
 # RegBench — Global SaaS Launch & Privacy Compliance Benchmark
 
-Open-source, source-cited **0–100 Foreign SaaS Launch Friction Index** across **146 jurisdictions (172 countries including all 27 EU member states)** and **10 privacy representative providers**, published at **[regbench.dev](https://regbench.dev/)**.
+Open-source, source-cited **0–100 Foreign SaaS Launch Friction Index** across **146 jurisdictions (172 countries including all 27 EU member states)** and **20 privacy representative providers**, published at **[regbench.dev](https://regbench.dev/)**.
 
 > **Not legal or tax advice.** Operational reference data as of December 27, 2026. Verify official statutory texts and regulator instructions with qualified local counsel before launching or filing.
 
@@ -11,7 +11,7 @@ Open-source, source-cited **0–100 Foreign SaaS Launch Friction Index** across 
    - **Local Privacy Representative (0–25):** Statutory rep mandate, unlimited liability (e.g., Thailand PDPA §37(5)), and availability of self-serve rep providers.
    - **Portals, Licenses & Blocking (0–30):** Mandatory regulator registration, local National ID / MOFA / attestation walls, pre-approval licenses/dossiers, and statutory ISP blocking risk.
    - **Cloud & Cross-Border Transfers (0–25):** US/EU cloud hosting rules, overseas-storage permits, DPO mandates, and breach notice windows.
-2. **Global Provider Benchmark (`/providers/`):** Quantitative coverage, transparent pricing, portal-filing depth, DPO bundling, and API/MCP matrix across Prighter, DataRep, EDPO, Kooru, Formiti, Engage Compliance, GDPRLocal, VeraSafe, KoreaAgent, and Porterly (prelaunch waitlist), plus MoR/tax engines (Paddle, Dodo Payments, Stripe Tax, Lemon Squeezy).
+2. **Global Provider Benchmark (`/providers/`):** Quantitative coverage, per-country verified pricing, portal-filing depth, DPO bundling, and API/MCP matrix across 20 dedicated privacy representative providers (including Prighter, DataRep, EDPO, Kooru, Formiti, Engage Compliance, GDPRLocal, VeraSafe, KoreaAgent, Korea Agent Direct, Turkey Representative, Privacy Ninja, Comply, MyData-TRUST, The Data Protection Officers, GRC Solutions, EU Shield, EU Presence, DP-Dock, and Porterly as prelaunch waitlist), plus 6 MoR/tax engines (Paddle, FastSpring, Stripe Managed Payments, Stripe Tax, Dodo Payments, Lemon Squeezy).
 3. **Live Regulator Portal Monitor (`/methodology/`):** Automated daily HTTP reachability & WAF/geo-block checks against 12 national privacy regulator portals.
 4. **Public JSON & CSV Exports:** `/api/v1/jurisdictions.json`, `/api/v1/providers.json`, `/api/v1/portal-status.json`, and `/api/v1/leaderboard.csv`.
 

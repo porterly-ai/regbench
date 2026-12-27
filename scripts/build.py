@@ -527,7 +527,7 @@ def build_country_page(c: dict, providers: list[dict], world: dict, medians: dic
             continue
         st_label = "Live" if st == "live" else "Partner / Advisory"
         prov_rows.append([
-            provider_link(p), pill(st, st_label), starting_price(p), *services(p),
+            provider_link(p), pill(st, st_label), starting_price(p, code, st), *services(p),
         ])
     if not prov_rows:
         coverage = (
@@ -690,11 +690,30 @@ def build_country_page(c: dict, providers: list[dict], world: dict, medians: dic
     )
 
 
-def starting_price(provider: dict) -> str:
-    """Separate billing and market qualifiers without losing them on small screens."""
-    price, _, qualifiers = provider["starting_price_display"].partition(" (")
+def starting_price(provider: dict, country_code: str | None = None, status: str | None = None) -> str:
+    """Separate billing and market qualifiers without losing them on small screens.
+
+    When country_code is provided, render that jurisdiction's verified price rather
+    than leaking an EU/UK headline rate onto quote-only or differently priced markets.
+    """
+    display = provider["starting_price_display"]
+    link_pricing = bool(provider.get("pricing_url"))
+    if country_code:
+        cmap = provider.get("country_pricing") or {}
+        if country_code in cmap:
+            display = cmap[country_code]
+        elif country_code in EU_CODES and "EU" in cmap:
+            display = cmap["EU"]
+        elif status == "referral":
+            display = "Quote only (partner/advisory)"
+        elif status == "planned":
+            display = "Planned waitlist (no published price)"
+        low = display.lower()
+        if any(tok in low for tok in ("partner", "advisory", "waitlist", "price on request")):
+            link_pricing = False
+    price, _, qualifiers = display.partition(" (")
     label = f'<b>{e(price)}</b>'
-    if provider.get("pricing_url"):
+    if link_pricing:
         label = f'<a href="{e(provider["pricing_url"])}">{label} ↗</a>'
     if qualifiers:
         label += f'<small>({e(qualifiers)}</small>'
@@ -744,6 +763,8 @@ def build_providers_page(pdoc: dict) -> str:
         "stripe_tax": "Stripe Tax calculates tax and tracks thresholds. The merchant registers, files and pays.",
         "lemon_squeezy": "New store sign-ups closed in November 2026. Processing ends March 31, 2027.",
         "dodo_payments": "Buyer coverage is broader than merchant eligibility. Some countries restrict onboarding.",
+        "fastspring": "FastSpring acts as Merchant of Record and remits indirect tax across 70+ registered jurisdictions.",
+        "stripe_managed_payments": "Stripe’s Merchant of Record (via Link), succeeding Lemon Squeezy across 80+ buyer countries.",
     }
     mor_cards = "".join(
         f'<div class="card"><h3><a href="{e(m.get("url", "#"))}" target="_blank" rel="noopener noreferrer">{e(m["name"])}</a>'
@@ -773,7 +794,7 @@ def build_providers_page(pdoc: dict) -> str:
   <h2>Coverage by market</h2>
   <div class="insights">
     <p><strong>€150–€420 / year</strong>European entry plans from DataRep, Prighter and Engage Compliance.</p>
-    <p><strong>Self-service gaps</strong>No live coverage in this sample for Egypt, Saudi Arabia, Vietnam, Indonesia, Ecuador, Peru or Rwanda.</p>
+    <p><strong>Self-service gaps</strong>No live coverage in this sample for Egypt, Saudi Arabia, UAE, Vietnam, Indonesia, Ecuador or Rwanda.</p>
   </div>
   <div class="panel">{heat}</div>
   <p class="note">Live includes quoted plans. Partner means referral or advice. Waitlist means planned coverage.</p>
@@ -789,11 +810,11 @@ def build_providers_page(pdoc: dict) -> str:
         "@type": "WebPage",
         "name": "Global Privacy Representative Provider Benchmark (2026)",
         "url": f"{ORIGIN}/providers/",
-        "description": "Objective 2026 comparison of Prighter, DataRep, EDPO, Kooru, Formiti, Engage Compliance, GDPRLocal, VeraSafe, KoreaAgent, and Porterly.",
+        "description": f"Objective 2026 comparison of {len(providers)} privacy representative providers and {len(mors)} Merchant of Record / tax services across per-country pricing and non-EU coverage.",
     }
     return shell(
         "Privacy Representative Provider Benchmark (2026)",
-        "Quantitative 2026 comparison of Prighter, DataRep, EDPO, Kooru, Formiti, Engage Compliance, GDPRLocal, VeraSafe, KoreaAgent, and Porterly across pricing and non-EU coverage.",
+        f"Quantitative 2026 comparison of {len(providers)} privacy representative providers (Prighter, DataRep, EDPO, Kooru, Formiti, Engage Compliance, GRC Solutions, MyData-TRUST, Turkey Representative, KoreaAgent, Porterly and more) across per-country pricing and non-EU coverage.",
         "/providers/",
         "providers",
         body,
@@ -1004,7 +1025,7 @@ def build() -> None:
         f"- Scoring Methodology & Live Regulator Portal Monitor: {ORIGIN}/methodology/\n\n"
         f"## Machine-readable exports\n"
         f"- Jurisdictions JSON ({jdoc['jurisdiction_count']} jurisdictions): {ORIGIN}/api/v1/jurisdictions.json\n"
-        f"- Providers JSON (10 privacy rep + 4 MoR providers): {ORIGIN}/api/v1/providers.json\n"
+        f"- Providers JSON ({len(pdoc['providers'])} privacy rep + {len(pdoc['mor_tax_providers'])} MoR providers): {ORIGIN}/api/v1/providers.json\n"
         f"- Portal status JSON: {ORIGIN}/api/v1/portal-status.json\n"
         f"- Leaderboard CSV: {ORIGIN}/api/v1/leaderboard.csv\n"
         f"- Source repository (MIT): https://github.com/porterly-ai/regbench\n",
