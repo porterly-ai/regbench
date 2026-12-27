@@ -35,127 +35,6 @@ EU_CODES = {
     "IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE",
 }
 
-CSS = r"""
-:root{
-  --ink:#0f172a;--muted:#475569;--dim:#64748b;--paper:#f8fafc;--card:#ffffff;
-  --line:#e2e8f0;--line-strong:#cbd5e1;--accent:#0f172a;--link:#1d4ed8;
-  --low:#059669;--low-bg:#ecfdf5;--mod:#b45309;--mod-bg:#fffbeb;
-  --high:#c2410c;--high-bg:#fff7ed;--sev:#b91c1c;--sev-bg:#fef2f2;
-  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  --sans:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Roboto,sans-serif;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 15.5px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
-a{color:var(--link);text-decoration:none}
-a:hover{text-decoration:underline;text-underline-offset:3px}
-.wrap{width:min(1220px,92%);margin:0 auto}
-header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
-.navRow{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;min-height:64px;padding:10px 0;flex-wrap:wrap}
-.brand{display:inline-flex;align-items:center;gap:9px;color:var(--ink);font-weight:800;font-size:1.12rem;letter-spacing:-.03em;text-decoration:none}
-.brand:hover{text-decoration:none}
-.brandMark{width:26px;height:26px;border-radius:6px;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 13px/1 var(--mono)}
-.brandSub{font:500 .75rem/1 var(--mono);color:var(--dim);background:#f1f5f9;padding:3px 7px;border-radius:4px;border:1px solid var(--line)}
-nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-nav a{color:var(--muted);font-weight:600;font-size:.92rem}
-nav a[aria-current=page],nav a:hover{color:var(--ink)}
-main{padding:34px 0 64px}
-.eyebrow{font:600 .75rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin-bottom:8px}
-h1{font-size:clamp(1.85rem,3.6vw,2.75rem);line-height:1.1;letter-spacing:-.04em;margin:0 0 12px}
-h2{font-size:clamp(1.3rem,2.2vw,1.65rem);line-height:1.2;letter-spacing:-.03em;margin:0 0 10px}
-h3{font-size:1.05rem;line-height:1.3;letter-spacing:-.02em;margin:0 0 8px}
-.lead{font-size:1.05rem;color:var(--muted);max-width:68ch;margin:0 0 24px}
-
-.kpiGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 28px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
-.kpi strong{display:block;font:700 1.65rem/1.1 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink)}
-.kpi span{display:block;font-size:.84rem;color:var(--dim);margin-top:4px}
-
-.mapCard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 28px}
-.mapTop{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-.legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font:500 .78rem/1 var(--mono);color:var(--muted)}
-.leg{display:inline-flex;align-items:center;gap:6px}
-.sw{width:11px;height:11px;border-radius:3px;display:inline-block}
-.mapBox{position:relative;background:#f1f5f9;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.mapSvg{display:block;width:100%;height:auto}
-.mapOcean{fill:#f1f5f9;stroke:#cbd5e1;stroke-width:.8}
-.mapGrat{fill:none;stroke:#cbd5e1;stroke-width:.55;stroke-dasharray:2 3;opacity:.75}
-.mapUnbench{fill:#e2e8f0;stroke:#f8fafc;stroke-width:.5}
-.mapCountry{stroke:#ffffff;stroke-width:.65;cursor:pointer;transition:opacity .15s,filter .15s}
-.mapCountry:hover{filter:brightness(.88)}
-.mapCountry.dim{opacity:.18}
-.mapCountry[data-tier=Low]{fill:#10b981}
-.mapCountry[data-tier=Moderate]{fill:#f59e0b}
-.mapCountry[data-tier=High]{fill:#f97316}
-.mapCountry[data-tier=Severe]{fill:#dc2626}
-.mapPin{stroke:#fff;stroke-width:1.3;cursor:pointer}
-.mapPin[data-tier=Low]{fill:#059669}
-.mapPin[data-tier=Moderate]{fill:#d97706}
-.mapPin[data-tier=High]{fill:#ea580c}
-.mapPin[data-tier=Severe]{fill:#b91c1c}
-.mapTip{position:absolute;pointer-events:none;background:#0f172a;color:#f8fafc;padding:8px 11px;border-radius:6px;font-size:.8rem;line-height:1.35;box-shadow:0 8px 24px #0f172a30;display:none;max-width:240px;z-index:5}
-.mapTip strong{display:block;font-size:.86rem}
-.mapTip small{color:#cbd5e1;font-family:var(--mono)}
-
-.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px}
-.controls input,.controls select{font:500 .88rem/1.3 var(--sans);padding:8px 12px;border:1px solid var(--line-strong);border-radius:6px;background:var(--card);color:var(--ink)}
-.controls input{min-width:220px;flex:1 1 220px;max-width:340px}
-.compareBar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#0f172a;color:#fff;padding:12px 16px;border-radius:8px;margin:0 0 14px;font-size:.88rem}
-.compareBar button{background:#fff;color:#0f172a;border:0;border-radius:5px;padding:6px 12px;font-weight:700;cursor:pointer;font-size:.84rem}
-.compareBar button.ghost{background:transparent;color:#cbd5e1;border:1px solid #475569}
-.compareDrawer{background:var(--card);border:1px solid var(--line-strong);border-radius:10px;padding:18px;margin:0 0 22px;overflow-x:auto}
-.compareGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.cmpCard{border:1px solid var(--line);border-radius:8px;padding:14px;background:var(--paper)}
-.cmpRow{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:.84rem}
-.cmpRow span{color:var(--dim)}
-
-.tableWrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;margin:0 0 36px}
-table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:880px}
-th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:middle}
-th{background:#f1f5f9;font:600 .74rem/1.3 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);white-space:nowrap}
-th.sortable{cursor:pointer;user-select:none}
-th.sortable:hover{color:var(--ink)}
-tbody tr:hover{background:#f8fafc}
-tbody tr:last-child td{border-bottom:0}
-.num{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
-.scoreCell{min-width:130px}
-.scoreFlex{display:flex;align-items:center;gap:8px}
-.scoreVal{font:700 .92rem/1 var(--mono);min-width:26px;text-align:right}
-.bar{flex:1;height:7px;background:#e2e8f0;border-radius:99px;overflow:hidden;min-width:64px}
-.bar i{display:block;height:100%;border-radius:99px}
-.bar i.Low{background:var(--low)}.bar i.Moderate{background:#f59e0b}.bar i.High{background:#f97316}.bar i.Severe{background:#dc2626}
-
-.pill{display:inline-block;font:600 .72rem/1.3 var(--mono);padding:3px 7px;border-radius:4px;white-space:nowrap}
-.pill.green_mor,.pill.live,.pill.reachable{background:var(--low-bg);color:var(--low);border:1px solid #a7f3d0}
-.pill.yellow_caution,.pill.partial_or_pending,.pill.niche_expensive,.pill.sales_quote,.pill.waf_or_geo_blocked{background:var(--mod-bg);color:var(--mod);border:1px solid #fde68a}
-.pill.red_local_counsel,.pill.Severe,.pill.unreachable{background:var(--sev-bg);color:var(--sev);border:1px solid #fecaca}
-.pill.no_comprehensive_law,.pill.none,.pill.prelaunch_waitlist,.pill.degraded{background:#f1f5f9;color:var(--muted);border:1px solid var(--line-strong)}
-.pill.enacted_active{background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe}
-.pill.High{background:var(--high-bg);color:var(--high);border:1px solid #fed7aa}
-
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:0 0 28px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px}
-.card p{margin:8px 0 0;color:var(--muted);font-size:.93rem}
-.kv{display:grid;grid-template-columns:150px 1fr;gap:8px 14px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:.88rem}
-.kv dt{color:var(--dim);font-weight:500}.kv dd{margin:0;color:var(--ink);font-weight:600}
-.crumbs{font:500 .82rem/1.4 var(--mono);color:var(--dim);margin:0 0 18px;display:flex;gap:8px;flex-wrap:wrap}
-.crumbs a{color:var(--dim)}
-.heat td.cell-live{background:#ecfdf5;color:#047857;font-weight:700;text-align:center}
-.heat td.cell-plan{background:#fffbeb;color:#b45309;font-weight:600;text-align:center}
-.heat td.cell-ref{background:#eff6ff;color:#1d4ed8;font-weight:600;text-align:center}
-.heat td.cell-none{color:#cbd5e1;text-align:center}
-.heat th.cc{text-align:center;padding:9px 7px}
-.heat td{padding:9px 7px}
-
-footer{border-top:1px solid var(--line);background:var(--card);padding:26px 0 34px;font-size:.85rem;color:var(--dim)}
-.footRow{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.footLinks{display:flex;gap:16px;flex-wrap:wrap}
-.footLinks a{color:var(--muted);font-weight:600}
-.footNote{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:.8rem;color:var(--dim)}
-@media(max-width:900px){.kpiGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}}
-@media(max-width:560px){.kpiGrid{grid-template-columns:1fr}.kv{grid-template-columns:1fr;gap:2px}}
-"""
-
 VERDICT_LABEL = {
     "green_mor": "MoR-Ready",
     "yellow_caution": "Caution",
@@ -177,6 +56,10 @@ ENUM_LABEL = {
     "none": "None",
     "read_only_mcp": "Read-only MCP",
     "mandatory": "Mandatory",
+    "threshold": "High threshold only",
+    "live": "Live",
+    "strict_localization": "Strict localization",
+    "with_safeguards_or_sccs": "Allowed with SCCs / safeguards",
     "threshold_only": "High threshold only",
     "draft_or_partial": "Draft / Partial",
     "commodity_live": "Commodity live",
@@ -193,7 +76,7 @@ ENUM_LABEL = {
     "merchant_of_record": "Merchant of Record",
     "tax_calculation_engine": "Tax engine only",
     "active": "Active",
-    "winding_down": "Winding down (closes Mar 2027)",
+    "winding_down": "Winding down · closes March 2027",
 }
 
 
@@ -206,107 +89,148 @@ def e(val: object) -> str:
     return html.escape(str(val or ""), quote=True)
 
 
-def shell(title: str, desc: str, canonical_path: str, current: str, body: str, jsonld: object, extra_js: str = "") -> str:
+ASSETS = ROOT / "assets"
+REPO = "https://github.com/porterly-ai/regbench"
+TIERS = {"Low": "0–17", "Moderate": "18–37", "High": "38–59", "Severe": "60–100"}
+PILLARS = {
+    "tax": ("Digital tax", 20),
+    "rep": ("Privacy rep", 25),
+    "portals": ("Portals", 30),
+    "cloud": ("Cloud transfers", 25),
+}
+
+
+def icon(name: str) -> str:
+    paths = {
+        "code": "M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16",
+        "external": "M6 18 18 6M7 6h11v11",
+        "download": "M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4",
+        "search": "M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5",
+        "reset": "M4 10a8 8 0 1 1 2 8M4 4v6h6",
+        "plus": "M5 12h14m-7-7v14",
+        "minus": "M5 12h14",
+        "close": "M6 6l12 12M6 18 18 6",
+        "back": "M20 12H4m6 6-6-6 6-6",
+        "sort": "M8 19V5M4 9l4-4 4 4m4-4v14m-4-4 4 4 4-4",
+        "calendar": "M4 5h16v16H4zM8 3v4m8-4v4M4 10h16",
+    }
+    return (f'<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" '
+            f'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
+            f'<path d="{paths[name]}"/></svg>')
+
+
+def shell(title: str, desc: str, canonical_path: str, current: str, body: str, jsonld: object,
+          script: str = "") -> str:
     canonical = f"{ORIGIN}{canonical_path}"
-    nav_items = [
-        ("/", "Country Index", "home"),
-        ("/providers/", "Provider Benchmark", "providers"),
-        ("/methodology/", "Methodology & Portals", "methodology"),
-        ("/api/v1/jurisdictions.json", "JSON API", "api"),
-    ]
-    nav_html = "".join(
+    nav_items = [("/", "Country index", "home"), ("/providers/", "Providers", "providers"),
+                 ("/methodology/", "Methodology", "methodology")]
+    nav = "".join(
         f'<a href="{href}"{" aria-current=\"page\"" if key == current else ""}>{label}</a>'
         for href, label, key in nav_items
-    ) + '<a href="https://github.com/porterly-ai/regbench" target="_blank" rel="noopener noreferrer">GitHub</a>'
-
-    script_tag = f"<script>{extra_js}</script>" if extra_js else ""
+    )
+    nodes = jsonld if isinstance(jsonld, list) else [jsonld]
+    if not any(n.get("@type") == "WebPage" for n in nodes):
+        nodes.append({"@context": "https://schema.org", "@type": "WebPage", "name": title,
+                      "description": desc, "url": canonical})
+    if current in ("providers", "methodology"):
+        nodes.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "RegBench", "item": ORIGIN + "/"},
+            {"@type": "ListItem", "position": 2, "name": title, "item": canonical},
+        ]})
+    script_tag = f'<script defer src="/assets/{script}"></script>' if script else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{e(desc)}">
-<link rel="canonical" href="{e(canonical)}">
+<link rel="canonical" href="{canonical}">
 <meta property="og:site_name" content="RegBench">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{e(title)} | RegBench">
 <meta property="og:description" content="{e(desc)}">
-<meta property="og:url" content="{e(canonical)}">
-<meta name="twitter:card" content="summary">
+<meta property="og:url" content="{canonical}">
+<meta property="og:image" content="{ORIGIN}/assets/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RegBench — SaaS launch friction index across 60 jurisdictions">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{ORIGIN}/assets/social.png">
 <meta name="twitter:title" content="{e(title)} | RegBench">
 <meta name="twitter:description" content="{e(desc)}">
 <title>{e(title)} | RegBench</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f172a'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23ffffff' font-family='monospace' font-weight='700' font-size='15'%3ERB%3C/text%3E%3C/svg%3E">
-<script type="application/ld+json">{json.dumps(jsonld, separators=(",", ":"))}</script>
-<style>{CSS}</style>
+<link rel="icon" type="image/svg+xml" href="/assets/mark.svg">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{json.dumps(nodes, separators=(",", ":"))}</script>
+{script_tag}
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header>
-<div class="wrap navRow">
-  <a class="brand" href="/"><span class="brandMark">RB</span>RegBench <span class="brandSub">2026</span></a>
-  <nav aria-label="Main">{nav_html}</nav>
-</div>
-</header>
-<main class="wrap">{body}</main>
-<footer>
-<div class="wrap">
-  <div class="footRow">
-    <div class="footLinks">
-      <a href="/">Country Index</a>
-      <a href="/providers/">Provider Benchmark</a>
-      <a href="/methodology/">Methodology</a>
-      <a href="/api/v1/jurisdictions.json">JSON</a>
-      <a href="/api/v1/leaderboard.csv">CSV</a>
-      <a href="https://github.com/porterly-ai/regbench" target="_blank" rel="noopener noreferrer">GitHub (MIT)</a>
+  <div class="wrap nav">
+    <a class="brand" href="/"><img src="/assets/wordmark.svg" width="148" height="30" alt="RegBench"></a>
+    <nav aria-label="Main">{nav}</nav>
+    <div class="tools">
+      <a href="/api/v1/jurisdictions.json">{icon("code")} JSON API</a>
+      <a href="{REPO}">GitHub {icon("external")}</a>
     </div>
-    <div>Open-source benchmark maintained by <a href="https://vitko.inc" target="_blank" rel="noopener noreferrer">Vitko, Inc.</a> (makers of <a href="https://porterly.ai" target="_blank" rel="noopener noreferrer">Porterly</a>)</div>
   </div>
-  <div class="footNote">Operational benchmark reference as of December 27, 2026; not legal or tax advice. Verify official statutory texts and regulator instructions with qualified local counsel. Zero tracking cookies or third-party analytics.</div>
-</div>
+</header>
+<main id="main" class="wrap">{body}</main>
+<footer>
+  <div class="wrap">
+    <div class="footLinks">
+      <a href="/">Country index</a><a href="/providers/">Providers</a>
+      <a href="/methodology/">Methodology</a><a href="/methodology/#monitor">Portal monitor</a>
+      <a href="/methodology/#exports">Data exports</a><a href="{REPO}">GitHub (MIT)</a>
+    </div>
+    <p>RegBench is an open-source project maintained by <a href="https://vitko.inc">Vitko, Inc.</a>,
+    makers of <a href="https://porterly.ai">Porterly</a>. No tracking cookies or third-party analytics.</p>
+    <p>Operational reference as of December 27, 2026. This is not legal or tax advice.
+    Verify statutory texts and regulator instructions with qualified local counsel.</p>
+  </div>
 </footer>
-{script_tag}
 </body>
 </html>
 """
 
 
 def build_map_svg(world_map: dict, jurisdictions: list[dict]) -> str:
-    by_code = {c["code"]: c for c in jurisdictions}
-    shapes = []
-    for code, d in world_map["jurisdictions"].items():
-        c = by_code.get(code)
-        if not c:
-            continue
-        s = c["score"]
-        label = f"{c['name']} ({code}): Friction {s['total']}/100 ({s['tier']}) — {VERDICT_LABEL[c['launch_verdict']]}"
-        shapes.append(
-            f'<path class="mapCountry" data-code="{code}" data-name="{e(c["name"])}" '
-            f'data-score="{s["total"]}" data-tier="{s["tier"]}" data-verdict="{VERDICT_LABEL[c["launch_verdict"]]}" '
-            f'data-maturity="{MATURITY_LABEL[c["regulatory_maturity"]]}" data-href="/countries/{code.lower()}/" '
-            f'd="{d}"><title>{e(label)}</title></path>'
-        )
-    pins = []
-    for code, (px, py) in world_map["pins"].items():
-        c = by_code.get(code)
-        if not c:
-            continue
-        s = c["score"]
-        label = f"{c['name']} ({code}): Friction {s['total']}/100 ({s['tier']}) — {VERDICT_LABEL[c['launch_verdict']]}"
-        pins.append(
-            f'<circle class="mapPin" cx="{px}" cy="{py}" r="4.2" data-code="{code}" data-name="{e(c["name"])}" '
-            f'data-score="{s["total"]}" data-tier="{s["tier"]}" data-verdict="{VERDICT_LABEL[c["launch_verdict"]]}" '
-            f'data-maturity="{MATURITY_LABEL[c["regulatory_maturity"]]}" data-href="/countries/{code.lower()}/">'
-            f'<title>{e(label)}</title></circle>'
-        )
+    # Separate overlapping Gulf pins with short leaders. Keep their true centers visible.
+    offsets = {"BH": (13, -16), "QA": (22, -6), "AE": (25, 5), "KW": (7, -16), "IL": (-11, -4)}
+    shapes, pins = [], []
+    for c in jurisdictions:
+        code = c["code"]
+        score = c["score"]
+        label = f'{e(c["name"])} · {score["total"]}/100 · {score["tier"]}'
+        link = (f'<a data-code="{code}" class="place {score["tier"]}" href="/countries/{code.lower()}/" '
+                f'aria-label="{label}">')
+        if code in world_map["jurisdictions"]:
+            shapes.append(f'{link}<path d="{world_map["jurisdictions"][code]}"/></a>')
+        if code in world_map["pins"]:
+            x, y = world_map["pins"][code]
+            dx, dy = offsets.get(code, (0, 0))
+            leader = f'<path class="leader" d="M{x} {y}l{dx} {dy}"/>' if dx else ""
+            pins.append(f'{link}{leader}<circle cx="{x+dx}" cy="{y+dy}" r="5"/></a>')
     return (
-        f'<svg class="mapSvg" viewBox="{world_map["viewBox"]}" role="img" aria-label="World map of 60 benchmarked SaaS jurisdictions (86 countries including EU-27)">'
-        f'<path class="mapOcean" d="{world_map["outline"]}"/>'
-        f'<path class="mapGrat" d="{world_map["graticule"]}"/>'
-        f'<path class="mapUnbench" d="{world_map["unbenchmarked"]}"><title>Not yet benchmarked — open a PR on GitHub</title></path>'
-        + "".join(shapes)
-        + "".join(pins)
-        + "</svg>"
+        f'<svg id="map" viewBox="{world_map["viewBox"]}" role="group" aria-label="Global friction map">'
+        f'<path class="grid" d="{world_map["graticule"]}"/>'
+        f'<path class="unrated" d="{world_map["unbenchmarked"]}"/>'
+        + "".join(shapes + pins) + "</svg>"
     )
+
+
+def bar(value: int, maximum: int, tier: str = "") -> str:
+    return (f'<svg class="bar {tier}" aria-hidden="true" viewBox="0 0 {maximum} 6" preserveAspectRatio="none">'
+            f'<rect width="{value}" height="6"/></svg>')
+
+
+def options(labels: dict) -> str:
+    return "".join(f'<option value="{e(k)}">{e(v)}</option>' for k, v in labels.items())
+
+
+def pill(key: str, label: str) -> str:
+    return f'<span class="pill {key}">{e(label)}</span>'
 
 
 def provider_status_for_country(p: dict, code: str) -> str:
@@ -330,35 +254,52 @@ def provider_status_for_country(p: dict, code: str) -> str:
     return "none"
 
 
-def build_home(jdoc: dict, pdoc: dict, world_map: dict) -> str:
+def build_home(jdoc: dict, world_map: dict) -> str:
     jurisdictions = jdoc["jurisdictions"]
-    mor_ready = sum(1 for c in jurisdictions if c["launch_verdict"] == "green_mor")
-    red_count = sum(1 for c in jurisdictions if c["launch_verdict"] == "red_local_counsel")
-
+    count = len(jurisdictions)
+    headings = {"rank": "#", "name": "Jurisdiction", "region": "Region", "total": "Friction",
+                "tax": "Tax", "rep": "Rep", "portals": "Portals", "cloud": "Cloud",
+                "verdict": "Launch verdict", "maturity": "Law status"}
+    columns = "".join(
+        f'<th scope="col" data-sort="{key}" aria-sort="{"ascending" if key == "rank" else "none"}">'
+        f'<button type="button" aria-label="Sort by {"rank" if key == "rank" else label}">{label}{icon("sort")}</button></th>'
+        for key, label in headings.items()
+    )
     rows = []
     for c in jurisdictions:
-        s = c["score"]
-        code = c["code"]
-        mat = c["regulatory_maturity"]
-        ver = c["launch_verdict"]
+        s, code, name = c["score"], c["code"], e(c["name"])
+        mat, ver = c["regulatory_maturity"], c["launch_verdict"]
+        metrics = "".join(
+            f'<td class="metric" data-label="{label}">{s[key]}<small>/{maximum}</small></td>'
+            for key, (label, maximum) in PILLARS.items()
+        )
         rows.append(
-            f'<tr data-code="{code}" data-name="{e(c["name"].lower())}" data-region="{e(c["region"])}" '
-            f'data-verdict="{ver}" data-maturity="{mat}" data-rank="{c["rank"]}" '
-            f'data-total="{s["total"]}" data-tax="{s["tax"]}" data-rep="{s["rep"]}" data-portals="{s["portals"]}" data-cloud="{s["cloud"]}">'
-            f'<td><input type="checkbox" class="cmpCheck" value="{code}" aria-label="Compare {e(c["name"])}"></td>'
-            f'<td class="num">{c["rank"]}</td>'
-            f'<td><strong><a href="/countries/{code.lower()}/">{e(c["name"])}</a></strong> <span style="color:var(--dim);font-family:var(--mono);font-size:.78rem">{code}</span></td>'
-            f'<td>{e(c["region"])}</td>'
-            f'<td class="scoreCell"><div class="scoreFlex"><span class="scoreVal">{s["total"]}</span><span class="bar"><i class="{s["tier"]}" style="width:{s["total"]}%"></i></span></div></td>'
-            f'<td class="num">{s["tax"]}<span style="color:var(--dim)">/20</span></td>'
-            f'<td class="num">{s["rep"]}<span style="color:var(--dim)">/25</span></td>'
-            f'<td class="num">{s["portals"]}<span style="color:var(--dim)">/30</span></td>'
-            f'<td class="num">{s["cloud"]}<span style="color:var(--dim)">/25</span></td>'
-            f'<td><span class="pill {ver}">{VERDICT_LABEL[ver]}</span></td>'
-            f'<td><span class="pill {mat}">{MATURITY_LABEL[mat]}</span></td>'
-            f"</tr>"
+            f'<tr data-code="{code}" data-region="{e(c["region"])}" data-tier="{s["tier"]}" '
+            f'data-verdict="{ver}" data-maturity="{mat}" data-rank="{c["rank"]}">'
+            f'<td class="check"><input type="checkbox" value="{code}" aria-label="Compare {name}"></td>'
+            f'<td class="rank">{c["rank"]:02}</td>'
+            f'<th scope="row"><a href="/countries/{code.lower()}/"><span class="cc">{code}</span>{name}</a></th>'
+            f'<td class="region">{e(c["region"])}</td>'
+            f'<td class="score"><div>{s["total"]}{bar(s["total"], 100, s["tier"])}</div></td>'
+            f'{metrics}<td class="verdict">{pill(ver, VERDICT_LABEL[ver])}</td>'
+            f'<td class="law">{pill(mat, MATURITY_LABEL[mat])}</td></tr>'
         )
 
+    counts = {tier: sum(c["score"]["tier"] == tier for c in jurisdictions) for tier in TIERS}
+    bands = ""
+    start = 0
+    for tier, size in counts.items():
+        bands += f'<rect class="{tier}" x="{start}" width="{size}" height="10"/>'
+        start += size
+    legend = "".join(
+        f'<button class="tier {t}" data-tier="{t}" aria-pressed="false"><i></i>{t}'
+        f'<span>{bounds}</span><b>{counts[t]}</b></button>' for t, bounds in TIERS.items()
+    )
+    verdict_options = {
+        key: f'{label} ({sum(c["launch_verdict"] == key for c in jurisdictions)})'
+        for key, label in VERDICT_LABEL.items()
+    }
+    regions = sorted({c["region"] for c in jurisdictions})
     compact_compare = {
         c["code"]: {
             "name": c["name"],
@@ -376,176 +317,70 @@ def build_home(jdoc: dict, pdoc: dict, world_map: dict) -> str:
         for c in jurisdictions
     }
 
+    compare_data = json.dumps(compact_compare, ensure_ascii=False).replace("<", "\\u003c")
     body = f"""
-<div class="eyebrow">Open-Source Global SaaS Compliance Benchmark · Updated {jdoc["updated_at"]}</div>
-<h1>Foreign SaaS Launch &amp; Privacy Friction Index</h1>
-<p class="lead">Objective, source-cited 0–100 friction benchmark across <strong>{jdoc["jurisdiction_count"]} jurisdictions ({jdoc["countries_represented"]} countries incl. EU-27)</strong> and <strong>{len(pdoc["providers"])} privacy representative providers</strong>. Measures what actually blocks a foreign SaaS or dev tool with no local entity: digital VAT, local privacy reps, government portal walls, and cross-border cloud rules.</p>
-
-<div class="kpiGrid">
-  <div class="kpi"><strong>{jdoc["countries_represented"]}</strong><span>Countries covered ({jdoc["jurisdiction_count"]} ranked rows)</span></div>
-  <div class="kpi"><strong>{mor_ready}</strong><span>MoR-Ready green-light markets</span></div>
-  <div class="kpi"><strong>{red_count}</strong><span>Local-counsel-required markets</span></div>
-  <div class="kpi"><strong>{len(pdoc["providers"])}</strong><span>Privacy rep providers benchmarked</span></div>
-</div>
-
-<section class="mapCard" aria-label="Global compliance friction map">
-  <div class="mapTop">
-    <h2>Global friction map</h2>
-    <div class="legend">
-      <span class="leg"><span class="sw" style="background:#dc2626"></span>Severe (60–100)</span>
-      <span class="leg"><span class="sw" style="background:#f97316"></span>High (38–59)</span>
-      <span class="leg"><span class="sw" style="background:#f59e0b"></span>Moderate (18–37)</span>
-      <span class="leg"><span class="sw" style="background:#10b981"></span>Low (0–17)</span>
-      <span class="leg"><span class="sw" style="background:#e2e8f0;border:1px solid #cbd5e1"></span>Not benchmarked yet</span>
-    </div>
+<div class="intro">
+  <div><h1>SaaS launch friction index</h1>
+    <p>Compare tax, privacy, filing and cloud requirements for foreign SaaS companies without a local entity.</p>
   </div>
-  <div class="mapBox" id="mapBox">
+  <div class="date">{icon("calendar")} Updated {e(jdoc["updated_at"])}</div>
+</div>
+<section class="atlas panel" aria-label="Global friction map">
+  <div class="canvas">
     {build_map_svg(world_map, jurisdictions)}
-    <div class="mapTip" id="mapTip"></div>
+    <div class="zoom" role="group" aria-label="Map controls">
+      <button id="in" aria-label="Zoom in">{icon("plus")}</button>
+      <button id="out" aria-label="Zoom out" disabled>{icon("minus")}</button>
+      <button id="reset" aria-label="Reset map" disabled>{icon("reset")}</button>
+    </div>
+    <small class="credit">Natural Earth</small>
+    <div id="tip" role="tooltip"></div>
+  </div>
+  <div class="summary">
+    <div class="numbers">
+      <div><strong>{count}</strong>Jurisdictions</div>
+      <div><strong>{jdoc["countries_represented"]}</strong>Countries</div>
+    </div>
+    <div class="scale"><h2>Friction score</h2><a href="/methodology/">How it works →</a></div>
+    <svg class="distribution" aria-hidden="true" viewBox="0 0 {count} 10" preserveAspectRatio="none">{bands}</svg>
+    <div class="tiers" role="group" aria-label="Filter by friction score">{legend}</div>
+    <div class="unratedKey"><i></i> Not benchmarked</div>
   </div>
 </section>
 
-<section aria-label="Country friction leaderboard">
-  <div class="mapTop">
-    <h2>Jurisdiction friction leaderboard</h2>
-    <span style="font-size:.86rem;color:var(--dim)">Click any country for its full 4-pillar dossier &amp; provider coverage, or select 2–4 checkboxes to compare.</span>
+<section id="rankings" aria-labelledby="indexTitle">
+  <div class="row">
+    <div class="rankHeading"><h2 id="indexTitle">Jurisdiction rankings <span id="count" aria-live="polite">{count}</span></h2>
+      <span class="instruction">Select 2–4 rows to compare</span></div>
+    <a class="btn" href="/api/v1/leaderboard.csv" download>{icon("download")} Download CSV</a>
   </div>
-  <div class="controls">
-    <input id="q" type="search" placeholder="Filter by country or code (e.g. Egypt, VN, Brazil)..." aria-label="Filter jurisdictions">
-    <select id="fRegion" aria-label="Filter by region">
-      <option value="">All regions</option>
-      <option value="MENA">MENA</option>
-      <option value="Africa">Africa</option>
-      <option value="APAC">APAC</option>
-      <option value="Europe">Europe</option>
-      <option value="Eurasia">Eurasia</option>
-      <option value="Americas">Americas</option>
-    </select>
-    <select id="fVerdict" aria-label="Filter by launch verdict">
-      <option value="">All verdicts</option>
-      <option value="green_mor">MoR-Ready</option>
-      <option value="yellow_caution">Caution</option>
-      <option value="red_local_counsel">Local Counsel</option>
-    </select>
-    <select id="fMaturity" aria-label="Filter by regulatory maturity">
-      <option value="">All maturity levels</option>
-      <option value="enacted_active">Enacted</option>
-      <option value="partial_or_pending">Partial / Pending</option>
-      <option value="no_comprehensive_law">No Omnibus Law</option>
-    </select>
+  <div class="filters">
+    <label class="search">{icon("search")}<input id="q" type="search" placeholder="Search by name or code" aria-label="Search jurisdictions"></label>
+    <select id="region" aria-label="Region"><option value="">All regions</option>{options({region: region for region in regions})}</select>
+    <select id="verdict" aria-label="Launch verdict"><option value="">All verdicts</option>{options(verdict_options)}</select>
+    <select id="maturity" aria-label="Regulatory maturity"><option value="">Law status</option>{options(MATURITY_LABEL)}</select>
+    <select id="order" aria-label="Sort rankings">{options(headings | {"rank": "Rank"})}</select>
+    <button id="direction" class="btn" aria-label="Reverse order">↑</button>
+    <button id="clear" hidden>Reset filters</button>
   </div>
-  <div class="compareBar" id="compareBar" hidden>
-    <span id="compareCount">0 countries selected</span>
-    <div style="display:flex;gap:8px">
-      <button type="button" id="compareBtn">Compare side by side</button>
-      <button type="button" class="ghost" id="clearCmp">Clear</button>
-    </div>
-  </div>
-  <div class="compareDrawer" id="compareDrawer" hidden></div>
-  <div class="tableWrap">
-    <table id="lb">
-      <thead>
-        <tr>
-          <th style="width:32px"></th>
-          <th class="sortable num" data-sort="rank">#</th>
-          <th>Jurisdiction</th>
-          <th>Region</th>
-          <th class="sortable" data-sort="total">Friction (0–100)</th>
-          <th class="sortable num" data-sort="tax">Tax</th>
-          <th class="sortable num" data-sort="rep">Rep</th>
-          <th class="sortable num" data-sort="portals">Portals</th>
-          <th class="sortable num" data-sort="cloud">Cloud</th>
-          <th>Launch verdict</th>
-          <th>Law maturity</th>
-        </tr>
-      </thead>
+  <div class="panel rankings">
+    <table id="index">
+      <thead><tr><th class="check" aria-label="Compare up to four jurisdictions"></th>{columns}</tr></thead>
       <tbody>{"".join(rows)}</tbody>
     </table>
+    <div id="empty" hidden>No matching jurisdictions. Try another search or reset the filters.</div>
   </div>
 </section>
-"""
-
-    js = f"""
-const CMP = {json.dumps(compact_compare, separators=(",", ":"))};
-const tip = document.getElementById('mapTip'), box = document.getElementById('mapBox');
-for (const el of document.querySelectorAll('.mapCountry, .mapPin')) {{
-  el.addEventListener('mousemove', ev => {{
-    const r = box.getBoundingClientRect();
-    tip.innerHTML = '<strong>' + el.dataset.name + ' (' + el.dataset.code + ')</strong>' +
-      'Friction: ' + el.dataset.score + '/100 (' + el.dataset.tier + ')<br><small>' +
-      el.dataset.verdict + ' · ' + el.dataset.maturity + '</small>';
-    tip.style.display = 'block';
-    const x = Math.min(r.width - 250, Math.max(8, ev.clientX - r.left + 14));
-    const y = Math.max(8, ev.clientY - r.top - 52);
-    tip.style.left = x + 'px'; tip.style.top = y + 'px';
-  }});
-  el.addEventListener('mouseleave', () => {{ tip.style.display = 'none'; }});
-  el.addEventListener('click', () => {{ location.href = el.dataset.href; }});
-}}
-const q = document.getElementById('q'), fr = document.getElementById('fRegion'), fv = document.getElementById('fVerdict'), fm = document.getElementById('fMaturity');
-const tbody = document.querySelector('#lb tbody');
-const allRows = [...tbody.querySelectorAll('tr')];
-function filterRows() {{
-  const term = q.value.trim().toLowerCase(), reg = fr.value, ver = fv.value, mat = fm.value;
-  const visibleCodes = new Set();
-  for (const tr of allRows) {{
-    const ok = (!term || tr.dataset.name.includes(term) || tr.dataset.code.toLowerCase().includes(term))
-      && (!reg || tr.dataset.region === reg)
-      && (!ver || tr.dataset.verdict === ver)
-      && (!mat || tr.dataset.maturity === mat);
-    tr.hidden = !ok;
-    if (ok) visibleCodes.add(tr.dataset.code);
-  }}
-  for (const el of document.querySelectorAll('.mapCountry, .mapPin')) {{
-    el.classList.toggle('dim', !visibleCodes.has(el.dataset.code));
-  }}
-}}
-for (const inp of [q, fr, fv, fm]) inp.addEventListener('input', filterRows);
-
-let sortKey = 'total', sortDir = -1;
-for (const th of document.querySelectorAll('th.sortable')) {{
-  th.addEventListener('click', () => {{
-    const k = th.dataset.sort;
-    sortDir = (sortKey === k) ? -sortDir : (k === 'rank' ? 1 : -1);
-    sortKey = k;
-    allRows.sort((a, b) => (Number(a.dataset[k]) - Number(b.dataset[k])) * sortDir);
-    for (const tr of allRows) tbody.appendChild(tr);
-  }});
-}}
-
-const bar = document.getElementById('compareBar'), cnt = document.getElementById('compareCount'), drawer = document.getElementById('compareDrawer');
-const chosen = () => [...document.querySelectorAll('.cmpCheck:checked')].map(c => c.value);
-function syncCompare() {{
-  const picks = chosen();
-  bar.hidden = picks.length < 2;
-  cnt.textContent = picks.length + ' countries selected (pick 2–4)';
-  if (picks.length < 2) drawer.hidden = true;
-}}
-for (const chk of document.querySelectorAll('.cmpCheck')) {{
-  chk.addEventListener('change', () => {{
-    if (chosen().length > 4) chk.checked = false;
-    syncCompare();
-  }});
-}}
-document.getElementById('clearCmp').addEventListener('click', () => {{
-  for (const chk of document.querySelectorAll('.cmpCheck:checked')) chk.checked = false;
-  syncCompare();
-}});
-document.getElementById('compareBtn').addEventListener('click', () => {{
-  const picks = chosen();
-  drawer.innerHTML = '<div class="compareGrid">' + picks.map(code => {{
-    const c = CMP[code];
-    return '<div class="cmpCard"><h3><a href="' + c.href + '">' + c.name + ' (' + code + ')</a></h3>' +
-      '<div class="cmpRow"><span>Friction score</span><strong>' + c.score.total + '/100 (' + c.score.tier + ')</strong></div>' +
-      '<div class="cmpRow"><span>Launch verdict</span><strong>' + c.verdict + '</strong></div>' +
-      '<div class="cmpRow"><span>Digital VAT</span><strong>' + c.vat + '</strong></div>' +
-      '<div class="cmpRow"><span>MoR solves tax?</span><strong>' + c.mor + '</strong></div>' +
-      '<div class="cmpRow"><span>Local rep</span><strong>' + c.rep + ' (' + c.self_serve + ')</strong></div>' +
-      '<div class="cmpRow"><span>US/EU cloud</span><strong>' + c.cloud + '</strong></div>' +
-      '<div class="cmpRow"><span>Breach window</span><strong>' + c.breach + '</strong></div></div>';
-  }}).join('') + '</div>';
-  drawer.hidden = false;
-}});
+<div id="tray" hidden>
+  <div id="picks"></div>
+  <span id="hint" role="status"></span>
+  <button id="clearPicks">Clear</button><button id="open" class="btn primary">Compare</button>
+</div>
+<dialog id="compare" aria-labelledby="compareTitle">
+  <div class="row"><h2 id="compareTitle">Compare jurisdictions</h2><form method="dialog"><button aria-label="Close">{icon("close")}</button></form></div>
+  <div id="comparison"></div>
+</dialog>
+<script type="application/json" id="data">{compare_data}</script>
 """
 
     jsonld = [
@@ -577,8 +412,34 @@ document.getElementById('compareBtn').addEventListener('click', () => {{
         "home",
         body,
         jsonld,
-        js,
+        "index.js",
     )
+
+
+def responsive_table(headers: list[str], rows: list[list[str]]) -> str:
+    """Rows contain escaped HTML. Repeat field labels when small screens stack cells."""
+    headings = "".join(f'<th scope="col">{e(label)}</th>' for label in headers)
+    body = []
+    for row in rows:
+        cells = "".join(
+            f'<td data-label="{e(label)}">{cell}</td>'
+            for label, cell in zip(headers, row, strict=True)
+        )
+        body.append(f'<tr>{cells}</tr>')
+    return (f'<div class="panel"><table class="records"><thead><tr>{headings}</tr></thead>'
+            f'<tbody>{"".join(body)}</tbody></table></div>')
+
+
+def provider_link(p: dict) -> str:
+    return f'<strong><a href="{e(p["url"])}" target="_blank" rel="noopener noreferrer">{e(p["name"])}</a></strong>'
+
+
+def services(p: dict) -> list[str]:
+    return [
+        e(human(p["handles_portal_filings"])),
+        "Yes" if p["dpo_available"] else "No",
+        e(human(p["api_or_mcp"])),
+    ]
 
 
 def build_country_page(c: dict, providers: list[dict]) -> str:
@@ -590,61 +451,53 @@ def build_country_page(c: dict, providers: list[dict]) -> str:
     prov_rows = []
     for p in providers:
         st = provider_status_for_country(p, code)
-        if st == "none":
+        # Dossiers list available service or advisory coverage. Plans are in the provider matrix.
+        if st not in ("live", "referral"):
             continue
-        st_label = {"live": "Live", "planned": "Planned / Waitlist", "referral": "Partner / Advisory"}[st]
-        st_cls = {"live": "live", "planned": "prelaunch_waitlist", "referral": "enacted_active"}[st]
-        prov_rows.append(
-            f'<tr><td><strong><a href="{e(p["url"])}" target="_blank" rel="noopener noreferrer">{e(p["name"])}</a></strong></td>'
-            f'<td><span class="pill {st_cls}">{st_label}</span></td>'
-            f'<td>{e(p["starting_price_display"])}</td>'
-            f'<td>{e(human(p["handles_portal_filings"]))}</td>'
-            f'<td>{"Yes" if p["dpo_available"] else "No"}</td>'
-            f'<td>{e(human(p["api_or_mcp"]))}</td></tr>'
-        )
+        st_label = "Live" if st == "live" else "Partner / Advisory"
+        prov_rows.append([
+            provider_link(p), pill(st, st_label), e(p["starting_price_display"]), *services(p),
+        ])
     if not prov_rows:
-        prov_table = '<p style="color:var(--muted);margin:8px 0 0">No tracked self-serve or specialist privacy representative provider currently lists live coverage for this jurisdiction. Foreign SaaS teams typically rely on local law firms or verify whether exemptions apply.</p>'
+        prov_table = '<p class="notice">No benchmarked provider lists live or advisory coverage here.</p>'
     else:
-        prov_table = (
-            '<div class="tableWrap" style="margin-bottom:0"><table>'
-            '<thead><tr><th>Provider</th><th>Status</th><th>Published starting price</th><th>Portal filings</th><th>DPO</th><th>API / MCP</th></tr></thead>'
-            f'<tbody>{"".join(prov_rows)}</tbody></table></div>'
+        prov_table = responsive_table(
+            ["Provider", "Status", "Starting price", "Portal filings", "DPO", "API / MCP"], prov_rows
         )
 
     deep_guide = PORTERLY_GUIDES.get(code)
     guide_callout = (
-        f'<div class="card" style="margin-bottom:24px;border-left:4px solid var(--ink)"><h3>Operational deep-dive guide</h3>'
-        f'<p>Read the full foreign-SaaS operational walkthrough and preparation checklist on Porterly: '
-        f'<a href="{e(deep_guide)}" target="_blank" rel="noopener noreferrer">{e(deep_guide)} &rarr;</a></p></div>'
-        if deep_guide
-        else ""
+        f'<p class="guide"><a href="{e(deep_guide)}">Operational guide for {e(c["name"])} on Porterly {icon("external")}</a></p>'
+        if deep_guide else ""
     )
-
+    kpis = "".join(
+        f'<a href="#{key}"><span>{label}</span><b>{s[key]}<small> / {limit}</small></b>'
+        f'{bar(s[key], limit)}</a>' for key, (label, limit) in PILLARS.items()
+    )
     sources_html = "".join(
         f'<li>{f"<a href=\"{e(src)}\" target=\"_blank\" rel=\"noopener noreferrer\">{e(src)}</a>" if str(src).startswith("http") else e(src)}</li>'
         for src in (c.get("primary_sources") or [])
     )
 
     body = f"""
-<div class="crumbs"><a href="/">Country Index</a><span>/</span><span>{e(c["name"])} ({code})</span></div>
-<div class="eyebrow">{e(c["region"])} · Rank #{c["rank"]} of 60 · {e(c["status_2026"])}</div>
-<h1>{e(c["name"])} — Foreign SaaS Compliance Profile</h1>
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px">
-  <span class="pill {s["tier"]}">Friction {s["total"]}/100 ({s["tier"]})</span>
-  <span class="pill {ver}">{VERDICT_LABEL[ver]}</span>
-  <span class="pill {mat}">{MATURITY_LABEL[mat]}</span>
+<a class="back" href="/#rankings">{icon("back")} Country index</a>
+<div class="country">
+  <div>
+    <div class="meta">{code} &nbsp; / &nbsp; {e(c["region"])} &nbsp; / &nbsp; Rank {c["rank"]} of 60</div>
+    <h1>{e(c["name"])}</h1>
+    <div class="tags">{pill(ver, VERDICT_LABEL[ver])}{pill(mat, MATURITY_LABEL[mat])}</div>
+  </div>
+  <div class="total {s["tier"]}">
+    <div>Friction score</div><b>{s["total"]}<small> / 100</small></b>
+    {pill(s["tier"], s["tier"])}
+  </div>
 </div>
-
-<div class="kpiGrid">
-  <div class="kpi"><strong>{s["tax"]}/20</strong><span>Billing &amp; Digital Tax</span></div>
-  <div class="kpi"><strong>{s["rep"]}/25</strong><span>Local Privacy Rep</span></div>
-  <div class="kpi"><strong>{s["portals"]}/30</strong><span>Portals, Licenses &amp; Blocking</span></div>
-  <div class="kpi"><strong>{s["cloud"]}/25</strong><span>Cloud &amp; Transfers</span></div>
-</div>
-
+<p class="status">{e(c["status_2026"])}</p>
+<div class="kpis panel">{kpis}</div>
+<div class="row"><h2>Score breakdown</h2><a href="/methodology/">Methodology →</a></div>
 <div class="grid2">
-  <div class="card">
-    <h3>1. Billing &amp; Digital Tax ({s["tax"]}/20)</h3>
+  <div class="card" id="tax">
+    <h3><span>01</span> Billing &amp; digital tax</h3>
     <p>{e(vb["notes"])}</p>
     <dl class="kv">
       <dt>Digital VAT / GST</dt><dd>{e(vb["digital_vat_rate"])}</dd>
@@ -654,8 +507,8 @@ def build_country_page(c: dict, providers: list[dict]) -> str:
       <dt>MoR handles cleanly</dt><dd>{"Yes (e.g. Paddle)" if vb["mor_handles_cleanly"] else "No / Partial"}</dd>
     </dl>
   </div>
-  <div class="card">
-    <h3>2. Privacy &amp; Local Representative ({s["rep"]}/25)</h3>
+  <div class="card" id="rep">
+    <h3><span>02</span> Privacy &amp; local representation</h3>
     <p>{e(pr["notes"])}</p>
     <dl class="kv">
       <dt>Statute</dt><dd>{e(pr["statute"])}</dd>
@@ -665,8 +518,8 @@ def build_country_page(c: dict, providers: list[dict]) -> str:
       <dt>Self-serve rep today</dt><dd>{e(human(pr["self_serve_rep_available"]))}</dd>
     </dl>
   </div>
-  <div class="card">
-    <h3>3. Government Portals &amp; Filings ({s["portals"]}/30)</h3>
+  <div class="card" id="portals">
+    <h3><span>03</span> Government portals &amp; filings</h3>
     <p>{e(pf["notes"])}</p>
     <dl class="kv">
       <dt>Mandatory registration</dt><dd>{"Yes" if pf["mandatory_registration"] else "No"}</dd>
@@ -676,8 +529,8 @@ def build_country_page(c: dict, providers: list[dict]) -> str:
       <dt>Filing clock / SLA</dt><dd>{e(pf["filing_clock_or_sla"])}</dd>
     </dl>
   </div>
-  <div class="card">
-    <h3>4. Cloud Hosting &amp; Transfers ({s["cloud"]}/25)</h3>
+  <div class="card" id="cloud">
+    <h3><span>04</span> Cloud hosting &amp; transfers</h3>
     <p>{e(ct["notes"])}</p>
     <dl class="kv">
       <dt>US/EU cloud hosting</dt><dd>{e(human(ct["us_eu_cloud_allowed"]))}</dd>
@@ -688,16 +541,14 @@ def build_country_page(c: dict, providers: list[dict]) -> str:
   </div>
 </div>
 
-{guide_callout}
-
-<section style="margin-bottom:28px">
-  <h2>Benchmarked providers for {e(c["name"])}</h2>
+<section>
+  <div class="row"><h2>Provider availability</h2><a href="/providers/">All providers →</a></div>
   {prov_table}
 </section>
-
-<section class="card">
-  <h3>Primary sources</h3>
-  <ul style="margin:10px 0 0;padding-left:20px;line-height:1.7">{sources_html}</ul>
+<section class="card sources">
+  <h2>Sources</h2>
+  <ul>{sources_html}</ul>
+  {guide_callout}
 </section>
 """
 
@@ -742,40 +593,38 @@ def build_providers_page(pdoc: dict) -> str:
             if p.get("pricing_url")
             else e(p["starting_price_display"])
         )
-        prows.append(
-            f'<tr>'
-            f'<td><strong><a href="{e(p["url"])}" target="_blank" rel="noopener noreferrer">{e(p["name"])}</a></strong></td>'
-            f'<td><span class="pill {e(p["model"])}">{e(human(p["model"]))}</span></td>'
-            f'<td>{price_cell}</td>'
-            f'<td class="num">{len(live)}</td>'
-            f'<td>{", ".join(non_eu_live) if non_eu_live else "—"}</td>'
-            f'<td>{", ".join(planned) if planned else "—"}</td>'
-            f'<td>{e(human(p["handles_portal_filings"]))}</td>'
-            f'<td>{"Yes" if p["dpo_available"] else "No"}</td>'
-            f'<td>{e(human(p["api_or_mcp"]))}</td>'
-            f'</tr>'
-        )
+        prows.append([
+            provider_link(p), pill(p["model"], human(p["model"])), price_cell, str(len(live)),
+            e(", ".join(non_eu_live)) or "—", e(", ".join(planned)) or "—", *services(p),
+        ])
 
     key_markets = ["EU", "GB", "CH", "TR", "TH", "KR", "CN", "EG", "SA", "AE", "VN", "ID", "EC", "PE", "RW"]
-    heat_head = "".join(f'<th class="cc"><a href="/countries/{m.lower()}/">{m}</a></th>' for m in key_markets)
-    heat_rows = []
-    for p in providers:
-        cells = []
-        for m in key_markets:
-            st = provider_status_for_country(p, m)
-            if st == "live":
-                cells.append('<td class="cell-live">Live</td>')
-            elif st == "planned":
-                cells.append('<td class="cell-plan">Waitlist</td>')
-            elif st == "referral":
-                cells.append('<td class="cell-ref">Partner</td>')
-            else:
-                cells.append('<td class="cell-none">·</td>')
-        heat_rows.append(f'<tr><td><strong>{e(p["name"])}</strong></td>{"".join(cells)}</tr>')
+
+    def coverage(markets: list[str], layout: str) -> str:
+        # Multiple short tables keep all coverage visible on phones without horizontal scrolling.
+        head = "".join(f'<th scope="col"><a href="/countries/{m.lower()}/">{m}</a></th>' for m in markets)
+        rows = []
+        for provider in providers:
+            cells = []
+            for m in markets:
+                status = provider_status_for_country(provider, m)
+                label = {"live": "Live", "planned": "Waitlist", "referral": "Partner", "none": "None"}[status]
+                cells.append(f'<td><span class="tile {status}" title="{m} · {label}">{label}</span></td>')
+            rows.append(f'<tr><th scope="row">{e(provider["name"])}</th>{"".join(cells)}</tr>')
+        return (f'<table class="heat {layout}"><thead><tr><th>Provider</th>{head}</tr></thead>'
+                f'<tbody>{"".join(rows)}</tbody></table>')
+
+    heat = coverage(key_markets, "wide") + "".join(
+        coverage(key_markets[i:i + 5], "compact") for i in range(0, len(key_markets), 5)
+    )
+    provider_table = responsive_table(
+        ["Provider", "Model", "Starting price", "Live countries", "Outside Europe", "Planned",
+         "Portal filings", "DPO", "API / MCP"], prows
+    )
 
     mor_cards = "".join(
         f'<div class="card"><h3><a href="{e(m.get("url", "#"))}" target="_blank" rel="noopener noreferrer">{e(m["name"])}</a>'
-        f' <span class="pill {"green_mor" if m.get("status_2026") == "active" else "yellow_caution"}" style="vertical-align:middle;margin-left:6px">{e(human(m.get("status_2026", "active")))}</span></h3>'
+        f' <span class="pill {"green_mor" if m.get("status_2026") == "active" else "yellow_caution"}">{e(human(m.get("status_2026", "active")))}</span></h3>'
         f'<p>{e(m.get("notes") or "")}</p>'
         f'<dl class="kv"><dt>Model</dt><dd>{e(human(m.get("model", "")))}</dd>'
         f'<dt>Tax / VAT scope</dt><dd>{e(m.get("vat_tax_countries_coverage") or "Indirect tax / VAT")}</dd>'
@@ -785,39 +634,30 @@ def build_providers_page(pdoc: dict) -> str:
     )
 
     body = f"""
-<div class="eyebrow">Objective Provider Coverage &amp; Transparency Matrix · Updated {pdoc["updated_at"]}</div>
-<h1>Global Privacy Representative Provider Benchmark</h1>
-<p class="lead">Quantitative comparison of <strong>{len(providers)} privacy representative providers</strong> across published pricing transparency, live vs. planned country coverage, government portal filing depth, DPO bundling, and developer tooling (API/MCP).</p>
-
-<section style="margin-bottom:32px">
-  <h2>Provider comparison table</h2>
-  <div class="tableWrap">
-    <table>
-      <thead>
-        <tr>
-          <th>Provider</th><th>Model</th><th>Published starting price</th><th class="num">Live countries</th>
-          <th>Non-EU live</th><th>Planned / Waitlist</th><th>Portal filings</th><th>DPO</th><th>API / MCP</th>
-        </tr>
-      </thead>
-      <tbody>{"".join(prows)}</tbody>
-    </table>
+<div class="intro">
+  <div><h1>Provider benchmark</h1>
+    <p>Compare {len(providers)} privacy representative providers by published prices, live coverage, filing support and developer tools.</p>
   </div>
+  <div class="date">{icon("calendar")} Updated {e(pdoc["updated_at"])}</div>
+</div>
+<div class="jump"><a href="#providers">Privacy representatives</a><a href="#coverage">Coverage matrix</a><a href="#tax">MoR &amp; tax engines</a></div>
+<section id="providers">
+  <h2>Privacy representatives</h2>
+  {provider_table}
+  <p class="note">Live counts exclude waitlists and referral networks. “Outside Europe” excludes the EU, UK, Switzerland, Norway, Iceland, Liechtenstein and Monaco.</p>
 </section>
-
-<section style="margin-bottom:32px">
-  <h2>Coverage heatmap: European commodity floor vs. non-EU gap</h2>
-  <p class="lead" style="margin-bottom:14px">Live self-serve coverage clusters heavily in Europe (EU, UK, Switzerland) and Türkiye. Outside Europe, only Thailand (Kooru/Formiti) and South Korea (KoreaAgent) have dedicated local-rep providers—leaving Egypt, Saudi Arabia, Vietnam, Indonesia, Ecuador, Peru, and Rwanda without live self-serve checkouts.</p>
-  <div class="tableWrap">
-    <table class="heat">
-      <thead><tr><th>Provider</th>{heat_head}</tr></thead>
-      <tbody>{"".join(heat_rows)}</tbody>
-    </table>
+<section id="coverage">
+  <h2>Coverage by market</h2>
+  <div class="insights">
+    <p><strong>€150–€420 / year</strong>Entry prices for European self-service plans at DataRep, Prighter and Engage Compliance.</p>
+    <p><strong>Self-service gaps</strong>No provider in this sample lists live coverage in Egypt, Saudi Arabia, Vietnam, Indonesia, Ecuador, Peru or Rwanda.</p>
   </div>
+  <div class="panel">{heat}</div>
+  <p class="note">Partner means referral or advisory support. Waitlist marks planned coverage. Live includes both self-service and quoted plans.</p>
 </section>
-
-<section>
-  <h2>Merchant of Record &amp; tax engines (Pillar 1 only)</h2>
-  <p class="lead" style="margin-bottom:16px">MoRs cleanly absorb non-resident B2C digital VAT in most countries (solving Pillar 1), but none act as a statutory local privacy representative or file PDPL/PDPA regulator registrations.</p>
+<section id="tax">
+  <h2>Merchant of Record &amp; tax engines</h2>
+  <p class="lead">These services address billing and tax. None of the four offers statutory privacy representation or regulator filings.</p>
   <div class="grid2">{mor_cards}</div>
 </section>
 """
@@ -840,41 +680,46 @@ def build_providers_page(pdoc: dict) -> str:
 
 def build_methodology_page(portal_doc: dict) -> str:
     probes = portal_doc.get("probes") or []
-    probe_rows = "".join(
-        f'<tr><td><strong><a href="/countries/{r["code"].lower()}/">{e(r["country"])}</a></strong></td>'
-        f'<td>{e(r["regulator"])}</td>'
-        f'<td><a href="{e(r["url"])}" target="_blank" rel="noopener noreferrer">{e(r["url"])}</a></td>'
-        f'<td><span class="pill {e(r["status"])}">{e(human(r["status"]))}</span></td>'
-        f'<td class="num">{e(r["http_code"] or "—")}</td>'
-        f'<td class="num">{r["latency_ms"]} ms</td>'
-        f'<td style="color:var(--dim)">{e(r["note"])}</td></tr>'
+    probe_rows = [
+        [
+            f'<strong><a href="/countries/{r["code"].lower()}/">{e(r["country"])}</a></strong>',
+            f'<a href="{e(r["url"])}">{e(r["regulator"])} ↗</a>',
+            pill(r["status"], human(r["status"])), e(r["http_code"] or "—"),
+            f'{r["latency_ms"]} ms', e(r["note"]) or "—",
+        ]
         for r in probes
-    )
+    ]
+    monitor = responsive_table(["Country", "Regulator portal", "Status", "HTTP", "Latency", "Note"], probe_rows)
     body = f"""
-<div class="eyebrow">Open-Source Rubric · MIT Licensed</div>
-<h1>Methodology &amp; Live Regulator Portal Monitor</h1>
-<p class="lead">Every score on RegBench is computed deterministically by <a href="https://github.com/porterly-ai/regbench/blob/main/scripts/score.py" target="_blank" rel="noopener noreferrer"><code>scripts/score.py</code></a> from auditable JSON in GitHub. Pull requests with primary statutory citations are welcome.</p>
-
+<div class="intro">
+  <div><h1>Methodology</h1>
+    <p>RegBench adds four scores to measure launch friction from 0 to 100. Higher scores indicate more obstacles for a foreign SaaS company without a local entity.</p>
+  </div>
+  <a class="btn" href="{REPO}/blob/main/scripts/score.py">{icon("code")} Scoring code {icon("external")}</a>
+</div>
+<div class="jump"><a href="#rubric">Scoring rubric</a><a href="#maturity">Law status</a><a href="#monitor">Portal monitor</a><a href="#exports">Data exports</a></div>
+<section id="rubric">
+<h2>Scoring rubric</h2>
 <div class="grid2">
   <div class="card">
-    <h3>Pillar 1: Billing &amp; Digital Tax (0–20)</h3>
-    <ul style="margin:10px 0 0;padding-left:18px;color:var(--muted);line-height:1.65">
+    <h3><span>01</span>Billing &amp; digital tax · 20 pts</h3>
+    <ul>
       <li><strong>+12</strong> if major Merchants of Record (e.g. Paddle) cannot cleanly handle B2C digital VAT/tax</li>
       <li><strong>+6</strong> if direct non-resident registration requires a local fiscal representative</li>
       <li><strong>+2</strong> if no clean B2B reverse-charge exclusion applies</li>
     </ul>
   </div>
   <div class="card">
-    <h3>Pillar 2: Local Privacy Representative (0–25)</h3>
-    <ul style="margin:10px 0 0;padding-left:18px;color:var(--muted);line-height:1.65">
+    <h3><span>02</span>Local privacy representative · 25 pts</h3>
+    <ul>
       <li><strong>+11</strong> mandatory rep / <strong>+6</strong> draft or partial / <strong>+4</strong> high-threshold only (0 if no omnibus privacy law is enacted)</li>
       <li><strong>+5</strong> if statute imposes unlimited liability on the local representative (e.g. Thailand PDPA §37(5))</li>
-      <li><strong>+9</strong> if no self-serve rep provider exists / <strong>+6</strong> niche high-cost or quote-only / <strong>+0</strong> commodity self-serve live</li>
+      <li><strong>+9</strong> if a rep rule applies and no self-serve provider exists / <strong>+6</strong> niche high-cost or quote-only / <strong>+0</strong> commodity self-serve live</li>
     </ul>
   </div>
   <div class="card">
-    <h3>Pillar 3: Portals, Licenses &amp; Blocking (0–30)</h3>
-    <ul style="margin:10px 0 0;padding-left:18px;color:var(--muted);line-height:1.65">
+    <h3><span>03</span>Portals, licenses &amp; blocking · 30 pts</h3>
+    <ul>
       <li><strong>+8</strong> mandatory regulator database/controller registration</li>
       <li><strong>+8</strong> local National ID, consular/MOFA attestation, or local-branch portal wall</li>
       <li><strong>+8</strong> pre-approval license or mandatory fixed-clock filing dossier</li>
@@ -882,8 +727,8 @@ def build_methodology_page(portal_doc: dict) -> str:
     </ul>
   </div>
   <div class="card">
-    <h3>Pillar 4: Cloud &amp; Cross-Border Transfers (0–25)</h3>
-    <ul style="margin:10px 0 0;padding-left:18px;color:var(--muted);line-height:1.65">
+    <h3><span>04</span>Cloud &amp; cross-border transfers · 25 pts</h3>
+    <ul>
       <li><strong>+18</strong> strict data localization / <strong>+12</strong> prior transfer permit or mandatory government TIA / <strong>+5</strong> SCCs or safeguards / <strong>+0</strong> free transfer</li>
       <li><strong>+4</strong> explicit overseas-storage authorization certificate required</li>
       <li><strong>+3</strong> mandatory DPO / <strong>+1</strong> conditional DPO</li>
@@ -891,25 +736,31 @@ def build_methodology_page(portal_doc: dict) -> str:
   </div>
 </div>
 
-<section class="card" style="margin-bottom:28px">
-  <h3>Regulatory maturity &amp; missing-country flags</h3>
-  <p>We never guess rules for countries without enacted statutes. Every row is tagged as <span class="pill enacted_active">Enacted</span>, <span class="pill partial_or_pending">Partial / Pending</span>, or <span class="pill no_comprehensive_law">No Omnibus Law</span> (unenacted draft bills never add local-rep friction points). Countries not yet researched appear grey on the map as <em>Not benchmarked yet</em>.</p>
 </section>
-
-<section style="margin-bottom:28px">
-  <h2>Live regulator portal reachability monitor</h2>
-  <p class="lead" style="margin-bottom:14px">Automated foreign HTTP check last run <code>{e(portal_doc.get("checked_at", "—"))}</code> via GitHub Actions. A <code>waf_or_geo_blocked</code> status indicates the regulator portal returned HTTP 403/405/429 to an automated foreign request—a practical friction signal for overseas teams.</p>
-  <div class="tableWrap">
-    <table>
-      <thead><tr><th>Country</th><th>Regulator</th><th>Portal URL</th><th>Status</th><th class="num">HTTP</th><th class="num">Latency</th><th>Note</th></tr></thead>
-      <tbody>{probe_rows}</tbody>
-    </table>
+<section class="card" id="maturity">
+  <h2>Law status &amp; missing data</h2>
+  <dl class="kv">
+    <dt>{pill("enacted_active", "Enacted")}</dt><dd>The benchmark records an active law.</dd>
+    <dt>{pill("partial_or_pending", "Partial / Pending")}</dt><dd>The framework is incomplete or pending. Check the country profile for scope and timing.</dd>
+    <dt>{pill("no_comprehensive_law", "No Omnibus Law")}</dt><dd>Draft bills contribute zero local representative points. Tax and sector rules can still affect the score.</dd>
+  </dl>
+  <p>Gray areas on the map have no score. The EU baseline counts as one jurisdiction representing 27 countries. Rank 1 has the highest friction. Ties are ordered by name.</p>
+</section>
+<section id="monitor">
+  <h2>Regulator portal monitor</h2>
+  <p class="lead">The daily check tests whether an automated request can reach each portal. A blocked request (HTTP 403, 405 or 429) does not establish a general outage.</p>
+  <div class="date">{icon("calendar")} Last check {e(portal_doc.get("checked_at", "—"))}</div>
+  {monitor}
+</section>
+<section class="card" id="exports">
+  <h2>Open data &amp; governance</h2>
+  <div class="exports">
+    <a class="btn" href="/api/v1/jurisdictions.json">Jurisdictions · JSON</a>
+    <a class="btn" href="/api/v1/providers.json">Providers · JSON</a>
+    <a class="btn" href="/api/v1/portal-status.json">Portal status · JSON</a>
+    <a class="btn" href="/api/v1/leaderboard.csv">Rankings · CSV</a>
   </div>
-</section>
-
-<section class="card">
-  <h3>Raw open-source exports &amp; governance</h3>
-  <p>Download raw machine-readable snapshots directly: <a href="/api/v1/jurisdictions.json">/api/v1/jurisdictions.json</a> · <a href="/api/v1/providers.json">/api/v1/providers.json</a> · <a href="/api/v1/leaderboard.csv">/api/v1/leaderboard.csv</a>. RegBench is maintained as an open-source MIT project by <a href="https://vitko.inc" target="_blank" rel="noopener noreferrer">Vitko, Inc.</a> (makers of <a href="https://porterly.ai" target="_blank" rel="noopener noreferrer">Porterly</a>). Porterly is scored under the exact same objective rules and clearly marked as a prelaunch waitlist.</p>
+  <p><a href="https://vitko.inc">Vitko, Inc.</a> maintains RegBench and makes Porterly. The provider benchmark applies the same criteria to Porterly, which has zero live markets. Submit corrections with statutory sources on <a href="{REPO}">GitHub</a> under the MIT license.</p>
 </section>
 """
     jsonld = {
@@ -930,12 +781,14 @@ def build_methodology_page(portal_doc: dict) -> str:
 
 def build_404() -> str:
     body = """
-<div class="eyebrow">404 · Not found</div>
-<h1>Page not found</h1>
-<p class="lead">That benchmark page does not exist. Return to the 60-jurisdiction leaderboard or provider matrix.</p>
-<p><a href="/">Go to Country Index &rarr;</a> · <a href="/providers/">Provider Benchmark &rarr;</a></p>
+<section class="missing">
+  <div class="meta">HTTP 404</div>
+  <h1>Page not found</h1>
+  <p>This address doesn’t match a page in RegBench.</p>
+  <div class="exports"><a class="btn primary" href="/">Country index →</a><a class="btn" href="/providers/">Providers</a></div>
+</section>
 """
-    html_str = shell("Page not found", "Page not found on RegBench.", "/", "home", body, {})
+    html_str = shell("Page not found", "Page not found on RegBench.", "/404.html", "", body, [])
     return html_str.replace('<meta name="viewport"', '<meta name="robots" content="noindex, nofollow">\n<meta name="viewport"', 1)
 
 
@@ -949,8 +802,9 @@ def build() -> None:
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
+    shutil.copytree(ASSETS, OUT / "assets")
 
-    (OUT / "index.html").write_text(build_home(jdoc, pdoc, world_map), encoding="utf-8")
+    (OUT / "index.html").write_text(build_home(jdoc, world_map), encoding="utf-8")
     (OUT / "providers").mkdir()
     (OUT / "providers" / "index.html").write_text(build_providers_page(pdoc), encoding="utf-8")
     (OUT / "methodology").mkdir()
@@ -1001,7 +855,7 @@ def build() -> None:
         "  Referrer-Policy: strict-origin-when-cross-origin\n"
         "  Strict-Transport-Security: max-age=31536000; includeSubDomains\n"
         "  Permissions-Policy: camera=(), microphone=(), geolocation=()\n"
-        "  Content-Security-Policy: default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'\n",
+        "  Content-Security-Policy: default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'\n",
         encoding="utf-8",
     )
     (OUT / "llms.txt").write_text(

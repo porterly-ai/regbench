@@ -1,0 +1,229 @@
+'use strict';
+
+const $ = id => document.getElementById(id);
+const records = JSON.parse($('data').textContent);
+const body = $('index').tBodies[0];
+const rows = [...body.rows];
+const links = [...$('map').querySelectorAll('.place')];
+const tiers = [...document.querySelectorAll('.tier')];
+const fields = ['region', 'maturity', 'verdict'];
+let tier = '';
+let sort = 'rank';
+let ascending = true;
+
+function normalize(text) {
+  return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+
+function filter() {
+  const query = normalize($('q').value.trim());
+  const active = new Set();
+  for (const row of rows) {
+    const d = row.dataset;
+    const matches = (!tier || d.tier === tier) &&
+      fields.every(key => !$(key).value || $(key).value === d[key]) &&
+      (normalize(records[d.code].name).includes(query) || d.code.toLowerCase() === query);
+    row.hidden = !matches;
+    if (matches) active.add(d.code);
+  }
+  for (const link of links) {
+    const dim = !active.has(link.dataset.code);
+    link.classList.toggle('dim', dim);
+    link.setAttribute('tabindex', dim ? -1 : 0);
+    link.setAttribute('aria-hidden', dim);
+  }
+  for (const button of tiers) button.setAttribute('aria-pressed', tier === button.dataset.tier);
+  $('count').textContent = active.size;
+  $('empty').hidden = active.size > 0;
+  $('clear').hidden = !query && !tier && fields.every(key => !$(key).value);
+}
+
+for (const key of fields) $(key).addEventListener('change', filter);
+$('q').addEventListener('input', filter);
+$('clear').onclick = () => {
+  for (const key of [...fields, 'q']) $(key).value = '';
+  tier = '';
+  filter();
+  $('q').focus();
+};
+for (const button of tiers) button.onclick = () => {
+  tier = tier === button.dataset.tier ? '' : button.dataset.tier;
+  filter();
+};
+
+function value({dataset}) {
+  const record = records[dataset.code];
+  if (sort === 'rank') return Number(dataset.rank);
+  if (sort === 'region') return dataset.region;
+  return record.score[sort] ?? record[sort];
+}
+
+const headings = document.querySelectorAll('[data-sort]');
+function reorder(key) {
+  ascending = key === sort ? !ascending : ['rank','name','region','verdict','maturity'].includes(key);
+  sort = key;
+  for (const th of headings) {
+    th.setAttribute('aria-sort', th.dataset.sort === sort ? (ascending ? 'ascending' : 'descending') : 'none');
+  }
+  $('order').value = key;
+  $('direction').textContent = ascending ? '↑' : '↓';
+  rows.sort((a,b) => {
+    const x = value(a), y = value(b);
+    const cmp = typeof x === 'number' ? x - y : x.localeCompare(y);
+    return (ascending ? cmp : -cmp) || a.dataset.rank - b.dataset.rank;
+  });
+  body.append(...rows);
+}
+for (const th of headings) th.querySelector('button').onclick = () => reorder(th.dataset.sort);
+$('order').onchange = () => reorder($('order').value);
+$('direction').onclick = () => reorder(sort);
+
+// Compare across filters. The native dialog handles Escape, focus trapping and focus return.
+const checks = [...body.querySelectorAll('input')];
+function selection() {
+  return checks.filter(el => el.checked);
+}
+function updateSelection() {
+  const picked = selection();
+  for (const el of checks) el.disabled = !el.checked && picked.length >= 4;
+  $('picks').replaceChildren();
+  for (const el of picked) {
+    const button = document.createElement('button');
+    button.textContent = el.value + ' ×';
+    button.setAttribute('aria-label', 'Remove ' + records[el.value].name);
+    button.onclick = () => {
+      el.checked = false;
+      updateSelection();
+      if (!$('tray').hidden) $('clearPicks').focus();
+    };
+    $('picks').append(button);
+  }
+  $('tray').hidden = !picked.length;
+  $('open').disabled = picked.length < 2;
+  $('hint').textContent = picked.length === 1 ? 'Select 1–3 more' : picked.length + ' of 4 selected';
+}
+body.onchange = updateSelection;
+body.onclick = event => {
+  if (event.target.closest('a,input') || window.getSelection().toString()) return;
+  event.target.closest('tr')?.querySelector('input').click();
+};
+$('clearPicks').onclick = () => {
+  for (const el of checks) el.checked = false;
+  updateSelection();
+};
+$('open').onclick = () => {
+  const chosen = selection().map(el => records[el.value]);
+  const table = document.createElement('table');
+  if (chosen.length > 2) table.className = 'many';
+  const top = table.createTHead().insertRow();
+  const heading = (row, scope, label) => {
+    const cell = document.createElement('th');
+    cell.scope = scope;
+    cell.append(label);
+    row.append(cell);
+  };
+  heading(top, 'col', 'Metric');
+  for (const c of chosen) {
+    const a = document.createElement('a');
+    a.href = c.href;
+    a.textContent = c.name;
+    heading(top, 'col', a);
+  }
+  const tbody = table.createTBody();
+  const metrics = [
+    ['Friction', c => c.score.total + '/100 · ' + c.score.tier],
+    ['Launch verdict', c => c.verdict], ['Law status', c => c.maturity],
+    ['Digital tax', c => c.score.tax + '/20'], ['Privacy rep', c => c.score.rep + '/25'],
+    ['Portals', c => c.score.portals + '/30'], ['Cloud transfers', c => c.score.cloud + '/25'],
+    ['Local rep rule', c => c.rep], ['Self-service', c => c.self_serve],
+    ['MoR coverage', c => c.mor], ['VAT / GST', c => c.vat],
+    ['US/EU hosting', c => c.cloud], ['Breach notice', c => c.breach]
+  ];
+  for (const [label, get] of metrics) {
+    const row = tbody.insertRow();
+    heading(row, 'row', label);
+    for (const c of chosen) {
+      const cell = row.insertCell();
+      cell.dataset.name = c.name;
+      cell.textContent = get(c);
+    }
+  }
+  $('comparison').replaceChildren(table);
+  $('comparison').scrollTo(0, 0);
+  $('compare').showModal();
+};
+
+// Display one tooltip for both SVG polygons and small-market pins.
+const tip = $('tip');
+const map = $('map');
+let drag;
+function showTip(link, x, y) {
+  const c = records[link.dataset.code];
+  const title = document.createElement('b');
+  title.textContent = c.name + ' · ' + c.score.total + '/100';
+  tip.replaceChildren(title, c.score.tier + ' · ' + c.verdict + ' · ' + c.maturity);
+  tip.classList.add('visible');
+  moveTip(x, y);
+}
+function moveTip(x, y) {
+  const left = Math.max(8, Math.min(x + 14, innerWidth - tip.offsetWidth - 8));
+  const top = y > tip.offsetHeight + 24 ? y - tip.offsetHeight - 12 : y + 14;
+  tip.style.transform = 'translate(' + left + 'px,' + top + 'px)';
+}
+function hideTip() { tip.classList.remove('visible'); }
+for (const link of links) {
+  link.onpointerenter = e => {
+    if (!drag && e.pointerType !== 'touch') showTip(link, e.clientX, e.clientY);
+  };
+  link.onpointermove = e => moveTip(e.clientX, e.clientY);
+  link.onpointerleave = link.onblur = hideTip;
+  link.onfocus = () => {
+    const rect = link.getBoundingClientRect();
+    if (link.matches(':focus-visible')) showTip(link, rect.left + rect.width/2, rect.top);
+  };
+}
+window.addEventListener('scroll', hideTip);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') hideTip(); });
+
+// Pan in the projection's coordinate system without intercepting page scroll at 1×.
+const {width, height} = map.viewBox.baseVal;
+let zoom = 1;
+function frame(cx, cy) {
+  const w = width/zoom, h = height/zoom;
+  const x = Math.max(0, Math.min(width - w, cx - w/2));
+  const y = Math.max(0, Math.min(height - h, cy - h/2));
+  map.setAttribute('viewBox', [x, y, w, h].join(' '));
+}
+function resize(z) {
+  const v = map.viewBox.baseVal;
+  zoom = z;
+  frame(v.x + v.width/2, v.y + v.height/2);
+  map.classList.toggle('zoomed', z > 1);
+  $('out').disabled = $('reset').disabled = z === 1;
+  $('in').disabled = z === 8;
+}
+$('in').onclick = () => resize(zoom * 2);
+$('out').onclick = () => resize(zoom / 2);
+$('reset').onclick = () => resize(1);
+map.onpointerdown = e => {
+  if (zoom === 1 || !e.isPrimary || e.button !== 0) return;
+  const v = map.viewBox.baseVal;
+  drag = {x:e.clientX, y:e.clientY, cx:v.x+v.width/2, cy:v.y+v.height/2};
+};
+map.onpointermove = e => {
+  if (!drag || !e.isPrimary) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (!map.hasPointerCapture(e.pointerId) && Math.hypot(dx,dy) < 4) return;
+  map.setPointerCapture(e.pointerId);
+  map.classList.add('dragging');
+  hideTip();
+  const scale = width / zoom / map.clientWidth;
+  frame(drag.cx - dx * scale, drag.cy - dy * scale);
+};
+window.addEventListener('pointerup', endDrag);
+window.addEventListener('pointercancel', endDrag);
+function endDrag() {
+  drag = null;
+  map.classList.remove('dragging');
+}
+window.addEventListener('pageshow', () => { filter(); updateSelection(); });

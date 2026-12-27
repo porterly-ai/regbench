@@ -2,6 +2,7 @@
 """Offline integrity & build checks for regbench.dev."""
 
 import json
+import struct
 import unittest
 from pathlib import Path
 
@@ -46,6 +47,64 @@ class TestRegBench(unittest.TestCase):
             self.assertTrue((OUT / rel).exists(), f"Missing {rel}")
         self.assertIn('content="noindex, nofollow"', (OUT / "404.html").read_text(encoding="utf-8"))
         self.assertNotIn("404.html", (OUT / "sitemap.xml").read_text(encoding="utf-8"))
+
+    def test_static_index_and_dossiers(self) -> None:
+        doc = json.loads((DATA / "jurisdictions.json").read_text(encoding="utf-8"))
+        home = (OUT / "index.html").read_text(encoding="utf-8")
+        table = home.split('<table id="index">', 1)[1].split("</table>", 1)[0]
+        chart = home.split('<svg id="map"', 1)[1].split("</svg>", 1)[0]
+        self.assertEqual(table.count('<tr data-code='), 60)
+        for country in doc["jurisdictions"]:
+            code = country["code"]
+            route = f'countries/{code.lower()}/'
+            with self.subTest(code=code):
+                self.assertIn(f'href="/{route}"', chart)
+                self.assertIn(f'href="/{route}"', table)
+                profile = (OUT / route / "index.html").read_text(encoding="utf-8")
+                for pillar in ("tax", "rep", "portals", "cloud"):
+                    self.assertIn(f'id="{pillar}"', profile)
+                self.assertIn(country["regulatory_maturity"], profile)
+                self.assertIn(f'<b>{country["score"]["total"]}<small> / 100', profile)
+
+    def test_provider_disclosure_and_monitor(self) -> None:
+        providers = (OUT / "providers/index.html").read_text(encoding="utf-8")
+        rows = providers.split("<tbody>", 1)[1].split("</tbody>", 1)[0].split("</tr>")[:-1]
+        self.assertEqual(len(rows), 10)
+        porterly, = [row for row in rows if ">Porterly<" in row]
+        self.assertIn(">Waitlist<", porterly)
+        self.assertIn('data-label="Live countries">0<', porterly)
+        self.assertIn(">Read-only MCP<", porterly)
+        self.assertIn("March 2027", providers)
+        monitor = (OUT / "methodology/index.html").read_text(encoding="utf-8")
+        snapshot = json.loads((OUT / "api/v1/portal-status.json").read_text(encoding="utf-8"))
+        self.assertIn(snapshot["checked_at"], monitor)
+        for probe in snapshot["probes"]:
+            self.assertIn(f'href="/countries/{probe["code"].lower()}/"', monitor)
+
+    def test_social_metadata_and_assets(self) -> None:
+        png = (OUT / "assets/social.png").read_bytes()
+        self.assertEqual(png[:8], b"\x89PNG\r\n\x1a\n")
+        self.assertEqual(struct.unpack(">II", png[16:24]), (1200, 630))
+        for asset in ["wordmark.svg", "mark.svg", "site.css", "index.js"]:
+            self.assertTrue((OUT / "assets" / asset).is_file())
+        headers = (OUT / "_headers").read_text(encoding="utf-8")
+        self.assertNotIn("unsafe-inline", headers)
+        self.assertTrue((OUT / "9d4b7c2e5f81a306e7c4128b5a09d3f1.txt").is_file())
+        pages = list(OUT.rglob("*.html"))
+        self.assertEqual(len(pages), 64)
+        for path in pages:
+            with self.subTest(path=path):
+                page = path.read_text(encoding="utf-8")
+                self.assertIn('name="twitter:card" content="summary_large_image"', page)
+                for key in ('property="og:image"', 'name="twitter:image"'):
+                    self.assertIn(f'{key} content="https://regbench.dev/assets/social.png"', page)
+                ld = page.split('<script type="application/ld+json">', 1)[1].split('</script>', 1)[0]
+                types = {item["@type"] for item in json.loads(ld)}
+                self.assertIn("WebPage", types)
+                if path == OUT / "index.html":
+                    self.assertTrue({"WebSite", "Dataset"} <= types)
+                elif path != OUT / "404.html":
+                    self.assertIn("BreadcrumbList", types)
 
 
 if __name__ == "__main__":

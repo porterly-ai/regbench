@@ -1,0 +1,39 @@
+<!doctype html>
+<!-- After building, serve the repo root locally. Capture this page at 1200 by 630, DPR 1. -->
+<html lang="en">
+<meta charset="utf-8">
+<title>RegBench social card</title>
+<style>
+*{box-sizing:border-box}
+body{background:#0b1023;color:white;margin:0;font:500 24px system-ui}
+main{position:relative;width:1200px;height:630px;overflow:hidden;padding:59px 62px;
+ background:radial-gradient(ellipse at 78% 40%,#19254a 0%,transparent 57%),#0b1023}
+main:before{content:"";position:absolute;inset:0;background:radial-gradient(#93aeff35 1px,transparent 1.2px) 0 0 / 18px 18px;mask-image:linear-gradient(90deg,transparent 10%,black 65%)}
+header,footer{display:flex;align-items:center;justify-content:space-between;position:relative}
+header svg{width:226px}
+header span,footer{font:500 21px ui-monospace,monospace;color:#c4d2ff}
+h1{font-size:84px;font-weight:700;line-height:1.01;word-spacing:.045em;letter-spacing:-.043em;margin:90px 0 26px}
+p{color:#c1ceec;line-height:1.45;margin:0;letter-spacing:-.02em}
+footer{position:absolute;inset:auto 62px 53px;padding-top:22px;border-top:1px solid #46516d}
+footer div{display:flex;gap:10px}
+i{display:block;width:48px;height:14px;background:var(--tone);border-radius:2px}
+#map{position:absolute;width:632px;right:28px;top:162px}
+.grid{fill:none;stroke:#445076;stroke-dasharray:2 5}
+.unrated{fill:#2f4064}
+.Low{--tone:#84d4de}.Moderate{--tone:#62a0fa}.High{--tone:#536aff}.Severe{--tone:#b074ff}
+.unrated,.place{stroke:#101932;stroke-width:1.3}
+.place{fill:var(--tone)}
+</style>
+<main>
+<header><div id="logo"></div><span>regbench.dev</span></header>
+<h1>SaaS launch<br>friction index</h1>
+<p>Open-source benchmark for<br>tax and privacy compliance</p>
+<footer>60 jurisdictions &nbsp; / &nbsp; 86 countries<div><i class="Low"></i><i class="Moderate"></i><i class="High"></i><i class="Severe"></i></div></footer>
+</main>
+<script type="module">
+const brand = await fetch('../assets/wordmark.svg').then(r=>r.text());
+document.querySelector('#logo').innerHTML = brand.replace('#111929','#ffffff').replace('#354ff1','#718cff');
+const doc = await fetch('../out/index.html').then(r=>r.text());
+document.querySelector('main').append(new DOMParser().parseFromString(doc,'text/html').getElementById('map'));
+</script>
+</html>
