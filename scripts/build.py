@@ -42,6 +42,19 @@ PORTERLY_GUIDES = {
     "RS": "https://porterly.ai/guides/serbia-zzpl-local-representative/",
     "MA": "https://porterly.ai/guides/morocco-cndp-foreign-saas/",
     "DZ": "https://porterly.ai/guides/algeria-anpdp-foreign-saas/",
+    "IN": "https://porterly.ai/guides/india-dpdp-rules-foreign-saas/",
+    "AR": "https://porterly.ai/guides/argentina-uruguay-pdpl-foreign-saas/",
+    "UY": "https://porterly.ai/guides/argentina-uruguay-pdpl-foreign-saas/",
+    "KZ": "https://porterly.ai/guides/georgia-kazakhstan-data-protection-foreign-saas/",
+    "GE": "https://porterly.ai/guides/georgia-kazakhstan-data-protection-foreign-saas/",
+    "AL": "https://porterly.ai/guides/non-eu-balkans-privacy-representatives/",
+    "BA": "https://porterly.ai/guides/non-eu-balkans-privacy-representatives/",
+    "MD": "https://porterly.ai/guides/non-eu-balkans-privacy-representatives/",
+    "MK": "https://porterly.ai/guides/non-eu-balkans-privacy-representatives/",
+    "ME": "https://porterly.ai/guides/non-eu-balkans-privacy-representatives/",
+    "CI": "https://porterly.ai/guides/francophone-west-africa-privacy-ci-sn/",
+    "SN": "https://porterly.ai/guides/francophone-west-africa-privacy-ci-sn/",
+    "ZM": "https://porterly.ai/guides/zambia-odpc-registration-foreign-saas/",
 }
 
 EU_MEMBERS = {
