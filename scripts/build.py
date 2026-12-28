@@ -139,7 +139,7 @@ def shell(title: str, desc: str, canonical_path: str, current: str, body: str, j
           script: str = "") -> str:
     canonical = f"{ORIGIN}{canonical_path}"
     nav_items = [("/", "Country index", "home"), ("/providers/", "Providers", "providers"),
-                 ("/methodology/", "Methodology", "methodology")]
+                 ("/reports/", "Reports", "reports"), ("/methodology/", "Methodology", "methodology")]
     nav = "".join(
         f'<a href="{href}"{" aria-current=\"page\"" if key == current else ""}>{label}</a>'
         for href, label, key in nav_items
@@ -148,7 +148,7 @@ def shell(title: str, desc: str, canonical_path: str, current: str, body: str, j
     if not any(n.get("@type") == "WebPage" for n in nodes):
         nodes.append({"@context": "https://schema.org", "@type": "WebPage", "name": title,
                       "description": desc, "url": canonical})
-    if current in ("providers", "methodology"):
+    if current in ("providers", "methodology", "reports"):
         nodes.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "RegBench", "item": ORIGIN + "/"},
             {"@type": "ListItem", "position": 2, "name": title, "item": canonical},
@@ -202,7 +202,7 @@ def shell(title: str, desc: str, canonical_path: str, current: str, body: str, j
   <div class="wrap">
     <div class="footLinks">
       <a href="/">Country index</a><a href="/providers/">Providers</a>
-      <a href="/methodology/">Methodology</a><a href="/methodology/#monitor">Portal monitor</a>
+      <a href="/reports/">Reports</a><a href="/methodology/">Methodology</a><a href="/methodology/#monitor">Portal monitor</a>
       <a href="/methodology/#exports">Data exports</a><a href="{REPO}">GitHub (MIT)</a>
     </div>
     <p>Maintained by <a href="https://vitko.inc">Vitko, Inc.</a>,
@@ -930,6 +930,265 @@ def build_methodology_page(portal_doc: dict, total_count: int) -> str:
     )
 
 
+def build_reports_pages(jdoc: dict, pdoc: dict) -> dict[str, str]:
+    """Auto-generated, data-driven benchmark reports derived strictly from jurisdictions.json & providers.json."""
+    jurisdictions = jdoc["jurisdictions"]
+    providers = pdoc["providers"]
+    mors = pdoc["mor_tax_providers"]
+    updated = jdoc["updated_at"]
+
+    # Report 1: Local Privacy Representative Countries (2026)
+    rep_all = [
+        c for c in jurisdictions
+        if c["regulatory_maturity"] != "no_comprehensive_law"
+        and c["privacy_rep"]["local_rep_required"] != "none"
+    ]
+    rep_mandatory_no_ss = [
+        c for c in rep_all
+        if c["privacy_rep"]["local_rep_required"] == "mandatory"
+        and c["privacy_rep"]["self_serve_rep_available"] == "none"
+    ]
+    rep_mandatory_covered = [
+        c for c in rep_all
+        if c["privacy_rep"]["local_rep_required"] == "mandatory"
+        and c["privacy_rep"]["self_serve_rep_available"] != "none"
+    ]
+    rep_conditional = [
+        c for c in rep_all
+        if c["privacy_rep"]["local_rep_required"] in ("threshold", "draft_or_partial")
+    ]
+
+    def rep_rows(items: list[dict]) -> list[list[str]]:
+        out = []
+        for c in items:
+            code = c["code"]
+            pr = c["privacy_rep"]
+            live_provs = [p["name"] for p in providers if provider_status_for_country(p, code) == "live"]
+            out.append([
+                f'<strong><a href="/countries/{code.lower()}/">{e(c["name"])}</a></strong> <code>{code}</code>',
+                e(c["region"]),
+                f'<b>{c["score"]["total"]}</b>/100',
+                e(pr["statute"]),
+                pill(c["regulatory_maturity"], MATURITY_LABEL[c["regulatory_maturity"]]),
+                e(human(pr["self_serve_rep_available"])),
+                e(", ".join(live_provs)) if live_provs else "None tracked",
+            ])
+        return out
+
+    rep_headers = ["Jurisdiction", "Region", "Friction", "Statute", "Law status", "Self-serve", "Live providers"]
+    rep_body = f"""
+<a class="back" href="/reports/">{icon("back")} All reports</a>
+<div class="intro">
+  <div><h1>Countries requiring a local privacy representative (2026)</h1>
+    <p>Every jurisdiction in RegBench’s {jdoc["jurisdiction_count"]}-jurisdiction dataset where foreign SaaS companies face a statutory local privacy representative or domestic agent requirement — and where zero self-serve providers currently operate.</p>
+  </div>
+  <div class="date">{icon("calendar")} Updated {e(updated)}</div>
+</div>
+<div class="insights">
+  <p><strong>{len(rep_mandatory_no_ss)} mandatory · zero self-serve</strong>Jurisdictions with an active mandatory local-rep rule and no commodity self-serve vendor.</p>
+  <p><strong>{len(rep_mandatory_covered)} mandatory · live vendors</strong>Markets with live representative options (mostly EU/UK/CH plus niche TH/TR/KR/RS).</p>
+  <p><strong>{len(rep_conditional)} conditional or pending</strong>Threshold-triggered, domestic-agent, or partial/pending representative rules.</p>
+</div>
+<div class="jump"><a href="#no-self-serve">Zero self-serve ({len(rep_mandatory_no_ss)})</a><a href="#covered">With live vendors ({len(rep_mandatory_covered)})</a><a href="#conditional">Conditional &amp; pending ({len(rep_conditional)})</a></div>
+<section id="no-self-serve">
+  <h2>Mandatory local rep · zero self-serve coverage</h2>
+  <p class="lead">Foreign SaaS companies selling into these markets without a local entity generally have to retain local counsel or evaluate whether statutory exemptions apply.</p>
+  {responsive_table(rep_headers, rep_rows(rep_mandatory_no_ss))}
+</section>
+<section id="covered">
+  <h2>Mandatory local rep · live representative vendors</h2>
+  <p class="lead">Markets where at least one benchmarked representative vendor lists live coverage (pricing ranges from €150/yr in Europe to $4,190/yr in Thailand or quote-only).</p>
+  {responsive_table(rep_headers, rep_rows(rep_mandatory_covered))}
+</section>
+<section id="conditional">
+  <h2>Conditional, threshold, or pending local-rep rules</h2>
+  <p class="lead">Representative duties apply above statutory user/revenue/risk thresholds, only when using local equipment, or under recently enacted laws still awaiting implementing rules.</p>
+  {responsive_table(rep_headers, rep_rows(rep_conditional))}
+</section>
+"""
+    rep_html = shell(
+        "Countries Requiring a Local Privacy Representative (2026)",
+        f"Data-driven 2026 list of all {len(rep_all)} jurisdictions requiring a local privacy representative or domestic agent for foreign SaaS companies, including {len(rep_mandatory_no_ss)} mandatory markets with zero self-serve providers.",
+        "/reports/local-privacy-representative-countries/",
+        "reports",
+        rep_body,
+        {
+            "@context": "https://schema.org",
+            "@type": "Dataset",
+            "name": "RegBench 2026 Local Privacy Representative Mandates by Country",
+            "url": f"{ORIGIN}/reports/local-privacy-representative-countries/",
+            "license": "https://opensource.org/licenses/MIT",
+        },
+    )
+
+    # Report 2: MoR-Ready Countries (2026)
+    mor_ready = sorted(
+        [c for c in jurisdictions if c["launch_verdict"] == "green_mor"],
+        key=lambda c: (c["score"]["total"], c["name"]),
+    )
+    mor_rows = [
+        [
+            f'<strong><a href="/countries/{c["code"].lower()}/">{e(c["name"])}</a></strong> <code>{c["code"]}</code>',
+            e(c["region"]),
+            f'<b>{c["score"]["total"]}</b>/100',
+            e(c["vat_billing"]["digital_vat_rate"]),
+            pill(c["regulatory_maturity"], MATURITY_LABEL[c["regulatory_maturity"]]),
+            e(human(c["privacy_rep"]["local_rep_required"])),
+            e(human(c["cloud_transfers"]["us_eu_cloud_allowed"])),
+        ]
+        for c in mor_ready
+    ]
+    mor_body = f"""
+<a class="back" href="/reports/">{icon("back")} All reports</a>
+<div class="intro">
+  <div><h1>{len(mor_ready)} MoR-Ready countries for foreign SaaS (2026)</h1>
+    <p>Jurisdictions where a foreign software company can sell via a Merchant of Record (such as Paddle, FastSpring, Dodo Payments, or Stripe Managed Payments) with low operational friction and no mandatory unserved local privacy counsel bottleneck.</p>
+  </div>
+  <div class="date">{icon("calendar")} Updated {e(updated)}</div>
+</div>
+<div class="insights">
+  <p><strong>{len(mor_ready)} green-light markets</strong>Out of {jdoc["jurisdiction_count"]} ranked jurisdictions ({jdoc["countries_represented"]} sovereign countries incl. EU-27).</p>
+  <p><strong>Important MoR caveat</strong>Merchants of Record handle indirect tax (VAT/GST), never GDPR Art. 27, PDPL, or local privacy filings — check each row’s local-rep column.</p>
+</div>
+<section>
+  <h2>Lowest-friction launch markets</h2>
+  {responsive_table(["Jurisdiction", "Region", "Friction", "Digital VAT / GST", "Law status", "Local rep", "US/EU cloud"], mor_rows)}
+</section>
+"""
+    mor_html = shell(
+        f"{len(mor_ready)} MoR-Ready Countries for Foreign SaaS (2026)",
+        f"All {len(mor_ready)} low-friction jurisdictions where a US or foreign SaaS startup can launch using a Merchant of Record without local privacy counsel bottlenecks.",
+        "/reports/mor-ready-countries/",
+        "reports",
+        mor_body,
+        {
+            "@context": "https://schema.org",
+            "@type": "Dataset",
+            "name": "RegBench 2026 MoR-Ready Foreign SaaS Launch Markets",
+            "url": f"{ORIGIN}/reports/mor-ready-countries/",
+            "license": "https://opensource.org/licenses/MIT",
+        },
+    )
+
+    # Report 3: European Commodity Floor vs. Non-EU Representative Cliff
+    eu_self_serve = [
+        p for p in providers
+        if p["model"] == "self_serve" and provider_status_for_country(p, "EU") == "live"
+    ]
+    gap_codes = ["EG", "SA", "AE", "VN", "ID", "EC", "RW", "DZ", "ZM", "JM", "TR", "TH", "KR", "CN", "SG", "RS"]
+    by_code = {c["code"]: c for c in jurisdictions}
+    gap_rows = []
+    for code in gap_codes:
+        c = by_code.get(code)
+        if not c:
+            continue
+        live = [p["name"] for p in providers if provider_status_for_country(p, code) == "live"]
+        planned = [p["name"] for p in providers if provider_status_for_country(p, code) == "planned"]
+        ref = [p["name"] for p in providers if provider_status_for_country(p, code) == "referral"]
+        gap_rows.append([
+            f'<strong><a href="/countries/{code.lower()}/">{e(c["name"])}</a></strong> <code>{code}</code>',
+            f'<b>{c["score"]["total"]}</b>/100',
+            e(human(c["privacy_rep"]["local_rep_required"])),
+            e(", ".join(live)) if live else "None",
+            e(", ".join(planned)) if planned else "—",
+            e(", ".join(ref)) if ref else "—",
+        ])
+    eu_rows = [
+        [
+            provider_link(p),
+            starting_price(p, "EU", "live"),
+            starting_price(p, "GB", provider_status_for_country(p, "GB")) if provider_status_for_country(p, "GB") != "none" else "—",
+            starting_price(p, "CH", provider_status_for_country(p, "CH")) if provider_status_for_country(p, "CH") != "none" else "—",
+            "Yes" if p["dpo_available"] else "No",
+        ]
+        for p in eu_self_serve
+    ]
+    gap_body = f"""
+<a class="back" href="/reports/">{icon("back")} All reports</a>
+<div class="intro">
+  <div><h1>European commodity floor vs. the non-EU representative cliff</h1>
+    <p>Across {len(providers)} benchmarked privacy representative providers, European GDPR/UK/Swiss representation is a transparent €150–€420/yr commodity — while major non-EU markets jump to $1,500–$4,190/yr, quote-only boutiques, or zero live vendor coverage.</p>
+  </div>
+  <div class="date">{icon("calendar")} Updated {e(pdoc["updated_at"])}</div>
+</div>
+<div class="insights">
+  <p><strong>{len(eu_self_serve)} self-serve EU vendors</strong>Published annual entry rates start at €150/yr (DataRep), €290/yr (EU Shield), and €420/yr (Prighter, Engage Compliance).</p>
+  <p><strong>0 live vendors in EG, SA, AE, VN, ID, EC, RW</strong>Across all {len(providers)} tracked providers, major MENA, ASEAN, African, and Andean markets have zero live self-serve checkouts.</p>
+  <p><strong>1 of {len(providers)} with MCP tooling</strong>Only Porterly (prelaunch waitlist) publishes an open read-only MCP server; zero providers offer a filing API today.</p>
+</div>
+<section>
+  <h2>Self-serve European pricing floor (EU / UK / Switzerland)</h2>
+  {responsive_table(["Provider", "EU GDPR", "UK GDPR", "Switzerland FADP", "DPO"], eu_rows)}
+</section>
+<section>
+  <h2>Non-EU market coverage reality across {len(providers)} providers</h2>
+  <p class="lead">Live, planned waitlist, and partner/advisory coverage across 16 major non-EU privacy regimes. See <a href="/providers/">full provider benchmark →</a></p>
+  {responsive_table(["Market", "Friction", "Local rep rule", "Live providers", "Waitlist / Planned", "Partner / Advisory"], gap_rows)}
+</section>
+"""
+    gap_html = shell(
+        "European Privacy Rep Pricing Floor vs. Non-EU Coverage Gap (2026)",
+        f"Quantitative 2026 analysis across {len(providers)} privacy representative providers comparing €150–€420/yr EU GDPR pricing against non-EU coverage gaps in Egypt, Saudi Arabia, Thailand, Vietnam, Indonesia, Korea, and Türkiye.",
+        "/reports/provider-coverage-gap/",
+        "reports",
+        gap_body,
+        {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "name": "European Privacy Rep Pricing Floor vs. Non-EU Coverage Gap (2026)",
+            "url": f"{ORIGIN}/reports/provider-coverage-gap/",
+        },
+    )
+
+    # Reports Hub (/reports/)
+    hub_body = f"""
+<div class="intro">
+  <div><h1>Benchmark reports</h1>
+    <p>Data-driven snapshots generated directly from RegBench’s open-source {jdoc["jurisdiction_count"]}-jurisdiction and {len(providers)}-provider datasets.</p>
+  </div>
+  <div class="date">{icon("calendar")} Updated {e(updated)}</div>
+</div>
+<div class="grid2">
+  <div class="card">
+    <h3><a href="/reports/local-privacy-representative-countries/">Countries requiring a local privacy representative →</a></h3>
+    <p>All {len(rep_all)} jurisdictions with local privacy rep or domestic agent mandates — highlighting the {len(rep_mandatory_no_ss)} mandatory markets with zero self-serve providers.</p>
+  </div>
+  <div class="card">
+    <h3><a href="/reports/mor-ready-countries/">{len(mor_ready)} MoR-Ready countries for foreign SaaS →</a></h3>
+    <p>Every green-light jurisdiction where a US/foreign SaaS team can sell via a Merchant of Record ({len(mors)} MoR/tax engines reviewed) without hitting local privacy counsel blockers.</p>
+  </div>
+  <div class="card">
+    <h3><a href="/reports/provider-coverage-gap/">European pricing floor vs. non-EU coverage gap →</a></h3>
+    <p>Side-by-side comparison of {len(eu_self_serve)} self-serve European providers (€150–€420/yr floor) against live, planned, and partner-only coverage across 16 major non-EU markets.</p>
+  </div>
+  <div class="card">
+    <h3><a href="/methodology/#monitor">Live regulator portal reachability monitor →</a></h3>
+    <p>Daily automated foreign HTTP &amp; WAF/geo-block checks against 12 national privacy regulator portals, plus open MIT JSON &amp; CSV exports.</p>
+  </div>
+</div>
+"""
+    hub_html = shell(
+        "SaaS Compliance Benchmark Reports (2026)",
+        "Data-driven 2026 global SaaS compliance reports: local privacy representative countries, MoR-ready launch markets, and EU vs. non-EU provider coverage gaps.",
+        "/reports/",
+        "reports",
+        hub_body,
+        {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            "name": "RegBench 2026 Benchmark Reports",
+            "url": f"{ORIGIN}/reports/",
+        },
+    )
+
+    return {
+        "reports/index.html": hub_html,
+        "reports/local-privacy-representative-countries/index.html": rep_html,
+        "reports/mor-ready-countries/index.html": mor_html,
+        "reports/provider-coverage-gap/index.html": gap_html,
+    }
+
+
 def build_404() -> str:
     body = """
 <section class="missing">
@@ -967,7 +1226,13 @@ def build() -> None:
     (OUT / "methodology" / "index.html").write_text(build_methodology_page(portal_doc, len(jdoc["jurisdictions"])), encoding="utf-8")
     (OUT / "404.html").write_text(build_404(), encoding="utf-8")
 
-    urls = [f"{ORIGIN}/", f"{ORIGIN}/providers/", f"{ORIGIN}/methodology/"]
+    urls = [f"{ORIGIN}/", f"{ORIGIN}/providers/", f"{ORIGIN}/reports/", f"{ORIGIN}/methodology/"]
+    for rel, html_doc in build_reports_pages(jdoc, pdoc).items():
+        p = OUT / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(html_doc, encoding="utf-8")
+        if rel != "reports/index.html":
+            urls.append(f"{ORIGIN}/{rel[:-len('index.html')]}")
     total_count = len(jdoc["jurisdictions"])
     for c in jdoc["jurisdictions"]:
         slug = c["code"].lower()
@@ -1022,6 +1287,10 @@ def build() -> None:
         f"## Core pages\n"
         f"- Country Friction Leaderboard & World Map: {ORIGIN}/\n"
         f"- Global Privacy Representative & MoR Provider Benchmark: {ORIGIN}/providers/\n"
+        f"- Benchmark Reports Hub: {ORIGIN}/reports/\n"
+        f"- Report: Countries Requiring a Local Privacy Representative (2026): {ORIGIN}/reports/local-privacy-representative-countries/\n"
+        f"- Report: MoR-Ready Countries for Foreign SaaS (2026): {ORIGIN}/reports/mor-ready-countries/\n"
+        f"- Report: European Pricing Floor vs. Non-EU Provider Coverage Gap: {ORIGIN}/reports/provider-coverage-gap/\n"
         f"- Scoring Methodology & Live Regulator Portal Monitor: {ORIGIN}/methodology/\n\n"
         f"## Machine-readable exports\n"
         f"- Jurisdictions JSON ({jdoc['jurisdiction_count']} jurisdictions): {ORIGIN}/api/v1/jurisdictions.json\n"

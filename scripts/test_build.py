@@ -35,6 +35,10 @@ class TestRegBench(unittest.TestCase):
         for rel in [
             "index.html",
             "providers/index.html",
+            "reports/index.html",
+            "reports/local-privacy-representative-countries/index.html",
+            "reports/mor-ready-countries/index.html",
+            "reports/provider-coverage-gap/index.html",
             "methodology/index.html",
             "404.html",
             "sitemap.xml",
@@ -212,7 +216,7 @@ class TestRegBench(unittest.TestCase):
         self.assertTrue((OUT / "9d4b7c2e5f81a306e7c4128b5a09d3f1.txt").is_file())
         doc = json.loads((DATA / "jurisdictions.json").read_text(encoding="utf-8"))
         pages = list(OUT.rglob("*.html"))
-        self.assertEqual(len(pages), len(doc["jurisdictions"]) + 4)
+        self.assertEqual(len(pages), len(doc["jurisdictions"]) + 8)
         for path in pages:
             with self.subTest(path=path):
                 page = path.read_text(encoding="utf-8")
