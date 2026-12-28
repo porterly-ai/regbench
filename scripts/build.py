@@ -226,7 +226,7 @@ def shell(title: str, desc: str, canonical_path: str, current: str, body: str, j
     </div>
     <p>Maintained by <a href="https://vitko.inc">Vitko, Inc.</a>,
     makers of <a href="https://porterly.ai">Porterly</a>. No tracking or third-party analytics.</p>
-    <p>December 27, 2026 edition. For reference only. Confirm legal and tax obligations with local counsel.</p>
+    <p>December 28, 2026 edition. Market triage only, not legal launch clearance. Confirm legal and tax obligations with local counsel.</p>
   </div>
 </footer>
 </body>
@@ -377,7 +377,8 @@ def build_home(jdoc: dict, world_map: dict, provider_count: int) -> str:
 <section class="atlas" aria-label="Global friction map">
   <div class="overview">
     <h1>SaaS launch <br>friction index</h1>
-    <p>Compare tax, privacy, filing and cloud rules for SaaS companies selling abroad without a local entity.</p>
+    <p>Transparent, rules-based triage across tax, privacy, filing and cloud rules for SaaS companies selling abroad without a local entity.</p>
+    <p class="scopeNote">Headline scores assume a Merchant of Record (MoR) handles consumer tax. Direct B2C and Stripe Tax sellers still own tax registrations — open any country for direct-seller scores and mandatory launch gates.</p>
     <div class="numbers">
       <div><strong>{count}</strong>Jurisdictions</div>
       <div><strong>{jdoc["countries_represented"]}</strong>Countries</div>
@@ -466,7 +467,7 @@ def build_home(jdoc: dict, world_map: dict, provider_count: int) -> str:
     ]
     return shell(
         "Global SaaS Launch & Privacy Compliance Benchmark (2026)",
-        f"Objective 0-100 foreign SaaS compliance friction index across {jdoc['jurisdiction_count']} jurisdictions ({jdoc['countries_represented']} countries) and {provider_count} privacy representative providers.",
+        f"Transparent, rules-based 0-100 foreign SaaS compliance friction index across {jdoc['jurisdiction_count']} jurisdictions ({jdoc['countries_represented']} countries) and {provider_count} privacy representative providers.",
         "/",
         "home",
         body,
@@ -612,6 +613,65 @@ def build_country_page(c: dict, providers: list[dict], world: dict, medians: dic
             f'{"".join(original_notes)}</details>'
         )
 
+    gates = c.get("mandatory_gates") or []
+    if gates:
+        gates_html = "".join(f'<span class="gatePill">{e(g)}</span>' for g in gates)
+    else:
+        gates_html = '<span class="gatePill clear">No mandatory privacy or licensing gate identified</span>'
+    direct_delta = s.get("direct_b2c_delta", 0)
+    direct_total = s.get("direct_b2c_total", s["total"])
+    direct_detail = (
+        f'+{direct_delta} tax friction — Stripe Tax calculates only, does not remit'
+        if direct_delta > 0
+        else "No additional indirect-tax registration delta"
+    )
+    b2b_detail = (
+        "Reverse charge applies (verify buyer VAT/tax ID)"
+        if vb["b2b_reverse_charge"]
+        else "No blanket reverse charge — verify B2B taxability"
+    )
+    triage_strip = f"""
+<div class="triageStrip panel">
+  <div class="triageCell">
+    <h2>Sales-model assumptions</h2>
+    <ul class="triageList">
+      <li><strong>MoR checkout (baseline):</strong> {s["total"]}/100 <small>(Paddle, FastSpring, Stripe Managed Payments)</small></li>
+      <li><strong>Direct B2C / Stripe Tax:</strong> {direct_total}/100 <small>({direct_detail})</small></li>
+      <li><strong>Direct B2B:</strong> <small>{b2b_detail}</small></li>
+    </ul>
+  </div>
+  <div class="triageCell">
+    <h2>Mandatory gates (separate from score)</h2>
+    <div class="gateList">{gates_html}</div>
+    <p class="triageNote">Rules-based triage score, not legal launch clearance. One mandatory permit can block launch regardless of total score.</p>
+  </div>
+</div>"""
+
+    rm = c.get("review_metadata") or {}
+    reviewed_at = rm.get("legal_reviewed_at") or "2026-12-27"
+    vtier = rm.get("verification_tier") or "secondary_research"
+    vtier_label = "Primary-source checked" if vtier == "primary_source_checked" else "Secondary desktop research"
+    vtier_cls = "green_mor" if vtier == "primary_source_checked" else "partial_or_pending"
+    stat_cites = rm.get("statutory_citations") or []
+    claims_html = ""
+    if stat_cites:
+        items = "".join(
+            f'<li><strong>{e(item["claim"])}</strong>'
+            f'<small>{e(item["authority"])} · Checked {e(item["checked_at"])}</small></li>'
+            for item in stat_cites
+        )
+        claims_html = f'<ul class="claimList">{items}</ul>'
+    review_section = f"""
+<section class="reviewMeta panel">
+  <h2>Legal review &amp; claim currency</h2>
+  <div class="reviewHead">
+    {pill(vtier_cls, vtier_label)}
+    <span>Last legally reviewed: <strong>{e(reviewed_at)}</strong></span>
+    <span>Automated portal probes check HTTP reachability only, not legal currency.</span>
+  </div>
+  {claims_html}
+</section>"""
+
     body = f"""
 <a class="back" href="/#rankings">{icon("back")} Country index</a>
 <div class="country">
@@ -625,9 +685,11 @@ def build_country_page(c: dict, providers: list[dict], world: dict, medians: dic
   <div class="total {s["tier"]}">
     <div>Friction score</div><b>{s["total"]}<small> / 100</small></b>
     {pill(s["tier"], s["tier"])}
+    <span class="modelTag">MoR B2C baseline</span>
   </div>
 </div>
 {context}
+{triage_strip}
 <div class="kpis panel">{kpis}</div>
 <div class="row"><h2>Score breakdown</h2><a href="/methodology/">Scoring rules →</a></div>
 <div class="grid2">
@@ -678,6 +740,7 @@ def build_country_page(c: dict, providers: list[dict], world: dict, medians: dic
 </div>
 
 {coverage}
+{review_section}
 <section class="sources">
   <h2>Sources</h2>
   {source_list(c.get("primary_sources") or [])}
@@ -841,7 +904,7 @@ def build_providers_page(pdoc: dict) -> str:
         "@type": "WebPage",
         "name": "Global Privacy Representative Provider Benchmark (2026)",
         "url": f"{ORIGIN}/providers/",
-        "description": f"Objective 2026 comparison of {len(providers)} privacy representative providers and {len(mors)} Merchant of Record / tax services across per-country pricing and non-EU coverage.",
+        "description": f"Transparent, rules-based 2026 comparison of {len(providers)} privacy representative providers and {len(mors)} Merchant of Record / tax services across per-country pricing and non-EU coverage.",
     }
     return shell(
         "Privacy Representative Provider Benchmark (2026)",
@@ -985,7 +1048,7 @@ def build_provider_profile(p: dict, total_providers: int, by_code: dict[str, dic
     ]
     return shell(
         f"{p['name']} — Privacy Representative Benchmark ({s['total']}/100)",
-        f"{p['name']} 2026 country-by-country pricing, live vs. planned coverage ({len(live)} live countries), portal filings, DPO, and objective {s['total']}/100 RegBench score.",
+        f"{p['name']} 2026 country-by-country pricing, live vs. planned coverage ({len(live)} live countries), portal filings, DPO, and rules-based {s['total']}/100 RegBench score.",
         f"/providers/{slug}/",
         "providers",
         body,
@@ -1082,11 +1145,20 @@ def build_methodology_page(portal_doc: dict, total_count: int) -> str:
     body = f"""
 <div class="intro">
   <div><h1>Methodology</h1>
-    <p>Scores range from 0 to 100. Higher scores mean more friction for a foreign SaaS company without a local entity.</p>
+    <p>A transparent, rules-based 0–100 market triage index. Higher scores indicate more operational friction for a foreign SaaS company without a local entity.</p>
   </div>
   <a class="btn" href="{REPO}/blob/main/scripts/score.py">{icon("code")} Scoring code {icon("external")}</a>
 </div>
-<div class="jump"><a href="#rubric">Country rubric</a><a href="#provider-rubric">Provider rubric</a><a href="#maturity">Law status</a><a href="#monitor">Portals</a><a href="#exports">Exports</a></div>
+<div class="jump"><a href="#assumptions">Assumptions &amp; scope</a><a href="#rubric">Country rubric</a><a href="#provider-rubric">Provider rubric</a><a href="#maturity">Law status</a><a href="#monitor">Portals</a><a href="#exports">Exports</a></div>
+<section class="card" id="assumptions">
+  <h2>Assumptions, sales models &amp; triage scope</h2>
+  <dl class="kv">
+    <dt>Headline sales model</dt><dd><strong>Merchant of Record (MoR) B2C checkout</strong> (e.g. Paddle, FastSpring, Stripe Managed Payments). Each country dossier also displays a <strong>Direct B2C / Stripe Tax</strong> score (+12 tax points where non-resident digital VAT/GST/sales tax applies, since Stripe Tax calculates tax but does not register or remit) and notes <strong>Direct B2B</strong> reverse-charge availability.</dd>
+    <dt>Triage vs. clearance</dt><dd>A low friction score is <strong>not legal launch clearance</strong>. Every country dossier lists discrete <strong>Mandatory gates</strong> (local representative, prior transfer permit, portal registration, localization) separately from the aggregate score because one mandatory permit can block launch regardless of total points.</dd>
+    <dt>Editorial weights</dt><dd>The pillar weights (20 / 25 / 30 / 25) are explicit editorial judgments, not universal truth — the calculation is deterministic and auditable in <code>scripts/score.py</code>.</dd>
+    <dt>Legal review vs. portal probes</dt><dd>Each country tracks <code>legal_reviewed_at</code> and <code>verification_tier</code> separately from automated HTTP portal probes. A reachable portal never establishes that legal summaries are current.</dd>
+  </dl>
+</section>
 <section id="rubric">
 <h2>How scores add up</h2>
 <div class="grid2">
@@ -1540,13 +1612,17 @@ def build() -> None:
 
     buf = io.StringIO()
     w = csv.writer(buf)
-    w.writerow(["rank", "code", "name", "region", "total_score", "tier", "tax_score", "rep_score", "portals_score", "cloud_score", "launch_verdict", "regulatory_maturity", "digital_vat_rate", "mor_handles_cleanly", "local_rep_required", "self_serve_rep_available", "us_eu_cloud_allowed", "breach_notice_window"])
+    w.writerow(["rank", "code", "name", "region", "total_score", "direct_b2c_score", "tier", "tax_score", "rep_score", "portals_score", "cloud_score", "launch_verdict", "regulatory_maturity", "mandatory_gates", "legal_reviewed_at", "verification_tier", "digital_vat_rate", "mor_handles_cleanly", "local_rep_required", "self_serve_rep_available", "us_eu_cloud_allowed", "breach_notice_window"])
     for c in jdoc["jurisdictions"]:
         s = c["score"]
+        rm = c.get("review_metadata") or {}
         w.writerow([
-            c["rank"], c["code"], c["name"], c["region"], s["total"], s["tier"],
+            c["rank"], c["code"], c["name"], c["region"], s["total"], s.get("direct_b2c_total", s["total"]), s["tier"],
             s["tax"], s["rep"], s["portals"], s["cloud"],
             c["launch_verdict"], c["regulatory_maturity"],
+            "; ".join(c.get("mandatory_gates") or []),
+            rm.get("legal_reviewed_at", ""),
+            rm.get("verification_tier", ""),
             c["vat_billing"]["digital_vat_rate"], c["vat_billing"]["mor_handles_cleanly"],
             c["privacy_rep"]["local_rep_required"], c["privacy_rep"]["self_serve_rep_available"],
             c["cloud_transfers"]["us_eu_cloud_allowed"], c["cloud_transfers"]["breach_notice_window"],

@@ -1,12 +1,60 @@
 #!/usr/bin/env python3
-"""Deterministic, transparent Foreign SaaS Launch Friction scoring engine (0-100)."""
+"""Transparent, rules-based Foreign SaaS Launch Friction scoring engine (0-100).
+
+Headline scores assume Merchant of Record (MoR) B2C billing (e.g. Paddle, FastSpring,
+Stripe Managed Payments). Direct B2C / Stripe Tax scores (where the seller still owns
+tax registration, filing, and remittance) and mandatory regulatory gates are computed
+alongside the headline score so triage scores are never confused with launch clearance.
+"""
 
 from __future__ import annotations
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
+
+NO_TAX_RE = re.compile(r"^(0%|none\b|no\s+(digital|vat|gst|sales|indirect)|exempt\b)", re.I)
+
+
+def has_foreign_digital_tax(vb: dict) -> bool:
+    """Return True when a jurisdiction imposes indirect tax on non-resident SaaS sales."""
+    rate = str(vb.get("digital_vat_rate") or "").strip()
+    if not rate:
+        return False
+    # Range starting at 0% (e.g. US "0%–10.25%+ state/local sales tax") taxes SaaS in non-zero states.
+    if re.match(r"^0%\s*[–\-]", rate):
+        return True
+    if NO_TAX_RE.match(rate):
+        return False
+    return True
+
+
+def compute_mandatory_gates(c: dict) -> list[str]:
+    """Enumerate discrete legal/operational gates separate from the aggregate friction score."""
+    vb = c["vat_billing"]
+    pr = c["privacy_rep"]
+    pf = c["portals_filings"]
+    ct = c["cloud_transfers"]
+    maturity = c.get("regulatory_maturity", "enacted_active")
+
+    gates: list[str] = []
+    if maturity != "no_comprehensive_law" and pr["local_rep_required"] == "mandatory":
+        gates.append("Mandatory local privacy representative")
+    if pf["mandatory_registration"]:
+        gates.append("Mandatory regulator registration")
+    if pf["local_id_or_attestation_wall"]:
+        gates.append("Local ID or attestation portal wall")
+    if pf["pre_approval_license_or_dossier"] or ct["overseas_storage_permit_required"] or ct["us_eu_cloud_allowed"] == "permit_or_tia_required":
+        gates.append("Prior approval license or transfer permit")
+    if ct["us_eu_cloud_allowed"] == "strict_localization":
+        gates.append("Strict data localization")
+    if pf["isp_blocking_risk"]:
+        gates.append("ISP / network blocking risk")
+    if vb["fiscal_rep_required"]:
+        gates.append("Local fiscal rep for direct tax sales")
+    return gates
 
 
 def compute_score(c: dict) -> dict:
@@ -16,12 +64,19 @@ def compute_score(c: dict) -> dict:
     ct = c["cloud_transfers"]
     maturity = c.get("regulatory_maturity", "enacted_active")
 
-    # Pillar 1: Billing & Digital Tax (0-20)
+    # Pillar 1: Billing & Digital Tax (0-20) under Merchant of Record (MoR) baseline
     tax = (
         (0 if vb["mor_handles_cleanly"] else 12)
         + (6 if vb["fiscal_rep_required"] else 0)
         + (0 if vb["b2b_reverse_charge"] else 2)
     )
+    # Direct B2C / Stripe Tax seller (calculation only, no MoR remittance)
+    direct_b2c_tax = (
+        (12 if has_foreign_digital_tax(vb) else 0)
+        + (6 if vb["fiscal_rep_required"] else 0)
+        + (0 if vb["b2b_reverse_charge"] else 2)
+    )
+    direct_b2c_tax = min(20, max(tax, direct_b2c_tax))
 
     # Pillar 2: Local Privacy Representative (0-25)
     # Never score unenacted drafts when no comprehensive privacy law exists.
@@ -60,6 +115,7 @@ def compute_score(c: dict) -> dict:
     )
 
     total = tax + rep + portals + cloud
+    direct_b2c_total = min(100, direct_b2c_tax + rep + portals + cloud)
     tier = (
         "Severe"
         if total >= 60
@@ -72,6 +128,10 @@ def compute_score(c: dict) -> dict:
         "rep": rep,
         "portals": portals,
         "cloud": cloud,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": direct_b2c_tax,
+        "direct_b2c_total": direct_b2c_total,
+        "direct_b2c_delta": direct_b2c_total - total,
     }
 
 
@@ -132,6 +192,7 @@ def rescore() -> None:
     doc = json.loads(path.read_text(encoding="utf-8"))
     for c in doc["jurisdictions"]:
         c["score"] = compute_score(c)
+        c["mandatory_gates"] = compute_mandatory_gates(c)
     doc["jurisdictions"].sort(key=lambda c: (-c["score"]["total"], c["name"]))
     for idx, c in enumerate(doc["jurisdictions"], 1):
         c["rank"] = idx

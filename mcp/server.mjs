@@ -185,9 +185,12 @@ function callTool(name, args = {}) {
       })
       .filter(Boolean);
     return {
-      disclaimer: "Operational reference only, not legal or tax advice. Maintained by Vitko, Inc. (makers of Porterly).",
+      disclaimer:
+        "Transparent, rules-based market triage index — not legal launch clearance. Headline score assumes Merchant of Record B2C billing; see score.direct_b2c_total for direct sellers/Stripe Tax and mandatory_gates for discrete launch blockers. Maintained by Vitko, Inc. (makers of Porterly).",
       url: `https://regbench.dev/countries/${code.toLowerCase()}/`,
       jurisdiction: c,
+      mandatory_gates: c.mandatory_gates || [],
+      review_metadata: c.review_metadata || null,
       benchmarked_providers: providers,
     };
   }

@@ -246,6 +246,35 @@ class TestRegBench(unittest.TestCase):
                 elif path != OUT / "404.html":
                     self.assertIn("BreadcrumbList", types)
 
+    def test_triage_sales_models_and_legal_review(self) -> None:
+        eg = (OUT / "countries/eg/index.html").read_text(encoding="utf-8")
+        self.assertIn("November 1, 2026", eg)
+        self.assertNotIn("October 2026", eg)
+        self.assertNotIn("Oct 31, 2026", eg)
+        self.assertIn("2026-12-25", eg)
+        self.assertIn("Primary-source checked", eg)
+        self.assertIn("Mandatory local privacy representative", eg)
+        self.assertIn("Direct B2C / Stripe Tax:</strong> 81/100", eg)
+
+        us = (OUT / "countries/us/index.html").read_text(encoding="utf-8")
+        self.assertIn("MoR checkout (baseline):</strong> 2/100", us)
+        self.assertIn("Direct B2C / Stripe Tax:</strong> 14/100", us)
+        self.assertIn("No mandatory privacy or licensing gate identified", us)
+
+        hk = (OUT / "countries/hk/index.html").read_text(encoding="utf-8")
+        self.assertIn("MoR checkout (baseline):</strong> 2/100", hk)
+        self.assertIn("Direct B2C / Stripe Tax:</strong> 2/100", hk)
+
+        meth = (OUT / "methodology/index.html").read_text(encoding="utf-8")
+        self.assertIn("not legal launch clearance", meth)
+        self.assertIn("Editorial weights", meth)
+
+        for rel in ("index.html", "providers/index.html", "providers/porterly/index.html"):
+            txt = (OUT / rel).read_text(encoding="utf-8").lower()
+            self.assertNotIn("objective 0-100", txt)
+            self.assertNotIn("objective 2026", txt)
+            self.assertNotIn("objective 8/100", txt)
+
 
 if __name__ == "__main__":
     unittest.main()

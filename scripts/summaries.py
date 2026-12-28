@@ -43,7 +43,7 @@ LEADS = {
     "DO": "The Dominican Republic repealed its non-resident digital tax decree. Privacy reform is pending.",
     "DZ": "Algeria requires prior approval for data transfers and sets a five-day breach reporting deadline.",
     "EC": "Ecuador sets specific rules for local representatives, data transfers and breach reporting.",
-    "EG": "Egypt requires a local privacy representative and portal filings. The grace period ended in October 2026.",
+    "EG": "Egypt requires a local privacy representative and portal filings. The grace period ended November 1, 2026.",
     "ER": "Banking restrictions limit card payments and merchant services in Eritrea.",
     "ET": "Ethiopia is rolling out registration and local storage rules alongside its digital VAT regime.",
     "EU": "This baseline covers all 27 member states. Self-service options exist for Article 27 representation.",

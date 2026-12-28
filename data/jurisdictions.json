@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-27",
+  "updated_at": "2026-12-28",
   "jurisdiction_count": 146,
   "countries_represented": 172,
   "methodology": {
@@ -78,9 +78,26 @@
         "tax": 18,
         "rep": 25,
         "portals": 30,
-        "cloud": 19
+        "cloud": 19,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 18,
+        "direct_b2c_total": 92,
+        "direct_b2c_delta": 0
       },
-      "rank": 1
+      "rank": 1,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory local privacy representative",
+        "Mandatory regulator registration",
+        "Local ID or attestation portal wall",
+        "Prior approval license or transfer permit",
+        "ISP / network blocking risk",
+        "Local fiscal rep for direct tax sales"
+      ]
     },
     {
       "code": "ZM",
@@ -134,9 +151,26 @@
         "tax": 18,
         "rep": 20,
         "portals": 24,
-        "cloud": 25
+        "cloud": 25,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 18,
+        "direct_b2c_total": 87,
+        "direct_b2c_delta": 0
       },
-      "rank": 2
+      "rank": 2,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory local privacy representative",
+        "Mandatory regulator registration",
+        "Local ID or attestation portal wall",
+        "Prior approval license or transfer permit",
+        "Strict data localization",
+        "Local fiscal rep for direct tax sales"
+      ]
     },
     {
       "code": "NE",
@@ -190,9 +224,26 @@
         "tax": 18,
         "rep": 20,
         "portals": 30,
-        "cloud": 17
+        "cloud": 17,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 18,
+        "direct_b2c_total": 85,
+        "direct_b2c_delta": 0
       },
-      "rank": 3
+      "rank": 3,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory local privacy representative",
+        "Mandatory regulator registration",
+        "Local ID or attestation portal wall",
+        "Prior approval license or transfer permit",
+        "ISP / network blocking risk",
+        "Local fiscal rep for direct tax sales"
+      ]
     },
     {
       "code": "AO",
@@ -246,9 +297,26 @@
         "tax": 18,
         "rep": 20,
         "portals": 30,
-        "cloud": 16
+        "cloud": 16,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 18,
+        "direct_b2c_total": 84,
+        "direct_b2c_delta": 0
       },
-      "rank": 4
+      "rank": 4,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory local privacy representative",
+        "Mandatory regulator registration",
+        "Local ID or attestation portal wall",
+        "Prior approval license or transfer permit",
+        "ISP / network blocking risk",
+        "Local fiscal rep for direct tax sales"
+      ]
     },
     {
       "code": "CD",
@@ -303,9 +371,25 @@
         "tax": 18,
         "rep": 15,
         "portals": 30,
-        "cloud": 17
+        "cloud": 17,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 18,
+        "direct_b2c_total": 80,
+        "direct_b2c_delta": 0
       },
-      "rank": 5
+      "rank": 5,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory regulator registration",
+        "Local ID or attestation portal wall",
+        "Prior approval license or transfer permit",
+        "ISP / network blocking risk",
+        "Local fiscal rep for direct tax sales"
+      ]
     },
     {
       "code": "RU",
@@ -359,9 +443,25 @@
         "tax": 12,
         "rep": 13,
         "portals": 30,
-        "cloud": 25
+        "cloud": 25,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 80,
+        "direct_b2c_delta": 0
       },
-      "rank": 6
+      "rank": 6,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory regulator registration",
+        "Local ID or attestation portal wall",
+        "Prior approval license or transfer permit",
+        "Strict data localization",
+        "ISP / network blocking risk"
+      ]
     },
     {
       "code": "BF",
@@ -415,9 +515,25 @@
         "tax": 18,
         "rep": 20,
         "portals": 24,
-        "cloud": 17
+        "cloud": 17,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 18,
+        "direct_b2c_total": 79,
+        "direct_b2c_delta": 0
       },
-      "rank": 7
+      "rank": 7,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory local privacy representative",
+        "Mandatory regulator registration",
+        "Local ID or attestation portal wall",
+        "Prior approval license or transfer permit",
+        "Local fiscal rep for direct tax sales"
+      ]
     },
     {
       "code": "ET",
@@ -471,9 +587,25 @@
         "tax": 12,
         "rep": 20,
         "portals": 24,
-        "cloud": 23
+        "cloud": 23,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 79,
+        "direct_b2c_delta": 0
       },
-      "rank": 8
+      "rank": 8,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory local privacy representative",
+        "Mandatory regulator registration",
+        "Local ID or attestation portal wall",
+        "Prior approval license or transfer permit",
+        "Strict data localization"
+      ]
     },
     {
       "code": "TD",
@@ -528,9 +660,25 @@
         "tax": 18,
         "rep": 20,
         "portals": 24,
-        "cloud": 16
+        "cloud": 16,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 18,
+        "direct_b2c_total": 78,
+        "direct_b2c_delta": 0
       },
-      "rank": 9
+      "rank": 9,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory local privacy representative",
+        "Mandatory regulator registration",
+        "Local ID or attestation portal wall",
+        "Prior approval license or transfer permit",
+        "Local fiscal rep for direct tax sales"
+      ]
     },
     {
       "code": "ZW",
@@ -584,9 +732,24 @@
         "tax": 14,
         "rep": 20,
         "portals": 24,
-        "cloud": 19
+        "cloud": 19,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 14,
+        "direct_b2c_total": 77,
+        "direct_b2c_delta": 0
       },
-      "rank": 10
+      "rank": 10,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory local privacy representative",
+        "Mandatory regulator registration",
+        "Local ID or attestation portal wall",
+        "Prior approval license or transfer permit"
+      ]
     },
     {
       "code": "CN",
@@ -640,9 +803,25 @@
         "tax": 12,
         "rep": 17,
         "portals": 30,
-        "cloud": 17
+        "cloud": 17,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 76,
+        "direct_b2c_delta": 0
       },
-      "rank": 11
+      "rank": 11,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory local privacy representative",
+        "Mandatory regulator registration",
+        "Local ID or attestation portal wall",
+        "Prior approval license or transfer permit",
+        "ISP / network blocking risk"
+      ]
     },
     {
       "code": "TG",
@@ -696,9 +875,25 @@
         "tax": 18,
         "rep": 17,
         "portals": 24,
-        "cloud": 16
+        "cloud": 16,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 18,
+        "direct_b2c_total": 75,
+        "direct_b2c_delta": 0
       },
-      "rank": 12
+      "rank": 12,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory local privacy representative",
+        "Mandatory regulator registration",
+        "Local ID or attestation portal wall",
+        "Prior approval license or transfer permit",
+        "Local fiscal rep for direct tax sales"
+      ]
     },
     {
       "code": "VN",
@@ -752,9 +947,30 @@
         "tax": 12,
         "rep": 15,
         "portals": 30,
-        "cloud": 17
+        "cloud": 17,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 74,
+        "direct_b2c_delta": 0
       },
-      "rank": 13
+      "rank": 13,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "primary_source_checked",
+        "statutory_citations": [
+          {
+            "claim": "Controllers and processors must submit DPIA and cross-border Transfer Impact Assessment (TIA) dossiers to MPS Department A05 within 60 days of starting processing/transfers",
+            "authority": "Law No. 91/2025/QH15 (PDPL, effective Jan 1, 2026) & Decree No. 356/2025/ND-CP",
+            "checked_at": "2026-12-27"
+          }
+        ]
+      },
+      "mandatory_gates": [
+        "Mandatory regulator registration",
+        "Local ID or attestation portal wall",
+        "Prior approval license or transfer permit",
+        "ISP / network blocking risk"
+      ]
     },
     {
       "code": "MG",
@@ -809,9 +1025,24 @@
         "tax": 18,
         "rep": 15,
         "portals": 24,
-        "cloud": 16
+        "cloud": 16,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 18,
+        "direct_b2c_total": 73,
+        "direct_b2c_delta": 0
       },
-      "rank": 14
+      "rank": 14,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory regulator registration",
+        "Local ID or attestation portal wall",
+        "Prior approval license or transfer permit",
+        "Local fiscal rep for direct tax sales"
+      ]
     },
     {
       "code": "ML",
@@ -866,9 +1097,24 @@
         "tax": 18,
         "rep": 15,
         "portals": 24,
-        "cloud": 16
+        "cloud": 16,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 18,
+        "direct_b2c_total": 73,
+        "direct_b2c_delta": 0
       },
-      "rank": 15
+      "rank": 15,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory regulator registration",
+        "Local ID or attestation portal wall",
+        "Prior approval license or transfer permit",
+        "Local fiscal rep for direct tax sales"
+      ]
     },
     {
       "code": "CG",
@@ -923,9 +1169,24 @@
         "tax": 12,
         "rep": 20,
         "portals": 24,
-        "cloud": 17
+        "cloud": 17,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 73,
+        "direct_b2c_delta": 0
       },
-      "rank": 16
+      "rank": 16,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory local privacy representative",
+        "Mandatory regulator registration",
+        "Local ID or attestation portal wall",
+        "Prior approval license or transfer permit"
+      ]
     },
     {
       "code": "RW",
@@ -979,9 +1240,24 @@
         "tax": 12,
         "rep": 20,
         "portals": 24,
-        "cloud": 17
+        "cloud": 17,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 73,
+        "direct_b2c_delta": 0
       },
-      "rank": 17
+      "rank": 17,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory local privacy representative",
+        "Mandatory regulator registration",
+        "Local ID or attestation portal wall",
+        "Prior approval license or transfer permit"
+      ]
     },
     {
       "code": "BJ",
@@ -1035,9 +1311,24 @@
         "tax": 12,
         "rep": 17,
         "portals": 24,
-        "cloud": 17
+        "cloud": 17,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 70,
+        "direct_b2c_delta": 0
       },
-      "rank": 18
+      "rank": 18,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory local privacy representative",
+        "Mandatory regulator registration",
+        "Local ID or attestation portal wall",
+        "Prior approval license or transfer permit"
+      ]
     },
     {
       "code": "CF",
@@ -1092,9 +1383,25 @@
         "tax": 18,
         "rep": 20,
         "portals": 24,
-        "cloud": 8
+        "cloud": 8,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 18,
+        "direct_b2c_total": 70,
+        "direct_b2c_delta": 0
       },
-      "rank": 19
+      "rank": 19,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory local privacy representative",
+        "Mandatory regulator registration",
+        "Local ID or attestation portal wall",
+        "Prior approval license or transfer permit",
+        "Local fiscal rep for direct tax sales"
+      ]
     },
     {
       "code": "GA",
@@ -1148,9 +1455,24 @@
         "tax": 12,
         "rep": 17,
         "portals": 24,
-        "cloud": 17
+        "cloud": 17,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 70,
+        "direct_b2c_delta": 0
       },
-      "rank": 20
+      "rank": 20,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory local privacy representative",
+        "Mandatory regulator registration",
+        "Local ID or attestation portal wall",
+        "Prior approval license or transfer permit"
+      ]
     },
     {
       "code": "EG",
@@ -1173,7 +1495,7 @@
         "local_rep_threshold": null,
         "unlimited_rep_liability": false,
         "self_serve_rep_available": "none",
-        "notes": "PDPL Art. 4(11) and Ministerial Decree 816/2025 (grace period ended Oct 31, 2026) mandate a PDPC-approved local representative for foreign controllers processing Egyptian resident data. No self-serve rep vendors exist; responsible managers face fines up to EGP 5M and imprisonment (rep-specific unlimited civil liability is unverified)."
+        "notes": "PDPL Art. 4(11) and Ministerial Decree 816/2025 (grace period ended November 1, 2026) mandate a PDPC-approved local representative for foreign controllers processing Egyptian resident data. No self-serve rep vendors exist; responsible managers face fines up to EGP 5M and imprisonment (rep-specific unlimited civil liability is unverified)."
       },
       "portals_filings": {
         "mandatory_registration": true,
@@ -1190,7 +1512,7 @@
         "dpo_required": "mandatory",
         "notes": "Transfers to US/EU cloud hosts require adequacy recognition or statutory exceptions paired with a prior PDPC license/permit (plus explicit written consent for sensitive data, which includes financial data). Controllers must appoint and register a PDPC-certified DPO who has passed the Center's exam."
       },
-      "status_2026": "PDPL Executive Regulations (Decree 816/2025) fully enforced as of Oct 31, 2026",
+      "status_2026": "PDPL Executive Regulations (Decree 816/2025) grace period ended November 1, 2026; full enforcement active",
       "primary_sources": [
         "https://portal.pdpc.gov.eg",
         "https://www.eta.gov.eg",
@@ -1204,9 +1526,46 @@
         "tax": 0,
         "rep": 20,
         "portals": 30,
-        "cloud": 19
+        "cloud": 19,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 81,
+        "direct_b2c_delta": 12
       },
-      "rank": 21
+      "rank": 21,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-25",
+        "verification_tier": "primary_source_checked",
+        "statutory_citations": [
+          {
+            "claim": "Executive Regulations one-year compliance grace period ended November 1, 2026 (no later extension identified in official materials checked December 25, 2026)",
+            "authority": "Ministerial Decree No. 816 of 2025 (Executive Regulations of Law No. 151 of 2020), published Nov 1, 2025",
+            "checked_at": "2026-12-25"
+          },
+          {
+            "claim": "Foreign controllers/processors without an Egyptian establishment must appoint an authorized local representative approved by the PDPC",
+            "authority": "Law No. 151 of 2020 (PDPL), Art. 4(11) & Executive Regulations Decree No. 816/2025",
+            "checked_at": "2026-12-25"
+          },
+          {
+            "claim": "Cross-border transfers of personal data out of Egypt require a PDPC license/permit and adequacy or statutory exception",
+            "authority": "Law No. 151 of 2020 (PDPL), Arts. 14–16",
+            "checked_at": "2026-12-25"
+          },
+          {
+            "claim": "14% VAT applies to non-resident digital/remote services sold to Egyptian consumers under the simplified vendor registration scheme (B2B reverse charge applies)",
+            "authority": "Egyptian VAT Law No. 67 of 2016 as amended by Law No. 3/2022 & Ministerial Decree No. 160/2023 (ETA Guidelines)",
+            "checked_at": "2026-12-25"
+          }
+        ]
+      },
+      "mandatory_gates": [
+        "Mandatory local privacy representative",
+        "Mandatory regulator registration",
+        "Local ID or attestation portal wall",
+        "Prior approval license or transfer permit",
+        "ISP / network blocking risk"
+      ]
     },
     {
       "code": "SN",
@@ -1260,9 +1619,24 @@
         "tax": 12,
         "rep": 17,
         "portals": 24,
-        "cloud": 16
+        "cloud": 16,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 69,
+        "direct_b2c_delta": 0
       },
-      "rank": 22
+      "rank": 22,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory local privacy representative",
+        "Mandatory regulator registration",
+        "Local ID or attestation portal wall",
+        "Prior approval license or transfer permit"
+      ]
     },
     {
       "code": "CU",
@@ -1318,9 +1692,25 @@
         "tax": 14,
         "rep": 0,
         "portals": 30,
-        "cloud": 23
+        "cloud": 23,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 14,
+        "direct_b2c_total": 67,
+        "direct_b2c_delta": 0
       },
-      "rank": 23
+      "rank": 23,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory regulator registration",
+        "Local ID or attestation portal wall",
+        "Prior approval license or transfer permit",
+        "Strict data localization",
+        "ISP / network blocking risk"
+      ]
     },
     {
       "code": "SZ",
@@ -1375,9 +1765,23 @@
         "tax": 18,
         "rep": 15,
         "portals": 16,
-        "cloud": 17
+        "cloud": 17,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 18,
+        "direct_b2c_total": 66,
+        "direct_b2c_delta": 0
       },
-      "rank": 24
+      "rank": 24,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory regulator registration",
+        "Prior approval license or transfer permit",
+        "Local fiscal rep for direct tax sales"
+      ]
     },
     {
       "code": "GN",
@@ -1431,9 +1835,23 @@
         "tax": 18,
         "rep": 15,
         "portals": 16,
-        "cloud": 16
+        "cloud": 16,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 18,
+        "direct_b2c_total": 65,
+        "direct_b2c_delta": 0
       },
-      "rank": 25
+      "rank": 25,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory regulator registration",
+        "Prior approval license or transfer permit",
+        "Local fiscal rep for direct tax sales"
+      ]
     },
     {
       "code": "BI",
@@ -1488,9 +1906,24 @@
         "tax": 6,
         "rep": 15,
         "portals": 24,
-        "cloud": 17
+        "cloud": 17,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 18,
+        "direct_b2c_total": 74,
+        "direct_b2c_delta": 12
       },
-      "rank": 26
+      "rank": 26,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory regulator registration",
+        "Local ID or attestation portal wall",
+        "Prior approval license or transfer permit",
+        "Local fiscal rep for direct tax sales"
+      ]
     },
     {
       "code": "MM",
@@ -1545,9 +1978,25 @@
         "tax": 14,
         "rep": 0,
         "portals": 30,
-        "cloud": 18
+        "cloud": 18,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 14,
+        "direct_b2c_total": 62,
+        "direct_b2c_delta": 0
       },
-      "rank": 27
+      "rank": 27,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory regulator registration",
+        "Local ID or attestation portal wall",
+        "Prior approval license or transfer permit",
+        "Strict data localization",
+        "ISP / network blocking risk"
+      ]
     },
     {
       "code": "CI",
@@ -1602,9 +2051,24 @@
         "tax": 2,
         "rep": 17,
         "portals": 24,
-        "cloud": 16
+        "cloud": 16,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 14,
+        "direct_b2c_total": 71,
+        "direct_b2c_delta": 12
       },
-      "rank": 28
+      "rank": 28,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory local privacy representative",
+        "Mandatory regulator registration",
+        "Local ID or attestation portal wall",
+        "Prior approval license or transfer permit"
+      ]
     },
     {
       "code": "KZ",
@@ -1658,9 +2122,24 @@
         "tax": 0,
         "rep": 15,
         "portals": 22,
-        "cloud": 21
+        "cloud": 21,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 70,
+        "direct_b2c_delta": 12
       },
-      "rank": 29
+      "rank": 29,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory regulator registration",
+        "Local ID or attestation portal wall",
+        "Strict data localization",
+        "ISP / network blocking risk"
+      ]
     },
     {
       "code": "MR",
@@ -1714,9 +2193,24 @@
         "tax": 12,
         "rep": 0,
         "portals": 30,
-        "cloud": 16
+        "cloud": 16,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 58,
+        "direct_b2c_delta": 0
       },
-      "rank": 30
+      "rank": 30,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory regulator registration",
+        "Local ID or attestation portal wall",
+        "Prior approval license or transfer permit",
+        "ISP / network blocking risk"
+      ]
     },
     {
       "code": "AZ",
@@ -1770,9 +2264,24 @@
         "tax": 12,
         "rep": 0,
         "portals": 30,
-        "cloud": 12
+        "cloud": 12,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 54,
+        "direct_b2c_delta": 0
       },
-      "rank": 31
+      "rank": 31,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory regulator registration",
+        "Local ID or attestation portal wall",
+        "Prior approval license or transfer permit",
+        "ISP / network blocking risk"
+      ]
     },
     {
       "code": "DJ",
@@ -1825,9 +2334,23 @@
         "tax": 6,
         "rep": 15,
         "portals": 16,
-        "cloud": 17
+        "cloud": 17,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 18,
+        "direct_b2c_total": 66,
+        "direct_b2c_delta": 12
       },
-      "rank": 32
+      "rank": 32,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory regulator registration",
+        "Prior approval license or transfer permit",
+        "Local fiscal rep for direct tax sales"
+      ]
     },
     {
       "code": "IR",
@@ -1881,9 +2404,24 @@
         "tax": 14,
         "rep": 0,
         "portals": 22,
-        "cloud": 18
+        "cloud": 18,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 14,
+        "direct_b2c_total": 54,
+        "direct_b2c_delta": 0
       },
-      "rank": 33
+      "rank": 33,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Local ID or attestation portal wall",
+        "Prior approval license or transfer permit",
+        "Strict data localization",
+        "ISP / network blocking risk"
+      ]
     },
     {
       "code": "KP",
@@ -1938,9 +2476,24 @@
         "tax": 14,
         "rep": 0,
         "portals": 22,
-        "cloud": 18
+        "cloud": 18,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 14,
+        "direct_b2c_total": 54,
+        "direct_b2c_delta": 0
       },
-      "rank": 34
+      "rank": 34,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Local ID or attestation portal wall",
+        "Prior approval license or transfer permit",
+        "Strict data localization",
+        "ISP / network blocking risk"
+      ]
     },
     {
       "code": "TN",
@@ -1994,9 +2547,23 @@
         "tax": 12,
         "rep": 0,
         "portals": 24,
-        "cloud": 17
+        "cloud": 17,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 53,
+        "direct_b2c_delta": 0
       },
-      "rank": 35
+      "rank": 35,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory regulator registration",
+        "Local ID or attestation portal wall",
+        "Prior approval license or transfer permit"
+      ]
     },
     {
       "code": "MA",
@@ -2050,9 +2617,23 @@
         "tax": 0,
         "rep": 10,
         "portals": 24,
-        "cloud": 16
+        "cloud": 16,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 62,
+        "direct_b2c_delta": 12
       },
-      "rank": 36
+      "rank": 36,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory regulator registration",
+        "Local ID or attestation portal wall",
+        "Prior approval license or transfer permit"
+      ]
     },
     {
       "code": "BD",
@@ -2106,9 +2687,24 @@
         "tax": 6,
         "rep": 15,
         "portals": 22,
-        "cloud": 6
+        "cloud": 6,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 18,
+        "direct_b2c_total": 61,
+        "direct_b2c_delta": 12
       },
-      "rank": 37
+      "rank": 37,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory regulator registration",
+        "Local ID or attestation portal wall",
+        "ISP / network blocking risk",
+        "Local fiscal rep for direct tax sales"
+      ]
     },
     {
       "code": "SO",
@@ -2163,9 +2759,22 @@
         "tax": 14,
         "rep": 13,
         "portals": 16,
-        "cloud": 6
+        "cloud": 6,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 14,
+        "direct_b2c_total": 49,
+        "direct_b2c_delta": 0
       },
-      "rank": 38
+      "rank": 38,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory regulator registration",
+        "Local ID or attestation portal wall"
+      ]
     },
     {
       "code": "SA",
@@ -2219,9 +2828,40 @@
         "tax": 6,
         "rep": 15,
         "portals": 14,
-        "cloud": 13
+        "cloud": 13,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 18,
+        "direct_b2c_total": 60,
+        "direct_b2c_delta": 12
       },
-      "rank": 39
+      "rank": 39,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "primary_source_checked",
+        "statutory_citations": [
+          {
+            "claim": "Foreign controllers without a Saudi CR register on SDAIA's National Data Governance Platform via the external-entity pathway backed by MOFA corporate document verification",
+            "authority": "Saudi PDPL (Royal Decree M/19 of 2021, amended M/148 of 2023) & SDAIA National Data Governance Platform Rules",
+            "checked_at": "2026-12-27"
+          },
+          {
+            "claim": "Cross-border transfers require adequacy, Standard Contractual Clauses, BCRs, or a statutory exception plus transfer risk assessment",
+            "authority": "Saudi PDPL Art. 29 & Regulation on Personal Data Transfer Outside the Kingdom",
+            "checked_at": "2026-12-27"
+          },
+          {
+            "claim": "15% VAT applies to B2C digital services from first SAR 1 for non-residents; B2B reverse charge applies; ZATCA deemed-supplier rules live Jan 1, 2026",
+            "authority": "Saudi VAT Implementing Regulations (ZATCA) as amended effective Jan 1, 2026",
+            "checked_at": "2026-12-27"
+          }
+        ]
+      },
+      "mandatory_gates": [
+        "Local ID or attestation portal wall",
+        "Prior approval license or transfer permit",
+        "ISP / network blocking risk",
+        "Local fiscal rep for direct tax sales"
+      ]
     },
     {
       "code": "RS",
@@ -2275,9 +2915,24 @@
         "tax": 6,
         "rep": 17,
         "portals": 8,
-        "cloud": 17
+        "cloud": 17,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 18,
+        "direct_b2c_total": 60,
+        "direct_b2c_delta": 12
       },
-      "rank": 40
+      "rank": 40,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory local privacy representative",
+        "Local ID or attestation portal wall",
+        "Prior approval license or transfer permit",
+        "Local fiscal rep for direct tax sales"
+      ]
     },
     {
       "code": "TZ",
@@ -2331,9 +2986,22 @@
         "tax": 12,
         "rep": 0,
         "portals": 16,
-        "cloud": 19
+        "cloud": 19,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 47,
+        "direct_b2c_delta": 0
       },
-      "rank": 41
+      "rank": 41,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory regulator registration",
+        "Prior approval license or transfer permit"
+      ]
     },
     {
       "code": "EC",
@@ -2387,9 +3055,24 @@
         "tax": 0,
         "rep": 17,
         "portals": 16,
-        "cloud": 13
+        "cloud": 13,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 58,
+        "direct_b2c_delta": 12
       },
-      "rank": 42
+      "rank": 42,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory local privacy representative",
+        "Mandatory regulator registration",
+        "Local ID or attestation portal wall",
+        "Prior approval license or transfer permit"
+      ]
     },
     {
       "code": "GQ",
@@ -2444,9 +3127,24 @@
         "tax": 6,
         "rep": 0,
         "portals": 24,
-        "cloud": 16
+        "cloud": 16,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 18,
+        "direct_b2c_total": 58,
+        "direct_b2c_delta": 12
       },
-      "rank": 43
+      "rank": 43,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory regulator registration",
+        "Local ID or attestation portal wall",
+        "Prior approval license or transfer permit",
+        "Local fiscal rep for direct tax sales"
+      ]
     },
     {
       "code": "BY",
@@ -2500,9 +3198,23 @@
         "tax": 12,
         "rep": 0,
         "portals": 14,
-        "cloud": 19
+        "cloud": 19,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 45,
+        "direct_b2c_delta": 0
       },
-      "rank": 44
+      "rank": 44,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Local ID or attestation portal wall",
+        "Prior approval license or transfer permit",
+        "ISP / network blocking risk"
+      ]
     },
     {
       "code": "LB",
@@ -2556,9 +3268,23 @@
         "tax": 0,
         "rep": 15,
         "portals": 24,
-        "cloud": 6
+        "cloud": 6,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 57,
+        "direct_b2c_delta": 12
       },
-      "rank": 45
+      "rank": 45,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory regulator registration",
+        "Local ID or attestation portal wall",
+        "Prior approval license or transfer permit"
+      ]
     },
     {
       "code": "TR",
@@ -2612,9 +3338,31 @@
         "tax": 0,
         "rep": 11,
         "portals": 22,
-        "cloud": 12
+        "cloud": 12,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 57,
+        "direct_b2c_delta": 12
       },
-      "rank": 46
+      "rank": 46,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "primary_source_checked",
+        "statutory_citations": [
+          {
+            "claim": "Foreign data controllers have zero employee/balance-sheet exemptions from appointing a Turkish data controller representative and registering on VERBİS",
+            "authority": "Law No. 6698 on the Protection of Personal Data (KVKK), Art. 16 & KVKK Board Decision 2018/88",
+            "checked_at": "2026-12-27"
+          }
+        ]
+      },
+      "mandatory_gates": [
+        "Mandatory local privacy representative",
+        "Mandatory regulator registration",
+        "Local ID or attestation portal wall",
+        "Prior approval license or transfer permit",
+        "ISP / network blocking risk"
+      ]
     },
     {
       "code": "KG",
@@ -2668,9 +3416,23 @@
         "tax": 14,
         "rep": 0,
         "portals": 16,
-        "cloud": 13
+        "cloud": 13,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 14,
+        "direct_b2c_total": 43,
+        "direct_b2c_delta": 0
       },
-      "rank": 47
+      "rank": 47,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory regulator registration",
+        "Local ID or attestation portal wall",
+        "Prior approval license or transfer permit"
+      ]
     },
     {
       "code": "AL",
@@ -2724,9 +3486,22 @@
         "tax": 18,
         "rep": 17,
         "portals": 0,
-        "cloud": 6
+        "cloud": 6,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 18,
+        "direct_b2c_total": 41,
+        "direct_b2c_delta": 0
       },
-      "rank": 48
+      "rank": 48,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory local privacy representative",
+        "Local fiscal rep for direct tax sales"
+      ]
     },
     {
       "code": "CM",
@@ -2781,9 +3556,23 @@
         "tax": 8,
         "rep": 0,
         "portals": 16,
-        "cloud": 17
+        "cloud": 17,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 20,
+        "direct_b2c_total": 53,
+        "direct_b2c_delta": 12
       },
-      "rank": 49
+      "rank": 49,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory regulator registration",
+        "Prior approval license or transfer permit",
+        "Local fiscal rep for direct tax sales"
+      ]
     },
     {
       "code": "MK",
@@ -2837,9 +3626,22 @@
         "tax": 18,
         "rep": 17,
         "portals": 0,
-        "cloud": 6
+        "cloud": 6,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 18,
+        "direct_b2c_total": 41,
+        "direct_b2c_delta": 0
       },
-      "rank": 50
+      "rank": 50,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory local privacy representative",
+        "Local fiscal rep for direct tax sales"
+      ]
     },
     {
       "code": "JM",
@@ -2893,9 +3695,23 @@
         "tax": 0,
         "rep": 17,
         "portals": 16,
-        "cloud": 6
+        "cloud": 6,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 51,
+        "direct_b2c_delta": 12
       },
-      "rank": 51
+      "rank": 51,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory local privacy representative",
+        "Mandatory regulator registration",
+        "Local ID or attestation portal wall"
+      ]
     },
     {
       "code": "AR",
@@ -2949,9 +3765,23 @@
         "tax": 0,
         "rep": 17,
         "portals": 16,
-        "cloud": 5
+        "cloud": 5,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 50,
+        "direct_b2c_delta": 12
       },
-      "rank": 52
+      "rank": 52,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory local privacy representative",
+        "Mandatory regulator registration",
+        "Local ID or attestation portal wall"
+      ]
     },
     {
       "code": "UY",
@@ -3005,9 +3835,22 @@
         "tax": 0,
         "rep": 15,
         "portals": 16,
-        "cloud": 6
+        "cloud": 6,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 49,
+        "direct_b2c_delta": 12
       },
-      "rank": 53
+      "rank": 53,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory regulator registration",
+        "Local ID or attestation portal wall"
+      ]
     },
     {
       "code": "ME",
@@ -3061,9 +3904,21 @@
         "tax": 18,
         "rep": 12,
         "portals": 0,
-        "cloud": 6
+        "cloud": 6,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 18,
+        "direct_b2c_total": 36,
+        "direct_b2c_delta": 0
       },
-      "rank": 54
+      "rank": 54,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Local fiscal rep for direct tax sales"
+      ]
     },
     {
       "code": "TM",
@@ -3118,9 +3973,22 @@
         "tax": 12,
         "rep": 0,
         "portals": 6,
-        "cloud": 18
+        "cloud": 18,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 36,
+        "direct_b2c_delta": 0
       },
-      "rank": 55
+      "rank": 55,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Strict data localization",
+        "ISP / network blocking risk"
+      ]
     },
     {
       "code": "PS",
@@ -3176,9 +4044,22 @@
         "tax": 14,
         "rep": 0,
         "portals": 14,
-        "cloud": 6
+        "cloud": 6,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 14,
+        "direct_b2c_total": 34,
+        "direct_b2c_delta": 0
       },
-      "rank": 56
+      "rank": 56,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory regulator registration",
+        "ISP / network blocking risk"
+      ]
     },
     {
       "code": "VU",
@@ -3233,9 +4114,21 @@
         "tax": 2,
         "rep": 15,
         "portals": 0,
-        "cloud": 17
+        "cloud": 17,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 14,
+        "direct_b2c_total": 46,
+        "direct_b2c_delta": 12
       },
-      "rank": 57
+      "rank": 57,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Prior approval license or transfer permit"
+      ]
     },
     {
       "code": "MX",
@@ -3289,9 +4182,24 @@
         "tax": 6,
         "rep": 0,
         "portals": 22,
-        "cloud": 5
+        "cloud": 5,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 18,
+        "direct_b2c_total": 45,
+        "direct_b2c_delta": 12
       },
-      "rank": 58
+      "rank": 58,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory regulator registration",
+        "Local ID or attestation portal wall",
+        "ISP / network blocking risk",
+        "Local fiscal rep for direct tax sales"
+      ]
     },
     {
       "code": "PE",
@@ -3345,9 +4253,22 @@
         "tax": 0,
         "rep": 17,
         "portals": 8,
-        "cloud": 6
+        "cloud": 6,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 43,
+        "direct_b2c_delta": 12
       },
-      "rank": 59
+      "rank": 59,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory local privacy representative",
+        "Mandatory regulator registration"
+      ]
     },
     {
       "code": "GE",
@@ -3401,9 +4322,21 @@
         "tax": 0,
         "rep": 13,
         "portals": 0,
-        "cloud": 17
+        "cloud": 17,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 42,
+        "direct_b2c_delta": 12
       },
-      "rank": 60
+      "rank": 60,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Prior approval license or transfer permit"
+      ]
     },
     {
       "code": "PH",
@@ -3457,9 +4390,23 @@
         "tax": 0,
         "rep": 0,
         "portals": 22,
-        "cloud": 8
+        "cloud": 8,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 42,
+        "direct_b2c_delta": 12
       },
-      "rank": 61
+      "rank": 61,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory regulator registration",
+        "Local ID or attestation portal wall",
+        "ISP / network blocking risk"
+      ]
     },
     {
       "code": "UZ",
@@ -3513,9 +4460,23 @@
         "tax": 0,
         "rep": 0,
         "portals": 22,
-        "cloud": 8
+        "cloud": 8,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 42,
+        "direct_b2c_delta": 12
       },
-      "rank": 62
+      "rank": 62,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory regulator registration",
+        "Local ID or attestation portal wall",
+        "ISP / network blocking risk"
+      ]
     },
     {
       "code": "BA",
@@ -3569,9 +4530,22 @@
         "tax": 6,
         "rep": 17,
         "portals": 0,
-        "cloud": 6
+        "cloud": 6,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 18,
+        "direct_b2c_total": 41,
+        "direct_b2c_delta": 12
       },
-      "rank": 63
+      "rank": 63,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory local privacy representative",
+        "Local fiscal rep for direct tax sales"
+      ]
     },
     {
       "code": "GY",
@@ -3626,9 +4600,21 @@
         "tax": 0,
         "rep": 15,
         "portals": 8,
-        "cloud": 6
+        "cloud": 6,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 41,
+        "direct_b2c_delta": 12
       },
-      "rank": 64
+      "rank": 64,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory regulator registration"
+      ]
     },
     {
       "code": "ID",
@@ -3682,9 +4668,23 @@
         "tax": 0,
         "rep": 0,
         "portals": 22,
-        "cloud": 6
+        "cloud": 6,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 40,
+        "direct_b2c_delta": 12
       },
-      "rank": 65
+      "rank": 65,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory regulator registration",
+        "Local ID or attestation portal wall",
+        "ISP / network blocking risk"
+      ]
     },
     {
       "code": "UG",
@@ -3738,9 +4738,21 @@
         "tax": 12,
         "rep": 0,
         "portals": 8,
-        "cloud": 8
+        "cloud": 8,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 28,
+        "direct_b2c_delta": 0
       },
-      "rank": 66
+      "rank": 66,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory regulator registration"
+      ]
     },
     {
       "code": "BH",
@@ -3794,9 +4806,22 @@
         "tax": 0,
         "rep": 10,
         "portals": 16,
-        "cloud": 1
+        "cloud": 1,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 39,
+        "direct_b2c_delta": 12
       },
-      "rank": 67
+      "rank": 67,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory regulator registration",
+        "Prior approval license or transfer permit"
+      ]
     },
     {
       "code": "BW",
@@ -3851,9 +4876,21 @@
         "tax": 0,
         "rep": 20,
         "portals": 0,
-        "cloud": 6
+        "cloud": 6,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 38,
+        "direct_b2c_delta": 12
       },
-      "rank": 68
+      "rank": 68,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory local privacy representative"
+      ]
     },
     {
       "code": "MU",
@@ -3907,9 +4944,21 @@
         "tax": 0,
         "rep": 10,
         "portals": 8,
-        "cloud": 8
+        "cloud": 8,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 38,
+        "direct_b2c_delta": 12
       },
-      "rank": 69
+      "rank": 69,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory regulator registration"
+      ]
     },
     {
       "code": "SY",
@@ -3965,9 +5014,21 @@
         "tax": 14,
         "rep": 0,
         "portals": 6,
-        "cloud": 6
+        "cloud": 6,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 14,
+        "direct_b2c_total": 26,
+        "direct_b2c_delta": 0
       },
-      "rank": 70
+      "rank": 70,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "ISP / network blocking risk"
+      ]
     },
     {
       "code": "IL",
@@ -4021,9 +5082,21 @@
         "tax": 18,
         "rep": 0,
         "portals": 0,
-        "cloud": 6
+        "cloud": 6,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 18,
+        "direct_b2c_total": 24,
+        "direct_b2c_delta": 0
       },
-      "rank": 71
+      "rank": 71,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Local fiscal rep for direct tax sales"
+      ]
     },
     {
       "code": "KW",
@@ -4077,9 +5150,22 @@
         "tax": 2,
         "rep": 0,
         "portals": 16,
-        "cloud": 5
+        "cloud": 5,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 2,
+        "direct_b2c_total": 23,
+        "direct_b2c_delta": 0
       },
-      "rank": 72
+      "rank": 72,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Local ID or attestation portal wall",
+        "Prior approval license or transfer permit"
+      ]
     },
     {
       "code": "MD",
@@ -4133,9 +5219,21 @@
         "tax": 0,
         "rep": 17,
         "portals": 0,
-        "cloud": 6
+        "cloud": 6,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 35,
+        "direct_b2c_delta": 12
       },
-      "rank": 73
+      "rank": 73,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory local privacy representative"
+      ]
     },
     {
       "code": "OM",
@@ -4189,9 +5287,21 @@
         "tax": 0,
         "rep": 0,
         "portals": 8,
-        "cloud": 15
+        "cloud": 15,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 35,
+        "direct_b2c_delta": 12
       },
-      "rank": 74
+      "rank": 74,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Prior approval license or transfer permit"
+      ]
     },
     {
       "code": "KE",
@@ -4245,9 +5355,22 @@
         "tax": 0,
         "rep": 0,
         "portals": 16,
-        "cloud": 6
+        "cloud": 6,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 34,
+        "direct_b2c_delta": 12
       },
-      "rank": 75
+      "rank": 75,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory regulator registration",
+        "Local ID or attestation portal wall"
+      ]
     },
     {
       "code": "BS",
@@ -4301,9 +5424,19 @@
         "tax": 0,
         "rep": 15,
         "portals": 0,
-        "cloud": 6
+        "cloud": 6,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 33,
+        "direct_b2c_delta": 12
       },
-      "rank": 76
+      "rank": 76,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": []
     },
     {
       "code": "NG",
@@ -4357,9 +5490,22 @@
         "tax": 0,
         "rep": 0,
         "portals": 8,
-        "cloud": 13
+        "cloud": 13,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 33,
+        "direct_b2c_delta": 12
       },
-      "rank": 77
+      "rank": 77,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory regulator registration",
+        "Prior approval license or transfer permit"
+      ]
     },
     {
       "code": "PY",
@@ -4413,9 +5559,19 @@
         "tax": 0,
         "rep": 15,
         "portals": 0,
-        "cloud": 6
+        "cloud": 6,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 33,
+        "direct_b2c_delta": 12
       },
-      "rank": 78
+      "rank": 78,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": []
     },
     {
       "code": "TH",
@@ -4469,9 +5625,30 @@
         "tax": 0,
         "rep": 15,
         "portals": 0,
-        "cloud": 6
+        "cloud": 6,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 33,
+        "direct_b2c_delta": 12
       },
-      "rank": 79
+      "rank": 79,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "primary_source_checked",
+        "statutory_citations": [
+          {
+            "claim": "Foreign controllers subject to extraterritorial PDPA must designate a written local representative in Thailand with unlimited statutory liability unless a Section 38 exemption applies",
+            "authority": "Thailand Personal Data Protection Act B.E. 2562 (PDPA), Sec. 5, Sec. 37(5) & Sec. 38",
+            "checked_at": "2026-12-27"
+          },
+          {
+            "claim": "7% VAT applies to foreign e-service providers exceeding THB 1.8M annual Thai B2C revenue (VES portal); B2B reverse charge applies",
+            "authority": "Revenue Code Amendment Act (No. 53) B.E. 2564 (e-Service VAT)",
+            "checked_at": "2026-12-27"
+          }
+        ]
+      },
+      "mandatory_gates": []
     },
     {
       "code": "UA",
@@ -4525,9 +5702,19 @@
         "tax": 0,
         "rep": 15,
         "portals": 0,
-        "cloud": 6
+        "cloud": 6,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 33,
+        "direct_b2c_delta": 12
       },
-      "rank": 80
+      "rank": 80,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": []
     },
     {
       "code": "AF",
@@ -4581,9 +5768,21 @@
         "tax": 14,
         "rep": 0,
         "portals": 6,
-        "cloud": 0
+        "cloud": 0,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 14,
+        "direct_b2c_total": 20,
+        "direct_b2c_delta": 0
       },
-      "rank": 81
+      "rank": 81,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "ISP / network blocking risk"
+      ]
     },
     {
       "code": "BR",
@@ -4637,9 +5836,19 @@
         "tax": 14,
         "rep": 0,
         "portals": 0,
-        "cloud": 6
+        "cloud": 6,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 14,
+        "direct_b2c_total": 20,
+        "direct_b2c_delta": 0
       },
-      "rank": 82
+      "rank": 82,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": []
     },
     {
       "code": "ER",
@@ -4694,9 +5903,21 @@
         "tax": 14,
         "rep": 0,
         "portals": 6,
-        "cloud": 0
+        "cloud": 0,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 14,
+        "direct_b2c_total": 20,
+        "direct_b2c_delta": 0
       },
-      "rank": 83
+      "rank": 83,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "ISP / network blocking risk"
+      ]
     },
     {
       "code": "IN",
@@ -4750,9 +5971,32 @@
         "tax": 6,
         "rep": 13,
         "portals": 0,
-        "cloud": 1
+        "cloud": 1,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 18,
+        "direct_b2c_total": 32,
+        "direct_b2c_delta": 12
       },
-      "rank": 84
+      "rank": 84,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "primary_source_checked",
+        "statutory_citations": [
+          {
+            "claim": "Core DPDP compliance obligations take effect May 13, 2027 (18 months after DPDP Rules 2025); Significant Data Fiduciaries must appoint an India-based DPO",
+            "authority": "Digital Personal Data Protection Act, 2023 (Sec. 10) & DPDP Rules, 2025",
+            "checked_at": "2026-12-27"
+          },
+          {
+            "claim": "18% IGST applies to non-resident OIDAR digital services sold to unregistered Indian recipients (zero threshold)",
+            "authority": "Integrated Goods and Services Tax (IGST) Act, 2017, Sec. 14",
+            "checked_at": "2026-12-27"
+          }
+        ]
+      },
+      "mandatory_gates": [
+        "Local fiscal rep for direct tax sales"
+      ]
     },
     {
       "code": "IQ",
@@ -4805,9 +6049,21 @@
         "tax": 14,
         "rep": 0,
         "portals": 6,
-        "cloud": 0
+        "cloud": 0,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 14,
+        "direct_b2c_total": 20,
+        "direct_b2c_delta": 0
       },
-      "rank": 85
+      "rank": 85,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "ISP / network blocking risk"
+      ]
     },
     {
       "code": "LY",
@@ -4862,9 +6118,21 @@
         "tax": 14,
         "rep": 0,
         "portals": 6,
-        "cloud": 0
+        "cloud": 0,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 14,
+        "direct_b2c_total": 20,
+        "direct_b2c_delta": 0
       },
-      "rank": 86
+      "rank": 86,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "ISP / network blocking risk"
+      ]
     },
     {
       "code": "LK",
@@ -4918,9 +6186,19 @@
         "tax": 14,
         "rep": 0,
         "portals": 0,
-        "cloud": 6
+        "cloud": 6,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 14,
+        "direct_b2c_total": 20,
+        "direct_b2c_delta": 0
       },
-      "rank": 87
+      "rank": 87,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": []
     },
     {
       "code": "YE",
@@ -4975,9 +6253,21 @@
         "tax": 14,
         "rep": 0,
         "portals": 6,
-        "cloud": 0
+        "cloud": 0,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 14,
+        "direct_b2c_total": 20,
+        "direct_b2c_delta": 0
       },
-      "rank": 88
+      "rank": 88,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "ISP / network blocking risk"
+      ]
     },
     {
       "code": "NI",
@@ -5031,9 +6321,19 @@
         "tax": 14,
         "rep": 0,
         "portals": 0,
-        "cloud": 5
+        "cloud": 5,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 14,
+        "direct_b2c_total": 19,
+        "direct_b2c_delta": 0
       },
-      "rank": 89
+      "rank": 89,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": []
     },
     {
       "code": "GW",
@@ -5087,9 +6387,21 @@
         "tax": 18,
         "rep": 0,
         "portals": 0,
-        "cloud": 0
+        "cloud": 0,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 18,
+        "direct_b2c_total": 18,
+        "direct_b2c_delta": 0
       },
-      "rank": 90
+      "rank": 90,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Local fiscal rep for direct tax sales"
+      ]
     },
     {
       "code": "JO",
@@ -5143,9 +6455,19 @@
         "tax": 12,
         "rep": 0,
         "portals": 0,
-        "cloud": 6
+        "cloud": 6,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 18,
+        "direct_b2c_delta": 0
       },
-      "rank": 91
+      "rank": 91,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": []
     },
     {
       "code": "LR",
@@ -5200,9 +6522,19 @@
         "tax": 12,
         "rep": 0,
         "portals": 0,
-        "cloud": 6
+        "cloud": 6,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 18,
+        "direct_b2c_delta": 0
       },
-      "rank": 92
+      "rank": 92,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": []
     },
     {
       "code": "MW",
@@ -5257,9 +6589,19 @@
         "tax": 12,
         "rep": 0,
         "portals": 0,
-        "cloud": 6
+        "cloud": 6,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 18,
+        "direct_b2c_delta": 0
       },
-      "rank": 93
+      "rank": 93,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": []
     },
     {
       "code": "MY",
@@ -5313,9 +6655,19 @@
         "tax": 2,
         "rep": 10,
         "portals": 0,
-        "cloud": 6
+        "cloud": 6,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 14,
+        "direct_b2c_total": 30,
+        "direct_b2c_delta": 12
       },
-      "rank": 94
+      "rank": 94,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": []
     },
     {
       "code": "MZ",
@@ -5370,9 +6722,21 @@
         "tax": 18,
         "rep": 0,
         "portals": 0,
-        "cloud": 0
+        "cloud": 0,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 18,
+        "direct_b2c_total": 18,
+        "direct_b2c_delta": 0
       },
-      "rank": 95
+      "rank": 95,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Local fiscal rep for direct tax sales"
+      ]
     },
     {
       "code": "PK",
@@ -5426,9 +6790,21 @@
         "tax": 12,
         "rep": 0,
         "portals": 6,
-        "cloud": 0
+        "cloud": 0,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 18,
+        "direct_b2c_delta": 0
       },
-      "rank": 96
+      "rank": 96,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "ISP / network blocking risk"
+      ]
     },
     {
       "code": "SL",
@@ -5483,9 +6859,21 @@
         "tax": 18,
         "rep": 0,
         "portals": 0,
-        "cloud": 0
+        "cloud": 0,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 18,
+        "direct_b2c_total": 18,
+        "direct_b2c_delta": 0
       },
-      "rank": 97
+      "rank": 97,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Local fiscal rep for direct tax sales"
+      ]
     },
     {
       "code": "SD",
@@ -5540,9 +6928,21 @@
         "tax": 12,
         "rep": 0,
         "portals": 6,
-        "cloud": 0
+        "cloud": 0,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 18,
+        "direct_b2c_delta": 0
       },
-      "rank": 98
+      "rank": 98,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "ISP / network blocking risk"
+      ]
     },
     {
       "code": "VE",
@@ -5596,9 +6996,21 @@
         "tax": 12,
         "rep": 0,
         "portals": 6,
-        "cloud": 0
+        "cloud": 0,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 18,
+        "direct_b2c_delta": 0
       },
-      "rank": 99
+      "rank": 99,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "ISP / network blocking risk"
+      ]
     },
     {
       "code": "EU",
@@ -5652,9 +7064,32 @@
         "tax": 0,
         "rep": 11,
         "portals": 0,
-        "cloud": 6
+        "cloud": 6,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 29,
+        "direct_b2c_delta": 12
       },
-      "rank": 100
+      "rank": 100,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "primary_source_checked",
+        "statutory_citations": [
+          {
+            "claim": "Foreign controllers/processors offering goods or services to or monitoring individuals in the EU must designate an EU representative in writing unless the Art. 27(2)(a) occasional/low-risk exemption applies",
+            "authority": "Regulation (EU) 2016/679 (GDPR), Art. 3(2) & Art. 27",
+            "checked_at": "2026-12-27"
+          },
+          {
+            "claim": "Non-EU B2C SaaS sellers can remit EU-27 destination VAT through a single Non-Union OSS return or via a Merchant of Record; B2B sales use VAT reverse charge",
+            "authority": "Council Directive 2006/112/EC (EU VAT Directive), Non-Union OSS scheme",
+            "checked_at": "2026-12-27"
+          }
+        ]
+      },
+      "mandatory_gates": [
+        "Mandatory local privacy representative"
+      ]
     },
     {
       "code": "IS",
@@ -5708,9 +7143,21 @@
         "tax": 0,
         "rep": 11,
         "portals": 0,
-        "cloud": 6
+        "cloud": 6,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 29,
+        "direct_b2c_delta": 12
       },
-      "rank": 101
+      "rank": 101,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory local privacy representative"
+      ]
     },
     {
       "code": "NO",
@@ -5764,9 +7211,21 @@
         "tax": 0,
         "rep": 11,
         "portals": 0,
-        "cloud": 6
+        "cloud": 6,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 29,
+        "direct_b2c_delta": 12
       },
-      "rank": 102
+      "rank": 102,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory local privacy representative"
+      ]
     },
     {
       "code": "GB",
@@ -5820,9 +7279,21 @@
         "tax": 0,
         "rep": 11,
         "portals": 0,
-        "cloud": 6
+        "cloud": 6,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 29,
+        "direct_b2c_delta": 12
       },
-      "rank": 103
+      "rank": 103,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "primary_source_checked",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory local privacy representative"
+      ]
     },
     {
       "code": "AM",
@@ -5876,9 +7347,21 @@
         "tax": 0,
         "rep": 0,
         "portals": 0,
-        "cloud": 16
+        "cloud": 16,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 28,
+        "direct_b2c_delta": 12
       },
-      "rank": 104
+      "rank": 104,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Prior approval license or transfer permit"
+      ]
     },
     {
       "code": "KR",
@@ -5932,9 +7415,25 @@
         "tax": 0,
         "rep": 10,
         "portals": 0,
-        "cloud": 6
+        "cloud": 6,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 28,
+        "direct_b2c_delta": 12
       },
-      "rank": 105
+      "rank": 105,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "primary_source_checked",
+        "statutory_citations": [
+          {
+            "claim": "Foreign controllers meeting statutory scale thresholds (KRW 1T global revenue or 1M daily Korean users) must designate a Domestic Agent, prioritizing a Korean affiliate/controlled entity from Oct 2025",
+            "authority": "Personal Information Protection Act (PIPA), Art. 31-2 & Enforcement Decree Art. 32-2 (amended 2025)",
+            "checked_at": "2026-12-27"
+          }
+        ]
+      },
+      "mandatory_gates": []
     },
     {
       "code": "CA",
@@ -5988,9 +7487,21 @@
         "tax": 0,
         "rep": 0,
         "portals": 0,
-        "cloud": 15
+        "cloud": 15,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 27,
+        "direct_b2c_delta": 12
       },
-      "rank": 106
+      "rank": 106,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Prior approval license or transfer permit"
+      ]
     },
     {
       "code": "CR",
@@ -6044,9 +7555,21 @@
         "tax": 2,
         "rep": 0,
         "portals": 8,
-        "cloud": 5
+        "cloud": 5,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 14,
+        "direct_b2c_total": 27,
+        "direct_b2c_delta": 12
       },
-      "rank": 107
+      "rank": 107,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Local ID or attestation portal wall"
+      ]
     },
     {
       "code": "CH",
@@ -6100,9 +7623,21 @@
         "tax": 6,
         "rep": 4,
         "portals": 0,
-        "cloud": 5
+        "cloud": 5,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 18,
+        "direct_b2c_total": 27,
+        "direct_b2c_delta": 12
       },
-      "rank": 108
+      "rank": 108,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Local fiscal rep for direct tax sales"
+      ]
     },
     {
       "code": "BO",
@@ -6156,9 +7691,19 @@
         "tax": 14,
         "rep": 0,
         "portals": 0,
-        "cloud": 0
+        "cloud": 0,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 14,
+        "direct_b2c_total": 14,
+        "direct_b2c_delta": 0
       },
-      "rank": 109
+      "rank": 109,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": []
     },
     {
       "code": "CL",
@@ -6212,9 +7757,21 @@
         "tax": 0,
         "rep": 0,
         "portals": 8,
-        "cloud": 6
+        "cloud": 6,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 26,
+        "direct_b2c_delta": 12
       },
-      "rank": 110
+      "rank": 110,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory regulator registration"
+      ]
     },
     {
       "code": "HT",
@@ -6268,9 +7825,19 @@
         "tax": 14,
         "rep": 0,
         "portals": 0,
-        "cloud": 0
+        "cloud": 0,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 14,
+        "direct_b2c_total": 14,
+        "direct_b2c_delta": 0
       },
-      "rank": 111
+      "rank": 111,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": []
     },
     {
       "code": "SS",
@@ -6325,9 +7892,19 @@
         "tax": 14,
         "rep": 0,
         "portals": 0,
-        "cloud": 0
+        "cloud": 0,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 14,
+        "direct_b2c_total": 14,
+        "direct_b2c_delta": 0
       },
-      "rank": 112
+      "rank": 112,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": []
     },
     {
       "code": "GH",
@@ -6381,9 +7958,21 @@
         "tax": 0,
         "rep": 0,
         "portals": 8,
-        "cloud": 5
+        "cloud": 5,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 25,
+        "direct_b2c_delta": 12
       },
-      "rank": 113
+      "rank": 113,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Mandatory regulator registration"
+      ]
     },
     {
       "code": "JP",
@@ -6437,9 +8026,21 @@
         "tax": 6,
         "rep": 0,
         "portals": 0,
-        "cloud": 5
+        "cloud": 5,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 18,
+        "direct_b2c_total": 23,
+        "direct_b2c_delta": 12
       },
-      "rank": 114
+      "rank": 114,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Local fiscal rep for direct tax sales"
+      ]
     },
     {
       "code": "LA",
@@ -6494,9 +8095,21 @@
         "tax": 0,
         "rep": 0,
         "portals": 6,
-        "cloud": 5
+        "cloud": 5,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 23,
+        "direct_b2c_delta": 12
       },
-      "rank": 115
+      "rank": 115,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "ISP / network blocking risk"
+      ]
     },
     {
       "code": "TJ",
@@ -6552,9 +8165,21 @@
         "tax": 0,
         "rep": 0,
         "portals": 6,
-        "cloud": 5
+        "cloud": 5,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 23,
+        "direct_b2c_delta": 12
       },
-      "rank": 116
+      "rank": 116,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "ISP / network blocking risk"
+      ]
     },
     {
       "code": "BN",
@@ -6609,9 +8234,19 @@
         "tax": 2,
         "rep": 0,
         "portals": 0,
-        "cloud": 8
+        "cloud": 8,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 2,
+        "direct_b2c_total": 10,
+        "direct_b2c_delta": 0
       },
-      "rank": 117
+      "rank": 117,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": []
     },
     {
       "code": "BZ",
@@ -6665,9 +8300,19 @@
         "tax": 2,
         "rep": 0,
         "portals": 0,
-        "cloud": 6
+        "cloud": 6,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 14,
+        "direct_b2c_total": 20,
+        "direct_b2c_delta": 12
       },
-      "rank": 118
+      "rank": 118,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": []
     },
     {
       "code": "MN",
@@ -6722,9 +8367,19 @@
         "tax": 0,
         "rep": 0,
         "portals": 0,
-        "cloud": 8
+        "cloud": 8,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 20,
+        "direct_b2c_delta": 12
       },
-      "rank": 119
+      "rank": 119,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": []
     },
     {
       "code": "NZ",
@@ -6778,9 +8433,19 @@
         "tax": 0,
         "rep": 0,
         "portals": 0,
-        "cloud": 8
+        "cloud": 8,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 20,
+        "direct_b2c_delta": 12
       },
-      "rank": 120
+      "rank": 120,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": []
     },
     {
       "code": "SG",
@@ -6834,9 +8499,19 @@
         "tax": 0,
         "rep": 0,
         "portals": 0,
-        "cloud": 8
+        "cloud": 8,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 20,
+        "direct_b2c_delta": 12
       },
-      "rank": 121
+      "rank": 121,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": []
     },
     {
       "code": "QA",
@@ -6890,9 +8565,19 @@
         "tax": 2,
         "rep": 0,
         "portals": 0,
-        "cloud": 5
+        "cloud": 5,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 2,
+        "direct_b2c_total": 7,
+        "direct_b2c_delta": 0
       },
-      "rank": 122
+      "rank": 122,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": []
     },
     {
       "code": "TT",
@@ -6946,9 +8631,19 @@
         "tax": 2,
         "rep": 0,
         "portals": 0,
-        "cloud": 5
+        "cloud": 5,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 14,
+        "direct_b2c_total": 19,
+        "direct_b2c_delta": 12
       },
-      "rank": 123
+      "rank": 123,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": []
     },
     {
       "code": "BT",
@@ -7003,9 +8698,21 @@
         "tax": 6,
         "rep": 0,
         "portals": 0,
-        "cloud": 0
+        "cloud": 0,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 18,
+        "direct_b2c_total": 18,
+        "direct_b2c_delta": 12
       },
-      "rank": 124
+      "rank": 124,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "Local fiscal rep for direct tax sales"
+      ]
     },
     {
       "code": "GM",
@@ -7059,9 +8766,19 @@
         "tax": 0,
         "rep": 0,
         "portals": 0,
-        "cloud": 6
+        "cloud": 6,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 18,
+        "direct_b2c_delta": 12
       },
-      "rank": 125
+      "rank": 125,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": []
     },
     {
       "code": "NP",
@@ -7116,9 +8833,21 @@
         "tax": 0,
         "rep": 0,
         "portals": 6,
-        "cloud": 0
+        "cloud": 0,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 18,
+        "direct_b2c_delta": 12
       },
-      "rank": 126
+      "rank": 126,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": [
+        "ISP / network blocking risk"
+      ]
     },
     {
       "code": "ZA",
@@ -7172,9 +8901,19 @@
         "tax": 0,
         "rep": 0,
         "portals": 0,
-        "cloud": 6
+        "cloud": 6,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 18,
+        "direct_b2c_delta": 12
       },
-      "rank": 127
+      "rank": 127,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": []
     },
     {
       "code": "AE",
@@ -7228,9 +8967,25 @@
         "tax": 0,
         "rep": 0,
         "portals": 0,
-        "cloud": 6
+        "cloud": 6,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 18,
+        "direct_b2c_delta": 12
       },
-      "rank": 128
+      "rank": 128,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "primary_source_checked",
+        "statutory_citations": [
+          {
+            "claim": "Federal PDPL applies extraterritorially to processing of UAE residents' data, while Executive Regulations and administrative penalty schedules remain pending; DIFC and ADGM maintain separate active regimes",
+            "authority": "UAE Federal Decree-Law No. 45 of 2021 (PDPL), Arts. 2, 10, 22–23",
+            "checked_at": "2026-12-27"
+          }
+        ]
+      },
+      "mandatory_gates": []
     },
     {
       "code": "AU",
@@ -7284,9 +9039,19 @@
         "tax": 0,
         "rep": 0,
         "portals": 0,
-        "cloud": 5
+        "cloud": 5,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 17,
+        "direct_b2c_delta": 12
       },
-      "rank": 129
+      "rank": 129,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": []
     },
     {
       "code": "CO",
@@ -7340,9 +9105,19 @@
         "tax": 0,
         "rep": 0,
         "portals": 0,
-        "cloud": 5
+        "cloud": 5,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 17,
+        "direct_b2c_delta": 12
       },
-      "rank": 130
+      "rank": 130,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": []
     },
     {
       "code": "DO",
@@ -7396,9 +9171,19 @@
         "tax": 0,
         "rep": 0,
         "portals": 0,
-        "cloud": 5
+        "cloud": 5,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 17,
+        "direct_b2c_delta": 12
       },
-      "rank": 131
+      "rank": 131,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": []
     },
     {
       "code": "SV",
@@ -7452,9 +9237,19 @@
         "tax": 0,
         "rep": 0,
         "portals": 0,
-        "cloud": 5
+        "cloud": 5,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 17,
+        "direct_b2c_delta": 12
       },
-      "rank": 132
+      "rank": 132,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": []
     },
     {
       "code": "LS",
@@ -7509,9 +9304,19 @@
         "tax": 0,
         "rep": 0,
         "portals": 0,
-        "cloud": 5
+        "cloud": 5,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 17,
+        "direct_b2c_delta": 12
       },
-      "rank": 133
+      "rank": 133,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": []
     },
     {
       "code": "PA",
@@ -7565,9 +9370,19 @@
         "tax": 0,
         "rep": 0,
         "portals": 0,
-        "cloud": 5
+        "cloud": 5,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 17,
+        "direct_b2c_delta": 12
       },
-      "rank": 134
+      "rank": 134,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": []
     },
     {
       "code": "HN",
@@ -7620,9 +9435,19 @@
         "tax": 2,
         "rep": 0,
         "portals": 0,
-        "cloud": 0
+        "cloud": 0,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 14,
+        "direct_b2c_total": 14,
+        "direct_b2c_delta": 12
       },
-      "rank": 135
+      "rank": 135,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": []
     },
     {
       "code": "HK",
@@ -7676,9 +9501,19 @@
         "tax": 2,
         "rep": 0,
         "portals": 0,
-        "cloud": 0
+        "cloud": 0,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 2,
+        "direct_b2c_total": 2,
+        "direct_b2c_delta": 0
       },
-      "rank": 136
+      "rank": 136,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": []
     },
     {
       "code": "SB",
@@ -7732,9 +9567,19 @@
         "tax": 2,
         "rep": 0,
         "portals": 0,
-        "cloud": 0
+        "cloud": 0,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 2,
+        "direct_b2c_total": 2,
+        "direct_b2c_delta": 0
       },
-      "rank": 137
+      "rank": 137,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": []
     },
     {
       "code": "TL",
@@ -7790,9 +9635,19 @@
         "tax": 2,
         "rep": 0,
         "portals": 0,
-        "cloud": 0
+        "cloud": 0,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 2,
+        "direct_b2c_total": 2,
+        "direct_b2c_delta": 0
       },
-      "rank": 138
+      "rank": 138,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": []
     },
     {
       "code": "US",
@@ -7846,9 +9701,30 @@
         "tax": 2,
         "rep": 0,
         "portals": 0,
-        "cloud": 0
+        "cloud": 0,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 14,
+        "direct_b2c_total": 14,
+        "direct_b2c_delta": 12
       },
-      "rank": 139
+      "rank": 139,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "primary_source_checked",
+        "statutory_citations": [
+          {
+            "claim": "Direct sellers (including Stripe Tax users, since Stripe Tax calculates only and does not remit) face multi-state economic nexus thresholds and SaaS sales-taxability rules across ~half of US states; a Merchant of Record absorbs checkout tax filings",
+            "authority": "South Dakota v. Wayfair, Inc., 585 U.S. 162 (2018) & state economic nexus statutes",
+            "checked_at": "2026-12-27"
+          },
+          {
+            "claim": "No federal omnibus privacy statute or US local privacy representative mandate; state privacy laws (CA CCPA/CPRA plus ~19 states including IN, KY, RI effective Jan 1, 2026) apply above state revenue/consumer thresholds",
+            "authority": "Cal. Civ. Code § 1798.100 et seq. (CPRA); FTC Act § 5",
+            "checked_at": "2026-12-27"
+          }
+        ]
+      },
+      "mandatory_gates": []
     },
     {
       "code": "KH",
@@ -7902,9 +9778,19 @@
         "tax": 0,
         "rep": 0,
         "portals": 0,
-        "cloud": 0
+        "cloud": 0,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 12,
+        "direct_b2c_delta": 12
       },
-      "rank": 140
+      "rank": 140,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": []
     },
     {
       "code": "FJ",
@@ -7959,9 +9845,19 @@
         "tax": 0,
         "rep": 0,
         "portals": 0,
-        "cloud": 0
+        "cloud": 0,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 12,
+        "direct_b2c_delta": 12
       },
-      "rank": 141
+      "rank": 141,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": []
     },
     {
       "code": "GT",
@@ -8014,9 +9910,19 @@
         "tax": 0,
         "rep": 0,
         "portals": 0,
-        "cloud": 0
+        "cloud": 0,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 12,
+        "direct_b2c_delta": 12
       },
-      "rank": 142
+      "rank": 142,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": []
     },
     {
       "code": "NA",
@@ -8070,9 +9976,19 @@
         "tax": 0,
         "rep": 0,
         "portals": 0,
-        "cloud": 0
+        "cloud": 0,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 12,
+        "direct_b2c_delta": 12
       },
-      "rank": 143
+      "rank": 143,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": []
     },
     {
       "code": "PG",
@@ -8127,9 +10043,19 @@
         "tax": 0,
         "rep": 0,
         "portals": 0,
-        "cloud": 0
+        "cloud": 0,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 12,
+        "direct_b2c_delta": 12
       },
-      "rank": 144
+      "rank": 144,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": []
     },
     {
       "code": "SR",
@@ -8183,9 +10109,19 @@
         "tax": 0,
         "rep": 0,
         "portals": 0,
-        "cloud": 0
+        "cloud": 0,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 12,
+        "direct_b2c_delta": 12
       },
-      "rank": 145
+      "rank": 145,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": []
     },
     {
       "code": "TW",
@@ -8239,9 +10175,19 @@
         "tax": 0,
         "rep": 0,
         "portals": 0,
-        "cloud": 0
+        "cloud": 0,
+        "assumed_sales_model": "mor_b2c",
+        "direct_b2c_tax": 12,
+        "direct_b2c_total": 12,
+        "direct_b2c_delta": 12
       },
-      "rank": 146
+      "rank": 146,
+      "review_metadata": {
+        "legal_reviewed_at": "2026-12-27",
+        "verification_tier": "secondary_research",
+        "statutory_citations": []
+      },
+      "mandatory_gates": []
     }
   ]
 }
