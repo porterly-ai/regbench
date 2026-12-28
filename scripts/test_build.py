@@ -35,6 +35,12 @@ class TestRegBench(unittest.TestCase):
         for rel in [
             "index.html",
             "providers/index.html",
+            "providers/prighter/index.html",
+            "providers/datarep/index.html",
+            "providers/formiti/index.html",
+            "providers/porterly/index.html",
+            "providers/paddle/index.html",
+            "providers/lemon-squeezy/index.html",
             "reports/index.html",
             "reports/local-privacy-representative-countries/index.html",
             "reports/mor-ready-countries/index.html",
@@ -115,10 +121,17 @@ class TestRegBench(unittest.TestCase):
         rows = providers.split("<tbody>", 1)[1].split("</tbody>", 1)[0].split("</tr>")[:-1]
         self.assertEqual(len(rows), len(pdoc["providers"]))
         self.assertGreaterEqual(len(rows), 20)
+        for p in pdoc["providers"]:
+            ps = p["score"]
+            self.assertEqual(ps["total"], ps["transparency"] + ps["coverage"] + ps["operations"] + ps["developer"])
+            self.assertTrue((OUT / "providers" / p["id"].replace("_", "-") / "index.html").is_file())
+        for m in pdoc["mor_tax_providers"]:
+            self.assertTrue((OUT / "providers" / m["id"].replace("_", "-") / "index.html").is_file())
         porterly, = [row for row in rows if ">Porterly<" in row]
         self.assertIn(">Waitlist<", porterly)
         self.assertIn('data-label="Live countries">0<', porterly)
         self.assertIn(">Read-only MCP<", porterly)
+        self.assertIn("<b>8</b>", porterly)
         self.assertIn("March 2027", providers)
         monitor = (OUT / "methodology/index.html").read_text(encoding="utf-8")
         snapshot = json.loads((OUT / "api/v1/portal-status.json").read_text(encoding="utf-8"))
@@ -215,8 +228,10 @@ class TestRegBench(unittest.TestCase):
         self.assertNotIn("unsafe-inline", headers)
         self.assertTrue((OUT / "9d4b7c2e5f81a306e7c4128b5a09d3f1.txt").is_file())
         doc = json.loads((DATA / "jurisdictions.json").read_text(encoding="utf-8"))
+        pdoc = json.loads((DATA / "providers.json").read_text(encoding="utf-8"))
         pages = list(OUT.rglob("*.html"))
-        self.assertEqual(len(pages), len(doc["jurisdictions"]) + 8)
+        expected_pages = len(doc["jurisdictions"]) + len(pdoc["providers"]) + len(pdoc["mor_tax_providers"]) + 8
+        self.assertEqual(len(pages), expected_pages)
         for path in pages:
             with self.subTest(path=path):
                 page = path.read_text(encoding="utf-8")

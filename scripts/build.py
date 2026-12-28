@@ -470,8 +470,12 @@ def responsive_table(headers: list[str], rows: list[list[str]]) -> str:
             f'<tbody>{"".join(body)}</tbody></table></div>')
 
 
+def provider_slug(p: dict) -> str:
+    return p["id"].replace("_", "-")
+
+
 def provider_link(p: dict) -> str:
-    return f'<strong><a href="{e(p["url"])}" target="_blank" rel="noopener noreferrer">{e(p["name"])}</a></strong>'
+    return f'<strong><a href="/providers/{provider_slug(p)}/">{e(p["name"])}</a></strong>'
 
 
 def services(p: dict) -> list[str]:
@@ -729,9 +733,17 @@ def build_providers_page(pdoc: dict) -> str:
         live = p.get("countries_live") or []
         planned = p.get("countries_planned") or []
         non_eu_live = [x for x in live if x not in EU_CODES and x not in {"GB", "CH", "NO", "IS", "LI", "MC"}]
+        ps = p["score"]
         prows.append([
-            provider_link(p), pill(p["model"], human(p["model"])), starting_price(p), str(len(live)),
-            e(", ".join(non_eu_live)) or "—", e(", ".join(planned)) or "—", *services(p),
+            f'<b>#{p["rank"]}</b>',
+            provider_link(p),
+            f'<b>{ps["total"]}</b><small>/100</small>',
+            pill(p["model"], human(p["model"])),
+            starting_price(p),
+            str(len(live)),
+            e(", ".join(non_eu_live)) or "—",
+            e(", ".join(planned)) or "—",
+            *services(p),
         ])
 
     key_markets = ["EU", "GB", "CH", "TR", "TH", "KR", "CN", "EG", "SA", "AE", "VN", "ID", "EC", "PE", "RW"]
@@ -746,7 +758,7 @@ def build_providers_page(pdoc: dict) -> str:
                 status = provider_status_for_country(provider, m)
                 label = {"live": "Live", "planned": "Waitlist", "referral": "Partner", "none": "None"}[status]
                 cells.append(f'<td><span class="tile {status}" title="{m} · {label}">{label}</span></td>')
-            rows.append(f'<tr><th scope="row">{e(provider["name"])}</th>{"".join(cells)}</tr>')
+            rows.append(f'<tr><th scope="row"><a href="/providers/{provider_slug(provider)}/">{e(provider["name"])}</a></th>{"".join(cells)}</tr>')
         return (f'<table class="heat {layout}"><thead><tr><th>Provider</th>{head}</tr></thead>'
                 f'<tbody>{"".join(rows)}</tbody></table>')
 
@@ -754,7 +766,7 @@ def build_providers_page(pdoc: dict) -> str:
         coverage(key_markets[i:i + 5], "compact") for i in range(0, len(key_markets), 5)
     )
     provider_table = responsive_table(
-        ["Provider", "Model", "Starting price", "Live countries", "Outside Europe", "Planned",
+        ["#", "Provider", "Score", "Model", "Starting price", "Live countries", "Outside Europe", "Planned",
          "Portal filings", "DPO", "API / MCP"], prows
     )
 
@@ -767,28 +779,28 @@ def build_providers_page(pdoc: dict) -> str:
         "stripe_managed_payments": "Stripe’s Merchant of Record (via Link), succeeding Lemon Squeezy across 80+ buyer countries.",
     }
     mor_cards = "".join(
-        f'<div class="card"><h3><a href="{e(m.get("url", "#"))}" target="_blank" rel="noopener noreferrer">{e(m["name"])}</a>'
+        f'<div class="card"><h3><a href="/providers/{provider_slug(m)}/">{e(m["name"])}</a>'
         f' <span class="pill {"green_mor" if m.get("status_2026") == "active" else "yellow_caution"}">{e(human(m.get("status_2026", "active")))}</span></h3>'
         f'<p>{e(tax_notes.get(m["id"], m["notes"]))}</p>'
         f'<dl class="kv"><dt>Model</dt><dd>{e(human(m.get("model", "")))}</dd>'
         f'<dt>Tax / VAT scope</dt><dd>{e(m.get("vat_tax_countries_coverage") or "Indirect tax / VAT")}</dd>'
         f'<dt>Tax remittance</dt><dd>{"Provider" if m.get("handles_tax_remittance") else "Merchant"}</dd></dl>'
-        f'<details><summary>Coverage notes</summary><p>{e(m["notes"])}</p></details></div>'
+        f'<p class="note"><a href="/providers/{provider_slug(m)}/">Full profile &amp; sources →</a></p></div>'
         for m in mors
     )
 
     body = f"""
 <div class="intro">
   <div><h1>Provider benchmark</h1>
-    <p>Compare pricing and coverage for {len(providers)} privacy representatives and {len(mors)} tax services.</p>
+    <p>Deterministic 0–100 readiness &amp; global coverage scores across {len(providers)} privacy representatives and {len(mors)} Merchant of Record / tax services. Click any provider for verified country-by-country pricing.</p>
   </div>
   <div class="date">{icon("calendar")} Updated {e(pdoc["updated_at"])}</div>
 </div>
-<div class="jump"><a href="#providers">Representatives</a><a href="#coverage">Coverage</a><a href="#tax">Tax services</a></div>
+<div class="jump"><a href="#providers">Representatives</a><a href="#coverage">Coverage</a><a href="#tax">Tax services</a><a href="/methodology/#provider-rubric">Scoring rules</a></div>
 <section id="providers">
-  <h2>Privacy representatives</h2>
+  <h2>Privacy representatives (ranked 0–100)</h2>
   {provider_table}
-  <p class="note">Live counts exclude referrals and waitlists. “Outside Europe” excludes the EU, UK, Switzerland, Norway, Iceland, Liechtenstein and Monaco.</p>
+  <p class="note">Higher scores reflect transparent self-serve pricing (25), live + non-EU reach (30), portal filings + DPO depth (30), and API/MCP readiness (15). Zero tracked providers exceed 70/100 today. “Outside Europe” excludes EU-27, UK, CH, NO, IS, LI and MC.</p>
 </section>
 <section id="coverage">
   <h2>Coverage by market</h2>
@@ -822,6 +834,215 @@ def build_providers_page(pdoc: dict) -> str:
     )
 
 
+def build_provider_profile(p: dict, total_providers: int, by_code: dict[str, dict], updated_at: str) -> str:
+    slug = provider_slug(p)
+    s = p["score"]
+    live = list(p.get("countries_live") or [])
+    planned = list(p.get("countries_planned") or [])
+    ref = list(p.get("countries_referral_or_advisory") or [])
+
+    # Consolidate EU-27 into a single EU row when 20+ EU members are live
+    eu_live_count = sum(1 for c in live if c in EU_CODES)
+    market_rows_data: list[tuple[str, str]] = []
+    seen: set[str] = set()
+    if eu_live_count >= 20 or "EU" in live:
+        market_rows_data.append(("EU", "live"))
+        seen.add("EU")
+        seen.update(EU_CODES)
+    for code in live:
+        if code not in seen:
+            market_rows_data.append((code, "live"))
+            seen.add(code)
+    for code in planned:
+        if code not in seen:
+            market_rows_data.append((code, "planned"))
+            seen.add(code)
+    for code in ref:
+        if code not in seen:
+            market_rows_data.append((code, "referral"))
+            seen.add(code)
+
+    def mrow(code: str, st: str) -> list[str]:
+        j = by_code.get(code)
+        name_html = (
+            f'<strong><a href="/countries/{code.lower()}/">{e(j["name"])}</a></strong> <code>{code}</code>'
+            if j else f'<strong>{e(code)}</strong>'
+        )
+        st_label = {"live": "Live", "planned": "Planned / Waitlist", "referral": "Partner / Advisory"}[st]
+        fric = f'{j["score"]["total"]}/100' if j else "—"
+        return [name_html, pill(st, st_label), starting_price(p, code, st), fric]
+
+    market_table = (
+        responsive_table(["Jurisdiction", "Coverage status", "Verified country price", "Country friction"], [mrow(c, st) for c, st in market_rows_data])
+        if market_rows_data
+        else '<p class="coverageNote">No live, planned, or partner countries listed.</p>'
+    )
+
+    kpis = "".join(
+        f'<a href="/methodology/#provider-rubric"><span>{label}</span><b>{s[key]}<small> / {limit}</small></b>'
+        f'<svg class="bar" viewBox="0 0 {limit} 10" preserveAspectRatio="none" aria-hidden="true">'
+        f'<rect width="{s[key]}" height="10"/></svg></a>'
+        for key, (label, limit) in [
+            ("transparency", ("Pricing & onboarding", 25)),
+            ("coverage", ("Geographic reach", 30)),
+            ("operations", ("Filings & DPO", 30)),
+            ("developer", ("API & MCP", 15)),
+        ]
+    )
+
+    sources_html = "".join(
+        f'<li><a href="{e(src)}" target="_blank" rel="noopener noreferrer">{e(src)} ↗</a></li>'
+        for src in (p.get("sources") or [])
+    )
+    pricing_btn = (
+        f'<a class="btn" href="{e(p["pricing_url"])}" target="_blank" rel="noopener noreferrer">Official pricing {icon("external")}</a>'
+        if p.get("pricing_url") else ""
+    )
+
+    body = f"""
+<a class="back" href="/providers/">{icon("back")} Provider benchmark</a>
+<div class="country">
+  <div>
+    <div class="meta">PRIVACY REPRESENTATIVE &nbsp; / &nbsp; Rank #{p["rank"]} of {total_providers} &nbsp; / &nbsp; Updated {e(updated_at)}</div>
+    <h1>{e(p["name"])}</h1>
+    <div class="tags">{pill(p["model"], human(p["model"]))}{pill("enacted_active" if s["total"] >= 55 else ("partial_or_pending" if s["total"] >= 35 else "no_comprehensive_law"), s["tier"])}</div>
+    <p class="status">{e(p["notes"])}</p>
+    <div class="exports">
+      <a class="btn primary" href="{e(p["url"])}" target="_blank" rel="noopener noreferrer">Official website {icon("external")}</a>
+      {pricing_btn}
+    </div>
+  </div>
+  <div class="total {"Low" if s["total"] >= 55 else ("Moderate" if s["total"] >= 35 else "High")}">
+    <div>Provider score</div><b>{s["total"]}<small> / 100</small></b>
+    {pill("enacted_active" if s["total"] >= 55 else "no_comprehensive_law", s["tier"])}
+  </div>
+</div>
+<div class="kpis panel">{kpis}</div>
+<div class="grid2">
+  <div class="card">
+    <h3>Pricing &amp; onboarding ({s["transparency"]}/25)</h3>
+    <dl class="kv">
+      <dt>Onboarding model</dt><dd>{e(human(p["model"]))}</dd>
+      <dt>Published pricing</dt><dd>{"Yes" if p["pricing_transparent"] else "No (quote / waitlist)"}</dd>
+      <dt>Headline summary</dt><dd>{e(p["starting_price_display"])}</dd>
+    </dl>
+  </div>
+  <div class="card">
+    <h3>Operations &amp; tooling ({s["operations"] + s["developer"]}/45)</h3>
+    <dl class="kv">
+      <dt>Portal filings</dt><dd>{e(human(p["handles_portal_filings"]))}</dd>
+      <dt>Outsourced DPO</dt><dd>{"Available" if p["dpo_available"] else "No"}</dd>
+      <dt>API / MCP</dt><dd>{e(human(p["api_or_mcp"]))}</dd>
+      <dt>Live countries</dt><dd>{len(live)} total ({s["non_eu_live_count"]} outside Europe)</dd>
+    </dl>
+  </div>
+</div>
+<section>
+  <h2>Country-by-country coverage &amp; verified pricing</h2>
+  <p class="lead">Verified rates per jurisdiction as of {e(updated_at)}. Non-EU partner and advisory markets are explicitly marked quote-only when no flat rate is published.</p>
+  {market_table}
+</section>
+<section class="card">
+  <h2>Primary sources</h2>
+  <ul>{sources_html}</ul>
+</section>
+"""
+    jsonld = [
+        {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "name": f"{p['name']} Privacy Representative Review & 2026 Pricing",
+            "url": f"{ORIGIN}/providers/{slug}/",
+            "description": f"{p['name']} scores {s['total']}/100 ({s['tier']}, Rank #{p['rank']} of {total_providers}) on RegBench. {p['starting_price_display']}.",
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Providers", "item": f"{ORIGIN}/providers/"},
+                {"@type": "ListItem", "position": 2, "name": p["name"], "item": f"{ORIGIN}/providers/{slug}/"},
+            ],
+        },
+    ]
+    return shell(
+        f"{p['name']} — Privacy Representative Benchmark ({s['total']}/100)",
+        f"{p['name']} 2026 country-by-country pricing, live vs. planned coverage ({len(live)} live countries), portal filings, DPO, and objective {s['total']}/100 RegBench score.",
+        f"/providers/{slug}/",
+        "providers",
+        body,
+        jsonld,
+    )
+
+
+def build_mor_profile(m: dict, updated_at: str) -> str:
+    slug = provider_slug(m)
+    sources_html = "".join(
+        f'<li><a href="{e(src)}" target="_blank" rel="noopener noreferrer">{e(src)} ↗</a></li>'
+        for src in (m.get("sources") or [])
+    )
+    status_cls = "green_mor" if m.get("status_2026") == "active" else "yellow_caution"
+    body = f"""
+<a class="back" href="/providers/#tax">{icon("back")} Provider benchmark</a>
+<div class="intro">
+  <div>
+    <div class="meta">MERCHANT OF RECORD / TAX ENGINE &nbsp; / &nbsp; Updated {e(updated_at)}</div>
+    <h1>{e(m["name"])}</h1>
+    <div class="tags">{pill(status_cls, human(m.get("status_2026", "active")))}{pill("enacted_active", human(m.get("model", "")))}</div>
+    <p>{e(m["notes"])}</p>
+  </div>
+  <a class="btn primary" href="{e(m["url"])}" target="_blank" rel="noopener noreferrer">Official website {icon("external")}</a>
+</div>
+<div class="grid2">
+  <div class="card">
+    <h3>Pillar 1: Billing &amp; indirect tax</h3>
+    <dl class="kv">
+      <dt>Model</dt><dd>{e(human(m.get("model", "")))}</dd>
+      <dt>Tax / VAT scope</dt><dd>{e(m.get("vat_tax_countries_coverage") or "Indirect tax / VAT")}</dd>
+      <dt>Handles tax remittance?</dt><dd>{"Yes (as Merchant of Record)" if m.get("handles_tax_remittance") else "No (calculation only — merchant registers & files)"}</dd>
+      <dt>2026 status</dt><dd>{e(human(m.get("status_2026", "active")))}</dd>
+    </dl>
+  </div>
+  <div class="card">
+    <h3>Pillars 2–4: Privacy &amp; local representation</h3>
+    <dl class="kv">
+      <dt>GDPR / PDPL / PDPA rep</dt><dd>None — does not act as statutory local privacy representative</dd>
+      <dt>DPO &amp; regulator filings</dt><dd>None — see <a href="/providers/">benchmarked privacy representatives →</a></dd>
+      <dt>MoR-ready markets</dt><dd><a href="/reports/mor-ready-countries/">View 37 low-friction MoR-ready jurisdictions →</a></dd>
+    </dl>
+  </div>
+</div>
+<section class="card">
+  <h2>Primary sources</h2>
+  <ul>{sources_html}</ul>
+</section>
+"""
+    jsonld = [
+        {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "name": f"{m['name']} — Global SaaS Tax vs. Privacy Compliance Scope (2026)",
+            "url": f"{ORIGIN}/providers/{slug}/",
+            "description": f"{m['name']} tax/VAT coverage ({m.get('vat_tax_countries_coverage', '')}) and privacy compliance boundaries for foreign SaaS companies.",
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Providers", "item": f"{ORIGIN}/providers/"},
+                {"@type": "ListItem", "position": 2, "name": m["name"], "item": f"{ORIGIN}/providers/{slug}/"},
+            ],
+        },
+    ]
+    return shell(
+        f"{m['name']} — Tax & Privacy Compliance Scope (2026)",
+        f"{m['name']} indirect tax / VAT coverage for foreign SaaS companies and why Merchants of Record do not replace GDPR Art. 27, Egypt PDPL, or Saudi PDPL local privacy representatives.",
+        f"/providers/{slug}/",
+        "providers",
+        body,
+        jsonld,
+    )
+
+
 def build_methodology_page(portal_doc: dict, total_count: int) -> str:
     probes = portal_doc.get("probes") or []
     statuses = dict.fromkeys(r["status"] for r in probes)
@@ -846,7 +1067,7 @@ def build_methodology_page(portal_doc: dict, total_count: int) -> str:
   </div>
   <a class="btn" href="{REPO}/blob/main/scripts/score.py">{icon("code")} Scoring code {icon("external")}</a>
 </div>
-<div class="jump"><a href="#rubric">Scoring</a><a href="#maturity">Law status</a><a href="#monitor">Portals</a><a href="#exports">Exports</a></div>
+<div class="jump"><a href="#rubric">Country rubric</a><a href="#provider-rubric">Provider rubric</a><a href="#maturity">Law status</a><a href="#monitor">Portals</a><a href="#exports">Exports</a></div>
 <section id="rubric">
 <h2>How scores add up</h2>
 <div class="grid2">
@@ -886,6 +1107,39 @@ def build_methodology_page(portal_doc: dict, total_count: int) -> str:
   </div>
 </div>
 <p class="note">For rows with multiple values, use the points for the matching condition. Country profiles show the median for each pillar across all {total_count} jurisdictions.</p>
+</section>
+<section id="provider-rubric">
+<h2>How provider scores add up (0–100)</h2>
+<p class="lead">Every privacy representative provider is scored deterministically by <code>compute_provider_score()</code> in <a href="{REPO}/blob/main/scripts/score.py"><code>scripts/score.py</code></a>. Higher scores indicate stronger self-serve global coverage and operational depth.</p>
+<div class="grid2">
+  <div class="card">
+    <h3>Pricing &amp; onboarding <span>25 pts</span></h3>
+    <dl>
+      <dt>Publicly published pricing (no sales call required)</dt><dd>+15</dd>
+      <dt>Direct online self-serve checkout</dt><dd>+10</dd>
+    </dl>
+  </div>
+  <div class="card">
+    <h3>Geographic &amp; non-EU reach <span>30 pts</span></h3>
+    <dl>
+      <dt>Live footprint: 30+ / 20–29 / 5–19 / 1–4 / 0 countries</dt><dd>+15 / 12 / 9 / 6 / 0</dd>
+      <dt>Live coverage outside Europe (5 pts for 1st market, +2 each additional, max 15)</dt><dd>+0 to 15</dd>
+    </dl>
+  </div>
+  <div class="card">
+    <h3>Portal filings &amp; DPO depth <span>30 pts</span></h3>
+    <dl>
+      <dt>Government portal filings: full / partial / address-only / none</dt><dd>+20 / 12 / 5 / 0</dd>
+      <dt>Outsourced DPO service available</dt><dd>+10</dd>
+    </dl>
+  </div>
+  <div class="card">
+    <h3>Developer &amp; agent readiness <span>15 pts</span></h3>
+    <dl>
+      <dt>API + MCP / API only / Read-only MCP / None</dt><dd>+15 / 12 / 8 / 0</dd>
+    </dl>
+  </div>
+</div>
 </section>
 <section class="card" id="maturity">
   <h2>Law status &amp; missing data</h2>
@@ -1227,6 +1481,23 @@ def build() -> None:
     (OUT / "404.html").write_text(build_404(), encoding="utf-8")
 
     urls = [f"{ORIGIN}/", f"{ORIGIN}/providers/", f"{ORIGIN}/reports/", f"{ORIGIN}/methodology/"]
+    by_code = {c["code"]: c for c in jdoc["jurisdictions"]}
+    for p in pdoc["providers"]:
+        pslug = provider_slug(p)
+        pdir = OUT / "providers" / pslug
+        pdir.mkdir(parents=True, exist_ok=True)
+        (pdir / "index.html").write_text(
+            build_provider_profile(p, len(pdoc["providers"]), by_code, pdoc["updated_at"]),
+            encoding="utf-8",
+        )
+        urls.append(f"{ORIGIN}/providers/{pslug}/")
+    for m in pdoc["mor_tax_providers"]:
+        mslug = provider_slug(m)
+        mdir = OUT / "providers" / mslug
+        mdir.mkdir(parents=True, exist_ok=True)
+        (mdir / "index.html").write_text(build_mor_profile(m, pdoc["updated_at"]), encoding="utf-8")
+        urls.append(f"{ORIGIN}/providers/{mslug}/")
+
     for rel, html_doc in build_reports_pages(jdoc, pdoc).items():
         p = OUT / rel
         p.parent.mkdir(parents=True, exist_ok=True)

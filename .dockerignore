@@ -1,0 +1,10 @@
+.git
+.github
+out
+design
+assets
+redirect
+scripts
+__pycache__
+*.pyc
+.DS_Store

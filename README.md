@@ -11,9 +11,10 @@ Open-source, source-cited **0–100 Foreign SaaS Launch Friction Index** across 
    - **Local Privacy Representative (0–25):** Statutory rep mandate, unlimited liability (e.g., Thailand PDPA §37(5)), and availability of self-serve rep providers.
    - **Portals, Licenses & Blocking (0–30):** Mandatory regulator registration, local National ID / MOFA / attestation walls, pre-approval licenses/dossiers, and statutory ISP blocking risk.
    - **Cloud & Cross-Border Transfers (0–25):** US/EU cloud hosting rules, overseas-storage permits, DPO mandates, and breach notice windows.
-2. **Global Provider Benchmark (`/providers/`):** Quantitative coverage, per-country verified pricing, portal-filing depth, DPO bundling, and API/MCP matrix across 20 dedicated privacy representative providers (including Prighter, DataRep, EDPO, Kooru, Formiti, Engage Compliance, GDPRLocal, VeraSafe, KoreaAgent, Korea Agent Direct, Turkey Representative, Privacy Ninja, Comply, MyData-TRUST, The Data Protection Officers, GRC Solutions, EU Shield, EU Presence, DP-Dock, and Porterly as prelaunch waitlist), plus 6 MoR/tax engines (Paddle, FastSpring, Stripe Managed Payments, Stripe Tax, Dodo Payments, Lemon Squeezy).
-3. **Live Regulator Portal Monitor (`/methodology/`):** Automated daily HTTP reachability & WAF/geo-block checks against 12 national privacy regulator portals.
-4. **Public JSON & CSV Exports:** `/api/v1/jurisdictions.json`, `/api/v1/providers.json`, `/api/v1/portal-status.json`, and `/api/v1/leaderboard.csv`.
+2. **Global Provider Benchmark (`/providers/` & `/providers/<slug>/`):** Deterministic **0–100 Provider Readiness & Coverage Score** (Pricing & Onboarding 25, Geographic & Non-EU Reach 30, Filings & DPO 30, API & MCP 15) + dedicated profile pages with verified per-country pricing across 20 privacy representative providers and 6 MoR/tax engines (Paddle, FastSpring, Stripe Managed Payments, Stripe Tax, Dodo Payments, Lemon Squeezy).
+3. **Auto-Generated Benchmark Reports (`/reports/`):** Live data-driven reports covering local privacy representative mandates, MoR-ready launch countries, and the European pricing floor vs. non-EU coverage gap.
+4. **Live Regulator Portal Monitor (`/methodology/`):** Automated daily HTTP reachability & WAF/geo-block checks against 12 national privacy regulator portals.
+5. **Public JSON/CSV Exports & Read-Only MCP Server:** `/api/v1/jurisdictions.json`, `/api/v1/providers.json`, `/api/v1/portal-status.json`, `/api/v1/leaderboard.csv`, plus a zero-dependency Node 20+ stdio MCP server (`node mcp/server.mjs`) exposing 5 read-only tools (`list_jurisdictions`, `check_country`, `compare_countries`, `rank_providers`, `list_mor_ready_markets`).
 
 ## Build & test locally
 

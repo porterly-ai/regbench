@@ -75,6 +75,58 @@ def compute_score(c: dict) -> dict:
     }
 
 
+EU_PLUS_EURO_CORE = {
+    "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE",
+    "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE",
+    "GB", "CH", "NO", "IS", "LI", "MC",
+}
+
+
+def compute_provider_score(p: dict) -> dict:
+    """Deterministic 0-100 Provider Readiness & Global Coverage Score.
+
+    Four auditable pillars (higher = stronger self-serve global coverage):
+      1. Pricing & Onboarding Transparency (0-25): published pricing (+15) + self-serve (+10)
+      2. Geographic & Non-EU Reach (0-30): live footprint (0-15) + non-EU live markets (0-15)
+      3. Operational Filing & DPO Depth (0-30): portal filings (0-20) + DPO available (+10)
+      4. Developer & AI-Agent Readiness (0-15): API/MCP capability (0-15)
+    """
+    transparency = (15 if p.get("pricing_transparent") else 0) + (10 if p.get("model") == "self_serve" else 0)
+
+    live = list(p.get("countries_live") or [])
+    live_n = len(live)
+    footprint = 15 if live_n >= 30 else (12 if live_n >= 20 else (9 if live_n >= 5 else (6 if live_n >= 1 else 0)))
+    non_eu_n = sum(1 for code in live if code not in EU_PLUS_EURO_CORE)
+    non_eu = min(15, 5 + (non_eu_n - 1) * 2) if non_eu_n >= 1 else 0
+    coverage = footprint + non_eu
+
+    filings = {"yes": 20, "partial": 12, "address_only": 5, "planned": 0, "none": 0}.get(
+        p.get("handles_portal_filings", "none"), 0
+    )
+    dpo = 10 if p.get("dpo_available") else 0
+    operations = filings + dpo
+
+    developer = {"api_and_mcp": 15, "api": 12, "read_only_mcp": 8, "none": 0}.get(
+        p.get("api_or_mcp", "none"), 0
+    )
+
+    total = transparency + coverage + operations + developer
+    tier = (
+        "Comprehensive"
+        if total >= 70
+        else ("Strong" if total >= 55 else ("Focused" if total >= 35 else ("Prelaunch" if p.get("model") == "prelaunch_waitlist" else "Limited")))
+    )
+    return {
+        "total": total,
+        "tier": tier,
+        "transparency": transparency,
+        "coverage": coverage,
+        "operations": operations,
+        "developer": developer,
+        "non_eu_live_count": non_eu_n,
+    }
+
+
 def rescore() -> None:
     path = DATA / "jurisdictions.json"
     doc = json.loads(path.read_text(encoding="utf-8"))
@@ -85,6 +137,25 @@ def rescore() -> None:
         c["rank"] = idx
     path.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Rescored {len(doc['jurisdictions'])} jurisdictions in {path.name}")
+
+    ppath = DATA / "providers.json"
+    pdoc = json.loads(ppath.read_text(encoding="utf-8"))
+    pdoc["methodology"] = {
+        "max_score": 100,
+        "pillars": {
+            "transparency": {"max": 25, "label": "Pricing & Onboarding"},
+            "coverage": {"max": 30, "label": "Geographic & Non-EU Reach"},
+            "operations": {"max": 30, "label": "Filings & DPO Depth"},
+            "developer": {"max": 15, "label": "API & MCP Readiness"},
+        },
+    }
+    for p in pdoc["providers"]:
+        p["score"] = compute_provider_score(p)
+    pdoc["providers"].sort(key=lambda p: (-p["score"]["total"], p["name"]))
+    for idx, p in enumerate(pdoc["providers"], 1):
+        p["rank"] = idx
+    ppath.write_text(json.dumps(pdoc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"Rescored {len(pdoc['providers'])} providers in {ppath.name}")
 
 
 if __name__ == "__main__":
