@@ -2224,6 +2224,62 @@
       "rank": 39
     },
     {
+      "code": "RS",
+      "name": "Serbia",
+      "region": "Europe",
+      "regulatory_maturity": "enacted_active",
+      "vat_billing": {
+        "digital_vat_rate": "20% PDV (VAT)",
+        "non_resident_threshold": "None (first B2C sale; RSD 8M threshold applies only to Serbian residents)",
+        "b2b_reverse_charge": true,
+        "fiscal_rep_required": true,
+        "mor_handles_cleanly": true,
+        "notes": "Standard 20% PDV applies to B2C digital services from the first sale, and direct non-resident registration requires appointing a local Serbian fiscal representative (poreski punomoćnik, with potential joint-and-several tax liability) to file via ePorezi. B2B sales to VAT-registered Serbian businesses use reverse charge (no vendor registration or fiscal rep needed). Using an MoR (e.g., Paddle) avoids direct fiscal-rep overhead on B2C sales."
+      },
+      "privacy_rep": {
+        "statute": "Law on Personal Data Protection (Zakon o zaštiti podataka o ličnosti — ZZPL, Official Gazette RS No. 87/2018)",
+        "regulator": "Poverenik (Commissioner for Information of Public Importance and Personal Data Protection)",
+        "regulator_url": "https://www.poverenik.rs",
+        "extraterritorial_day_one": true,
+        "local_rep_required": "mandatory",
+        "local_rep_threshold": "ZZPL Art. 44 applies to both US and EU entities with no Serbian establishment (exempt only if processing is occasional, excludes large-scale special/criminal data, and poses low risk)",
+        "unlimited_rep_liability": false,
+        "self_serve_rep_available": "niche_expensive",
+        "notes": "ZZPL Art. 44 mirrors GDPR Art. 27 and requires written designation of a local Serbian representative—note that EU companies are NOT exempt because Serbia is outside the EEA. Representative acts as a contact conduit without assuming the foreign controller's substantive liability. Specialist quote-only Serbian Art. 44 rep providers (e.g., Comply, MyData-TRUST) are live; mainstream EU self-serve platforms do not list Serbia."
+      },
+      "portals_filings": {
+        "mandatory_registration": false,
+        "local_id_or_attestation_wall": true,
+        "pre_approval_license_or_dossier": false,
+        "isp_blocking_risk": false,
+        "filing_clock_or_sla": "72-hour breach notice to Poverenik; 30-day DSAR response SLA",
+        "notes": "No general privacy database registration (ZZPL uses internal Records of Processing Activities; DPO details notified to Poverenik only if DPO is required). However, direct B2C PDV filing on ePorezi hits a local-credential wall requiring a Serbian fiscal representative (bypassed via MoR or pure B2B). Statutory privacy fines are capped at RSD 2M (~EUR 17,000)."
+      },
+      "cloud_transfers": {
+        "us_eu_cloud_allowed": "permit_or_tia_required",
+        "overseas_storage_permit_required": true,
+        "breach_notice_window": "72 hours to Poverenik (ZZPL Art. 52); without undue delay to subjects if high risk",
+        "dpo_required": "conditional",
+        "notes": "EU/EEA and Convention 108 countries are adequate, so EU cloud hosting flows freely with no permit. The US lacks adequacy, and Poverenik's official 2020 SCCs cover only unaltered Controller-to-Processor text (EU 2021 SCCs are not auto-recognized). Using modified US cloud DPAs or C2C clauses technically requires prior Poverenik approval under Art. 65(3); hosting Serbian customer data in an EU cloud region avoids this trap. DPO is conditional (mirrors GDPR Art. 37)."
+      },
+      "status_2026": "Active GDPR-mirror regime (ZZPL) with quote-only Art. 44 rep options and MoR-solvable 20% PDV, plus US-cloud SCC friction (Art. 65(3)).",
+      "primary_sources": [
+        "https://www.poverenik.rs",
+        "Serbia Law on Personal Data Protection (ZZPL, Official Gazette RS No. 87/2018, Arts. 3, 44, 52, 65) & Poverenik 2020 Standard Contractual Clauses",
+        "Serbia Tax Administration (Poreska uprava) Non-Resident Digital PDV (20%) & Fiscal Representative Rules"
+      ],
+      "launch_verdict": "yellow_caution",
+      "score": {
+        "total": 48,
+        "tier": "High",
+        "tax": 6,
+        "rep": 17,
+        "portals": 8,
+        "cloud": 17
+      },
+      "rank": 40
+    },
+    {
       "code": "TZ",
       "name": "Tanzania",
       "region": "Africa",
@@ -2277,7 +2333,7 @@
         "portals": 16,
         "cloud": 19
       },
-      "rank": 40
+      "rank": 41
     },
     {
       "code": "EC",
@@ -2333,7 +2389,7 @@
         "portals": 16,
         "cloud": 13
       },
-      "rank": 41
+      "rank": 42
     },
     {
       "code": "GQ",
@@ -2390,7 +2446,7 @@
         "portals": 24,
         "cloud": 16
       },
-      "rank": 42
+      "rank": 43
     },
     {
       "code": "BY",
@@ -2446,7 +2502,7 @@
         "portals": 14,
         "cloud": 19
       },
-      "rank": 43
+      "rank": 44
     },
     {
       "code": "LB",
@@ -2502,7 +2558,7 @@
         "portals": 24,
         "cloud": 6
       },
-      "rank": 44
+      "rank": 45
     },
     {
       "code": "TR",
@@ -2558,7 +2614,7 @@
         "portals": 22,
         "cloud": 12
       },
-      "rank": 45
+      "rank": 46
     },
     {
       "code": "KG",
@@ -2613,62 +2669,6 @@
         "rep": 0,
         "portals": 16,
         "cloud": 13
-      },
-      "rank": 46
-    },
-    {
-      "code": "RS",
-      "name": "Serbia",
-      "region": "Europe",
-      "regulatory_maturity": "enacted_active",
-      "vat_billing": {
-        "digital_vat_rate": "20% PDV (VAT)",
-        "non_resident_threshold": "None (first B2C sale; RSD 8M threshold applies only to Serbian residents)",
-        "b2b_reverse_charge": true,
-        "fiscal_rep_required": true,
-        "mor_handles_cleanly": true,
-        "notes": "Standard 20% PDV applies to B2C digital services from the first sale, and direct non-resident registration requires appointing a local Serbian fiscal representative (poreski punomoćnik, with potential joint-and-several tax liability) to file via ePorezi. B2B sales to VAT-registered Serbian businesses use reverse charge (no vendor registration or fiscal rep needed). Using an MoR (e.g., Paddle) avoids direct fiscal-rep overhead on B2C sales."
-      },
-      "privacy_rep": {
-        "statute": "Law on Personal Data Protection (Zakon o zaštiti podataka o ličnosti — ZZPL, Official Gazette RS No. 87/2018)",
-        "regulator": "Poverenik (Commissioner for Information of Public Importance and Personal Data Protection)",
-        "regulator_url": "https://www.poverenik.rs",
-        "extraterritorial_day_one": true,
-        "local_rep_required": "mandatory",
-        "local_rep_threshold": "ZZPL Art. 44 applies to both US and EU entities with no Serbian establishment (exempt only if processing is occasional, excludes large-scale special/criminal data, and poses low risk)",
-        "unlimited_rep_liability": false,
-        "self_serve_rep_available": "live",
-        "notes": "ZZPL Art. 44 mirrors GDPR Art. 27 and requires written designation of a local Serbian representative—note that EU companies are NOT exempt because Serbia is outside the EEA. Representative acts as a contact conduit without assuming the foreign controller's substantive liability. Self-serve Serbian Art. 44 rep providers (e.g., Prighter, DataRep) are live."
-      },
-      "portals_filings": {
-        "mandatory_registration": false,
-        "local_id_or_attestation_wall": true,
-        "pre_approval_license_or_dossier": false,
-        "isp_blocking_risk": false,
-        "filing_clock_or_sla": "72-hour breach notice to Poverenik; 30-day DSAR response SLA",
-        "notes": "No general privacy database registration (ZZPL uses internal Records of Processing Activities; DPO details notified to Poverenik only if DPO is required). However, direct B2C PDV filing on ePorezi hits a local-credential wall requiring a Serbian fiscal representative (bypassed via MoR or pure B2B). Statutory privacy fines are capped at RSD 2M (~EUR 17,000)."
-      },
-      "cloud_transfers": {
-        "us_eu_cloud_allowed": "permit_or_tia_required",
-        "overseas_storage_permit_required": true,
-        "breach_notice_window": "72 hours to Poverenik (ZZPL Art. 52); without undue delay to subjects if high risk",
-        "dpo_required": "conditional",
-        "notes": "EU/EEA and Convention 108 countries are adequate, so EU cloud hosting flows freely with no permit. The US lacks adequacy, and Poverenik's official 2020 SCCs cover only unaltered Controller-to-Processor text (EU 2021 SCCs are not auto-recognized). Using modified US cloud DPAs or C2C clauses technically requires prior Poverenik approval under Art. 65(3); hosting Serbian customer data in an EU cloud region avoids this trap. DPO is conditional (mirrors GDPR Art. 37)."
-      },
-      "status_2026": "Active GDPR-mirror regime (ZZPL) with live self-serve Art. 44 rep options and MoR-solvable 20% PDV, but US-cloud SCC friction (Art. 65(3)) and non-EEA status require EU-region hosting or careful transfer structuring.",
-      "primary_sources": [
-        "https://www.poverenik.rs",
-        "Serbia Law on Personal Data Protection (ZZPL, Official Gazette RS No. 87/2018, Arts. 3, 44, 52, 65) & Poverenik 2020 Standard Contractual Clauses",
-        "Serbia Tax Administration (Poreska uprava) Non-Resident Digital PDV (20%) & Fiscal Representative Rules"
-      ],
-      "launch_verdict": "yellow_caution",
-      "score": {
-        "total": 42,
-        "tier": "High",
-        "tax": 6,
-        "rep": 11,
-        "portals": 8,
-        "cloud": 17
       },
       "rank": 47
     },

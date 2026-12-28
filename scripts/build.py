@@ -36,6 +36,12 @@ PORTERLY_GUIDES = {
     "RW": "https://porterly.ai/guides/africa-privacy-registrations-rwanda-kenya-ghana/",
     "KE": "https://porterly.ai/guides/africa-privacy-registrations-rwanda-kenya-ghana/",
     "GH": "https://porterly.ai/guides/africa-privacy-registrations-rwanda-kenya-ghana/",
+    "EC": "https://porterly.ai/guides/ecuador-lopdp-local-representative/",
+    "PE": "https://porterly.ai/guides/peru-pdpl-local-representative/",
+    "JM": "https://porterly.ai/guides/jamaica-dpa-local-representative/",
+    "RS": "https://porterly.ai/guides/serbia-zzpl-local-representative/",
+    "MA": "https://porterly.ai/guides/morocco-cndp-foreign-saas/",
+    "DZ": "https://porterly.ai/guides/algeria-anpdp-foreign-saas/",
 }
 
 EU_MEMBERS = {
