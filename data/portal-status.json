@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-28T17:56:13Z",
+  "checked_at": "2026-12-29T15:52:19Z",
   "probes": [
     {
       "code": "EG",
@@ -8,7 +8,7 @@
       "url": "https://pdpc.gov.eg/",
       "status": "reachable",
       "http_code": 200,
-      "latency_ms": 1198,
+      "latency_ms": 1129,
       "note": ""
     },
     {
@@ -18,7 +18,7 @@
       "url": "https://dgp.sdaia.gov.sa/",
       "status": "unreachable",
       "http_code": null,
-      "latency_ms": 10408,
+      "latency_ms": 10463,
       "note": "URLError"
     },
     {
@@ -28,7 +28,7 @@
       "url": "https://www.pdpc.or.th/",
       "status": "waf_or_geo_blocked",
       "http_code": 403,
-      "latency_ms": 260,
+      "latency_ms": 340,
       "note": "HTTP 403 from foreign automated probe"
     },
     {
@@ -38,7 +38,7 @@
       "url": "https://www.kvkk.gov.tr/",
       "status": "unreachable",
       "http_code": null,
-      "latency_ms": 1133,
+      "latency_ms": 806,
       "note": "URLError"
     },
     {
@@ -48,7 +48,7 @@
       "url": "https://www.pipc.go.kr/",
       "status": "reachable",
       "http_code": 200,
-      "latency_ms": 3441,
+      "latency_ms": 3683,
       "note": ""
     },
     {
@@ -58,7 +58,7 @@
       "url": "https://dpo.gov.rw/",
       "status": "reachable",
       "http_code": 200,
-      "latency_ms": 1952,
+      "latency_ms": 1629,
       "note": ""
     },
     {
@@ -66,10 +66,10 @@
       "country": "Kenya",
       "regulator": "ODPC",
       "url": "https://www.odpc.go.ke/",
-      "status": "degraded",
-      "http_code": 503,
-      "latency_ms": 2690,
-      "note": "HTTP 503"
+      "status": "reachable",
+      "http_code": 200,
+      "latency_ms": 2919,
+      "note": ""
     },
     {
       "code": "GH",
@@ -78,8 +78,8 @@
       "url": "https://www.dataprotection.org.gh/",
       "status": "unreachable",
       "http_code": null,
-      "latency_ms": 6712,
-      "note": "RemoteDisconnected"
+      "latency_ms": 29407,
+      "note": "URLError"
     },
     {
       "code": "ID",
@@ -88,7 +88,7 @@
       "url": "https://www.komdigi.go.id/",
       "status": "waf_or_geo_blocked",
       "http_code": 403,
-      "latency_ms": 329,
+      "latency_ms": 586,
       "note": "HTTP 403 from foreign automated probe"
     },
     {
@@ -98,7 +98,7 @@
       "url": "https://spdp.gob.ec/",
       "status": "reachable",
       "http_code": 200,
-      "latency_ms": 1943,
+      "latency_ms": 1682,
       "note": ""
     },
     {
@@ -108,7 +108,7 @@
       "url": "https://www.gov.br/anpd/",
       "status": "reachable",
       "http_code": 200,
-      "latency_ms": 1295,
+      "latency_ms": 1146,
       "note": ""
     },
     {
@@ -118,7 +118,7 @@
       "url": "https://ico.org.uk/",
       "status": "waf_or_geo_blocked",
       "http_code": 403,
-      "latency_ms": 39,
+      "latency_ms": 51,
       "note": "HTTP 403 from foreign automated probe"
     }
   ]
