@@ -195,7 +195,10 @@ def shell(title: str, desc: str, canonical_path: str, current: str, body: str, j
 <meta name="twitter:title" content="{e(title)} | RegBench">
 <meta name="twitter:description" content="{e(desc)}">
 <title>{e(title)} | RegBench</title>
-<link rel="icon" type="image/svg+xml" href="/assets/mark.svg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="preload" as="font" href="/assets/fonts/SpaceGrotesk.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="font" href="/assets/fonts/Geist.woff2" type="font/woff2" crossorigin>
 <script src="/assets/theme.js"></script>
@@ -1567,6 +1570,9 @@ def build() -> None:
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
     shutil.copytree(ASSETS, OUT / "assets")
+    for fav in ("favicon.ico", "favicon.svg", "favicon-96x96.png", "apple-touch-icon.png"):
+        if (ASSETS / fav).is_file():
+            shutil.copy2(ASSETS / fav, OUT / fav)
     land = world_map["unbenchmarked"] + "".join(world_map["jurisdictions"].values())
     (OUT / "assets/world.svg").write_text(
         f'<svg xmlns="http://www.w3.org/2000/svg"><path id="land" d="{land}"/></svg>', encoding="utf-8"
