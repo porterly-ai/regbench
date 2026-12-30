@@ -457,6 +457,12 @@ def build_home(jdoc: dict, world_map: dict, provider_count: int) -> str:
             "name": "RegBench Foreign SaaS Launch & Privacy Compliance Index (2026)",
             "description": f"Source-cited 0-100 friction scores across {jdoc['jurisdiction_count']} jurisdictions ({jdoc['countries_represented']} countries including EU-27) covering digital VAT, local privacy representation, government portals, and cross-border cloud transfers.",
             "url": ORIGIN + "/",
+            "identifier": "https://doi.org/10.5281/zenodo.25785190",
+            "sameAs": [
+                "https://zenodo.org/records/25785190",
+                "https://huggingface.co/datasets/porterly/regbench",
+                REPO,
+            ],
             "license": "https://opensource.org/licenses/MIT",
             "creator": {"@type": "Organization", "name": "Vitko, Inc.", "url": "https://vitko.inc"},
             "distribution": [
@@ -1255,7 +1261,10 @@ def build_methodology_page(portal_doc: dict, total_count: int) -> str:
     <a class="btn" href="/api/v1/providers.json">Providers · JSON</a>
     <a class="btn" href="/api/v1/portal-status.json">Portal status · JSON</a>
     <a class="btn" href="/api/v1/leaderboard.csv">Rankings · CSV</a>
+    <a class="btn" href="https://doi.org/10.5281/zenodo.25785190" target="_blank" rel="noopener noreferrer">Zenodo DOI ↗</a>
+    <a class="btn" href="https://huggingface.co/datasets/porterly/regbench" target="_blank" rel="noopener noreferrer">Hugging Face Dataset ↗</a>
   </div>
+  <p>Archival citation: <a href="https://doi.org/10.5281/zenodo.25785190" target="_blank" rel="noopener noreferrer"><code>doi:10.5281/zenodo.25785190</code></a> (Zenodo v1.0.0) · Mirror: <a href="https://huggingface.co/datasets/porterly/regbench" target="_blank" rel="noopener noreferrer">Hugging Face Datasets</a>.</p>
   <p><a href="https://vitko.inc">Vitko, Inc.</a> maintains RegBench. Its product, Porterly, has zero live markets and uses the same criteria as every provider. Submit sourced corrections on <a href="{REPO}">GitHub</a> under the MIT license.</p>
 </section>
 """
@@ -1729,6 +1738,8 @@ def build() -> None:
         f"- Providers JSON ({len(pdoc['providers'])} privacy rep + {len(pdoc['mor_tax_providers'])} MoR providers): {ORIGIN}/api/v1/providers.json\n"
         f"- Portal status JSON: {ORIGIN}/api/v1/portal-status.json\n"
         f"- Leaderboard CSV: {ORIGIN}/api/v1/leaderboard.csv\n"
+        f"- Zenodo archival DOI (v1.0.0): https://doi.org/10.5281/zenodo.25785190\n"
+        f"- Hugging Face Dataset mirror: https://huggingface.co/datasets/porterly/regbench\n"
         f"- Source repository (MIT): https://github.com/porterly-ai/regbench\n",
         encoding="utf-8",
     )

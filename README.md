@@ -1,6 +1,12 @@
 # RegBench — Open-Source Global SaaS Privacy & Digital Tax Friction Benchmark
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25785190.svg)](https://doi.org/10.5281/zenodo.25785190)
+
 Open-source, source-cited index comparing **privacy compliance, mandatory local privacy representatives, and digital VAT / sales tax friction** for foreign SaaS companies across **146 jurisdictions (172 countries including all 27 EU member states)** and **20 privacy representative providers**, published at **[regbench.dev](https://regbench.dev/)**.
+
+- **Archival DOI (Zenodo v1.0.0):** [doi:10.5281/zenodo.25785190](https://doi.org/10.5281/zenodo.25785190)
+- **Hugging Face Dataset:** [huggingface.co/datasets/porterly/regbench](https://huggingface.co/datasets/porterly/regbench)
+- **Remote Streamable-HTTP MCP (no auth):** `https://regbench.dev/mcp` ([AI Catalog](https://regbench.dev/.well-known/ai-catalog.json))
 
 > **Triage index, not legal or tax launch clearance.** Operational reference data as of December 28, 2026. Headline scores assume a Merchant of Record (MoR) handles consumer tax; every country dossier also reports a **Direct B2C / Stripe Tax** score, discrete **Mandatory Gates**, and claim-level `legal_reviewed_at` dates. Verify official statutory texts with qualified local counsel before launching or filing.
 
