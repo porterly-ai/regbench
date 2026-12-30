@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "RegBench: Foreign SaaS Launch, Privacy Representation & Digital VAT Friction Index (2026)"
+message: "If you cite RegBench data or scores in research, legal commentary, or benchmarks, please cite this repository."
+type: dataset
+authors:
+  - name: "Vitko, Inc."
+    website: "https://vitko.inc"
+repository-code: "https://github.com/porterly-ai/regbench"
+url: "https://regbench.dev/"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-30"
+keywords:
+  - privacy-compliance
+  - local-privacy-representative
+  - digital-vat
+  - merchant-of-record
+  - saas-compliance
+  - gdpr-article-27
+  - regulatory-benchmark

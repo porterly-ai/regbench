@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.porterly-ai/regbench",
+  "description": "Read-only MCP server exposing the RegBench 2026 Foreign SaaS Launch Friction Index across 146 jurisdictions (172 countries incl. EU-27), 20 scored privacy representative providers, and 6 MoR/tax engines.",
+  "repository": {
+    "url": "https://github.com/porterly-ai/regbench",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "regbench-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

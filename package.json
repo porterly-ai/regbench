@@ -1,0 +1,42 @@
+{
+  "name": "regbench-mcp",
+  "version": "1.0.0",
+  "description": "Read-only MCP server for RegBench (regbench.dev): 146-jurisdiction Foreign SaaS privacy & digital VAT friction index and 20 scored privacy representative providers.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://regbench.dev/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/porterly-ai/regbench.git"
+  },
+  "bugs": {
+    "url": "https://github.com/porterly-ai/regbench/issues"
+  },
+  "bin": {
+    "regbench-mcp": "./mcp/server.mjs"
+  },
+  "files": [
+    "mcp/server.mjs",
+    "data/jurisdictions.json",
+    "data/providers.json",
+    "data/portal-status.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "privacy",
+    "compliance",
+    "gdpr",
+    "pdpl",
+    "digital-vat",
+    "merchant-of-record",
+    "local-representative",
+    "saas",
+    "benchmark"
+  ]
+}
