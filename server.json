@@ -7,6 +7,12 @@
     "source": "github"
   },
   "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://regbench.dev/mcp"
+    }
+  ],
   "packages": [
     {
       "registryType": "npm",

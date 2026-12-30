@@ -54,6 +54,8 @@ class TestRegBench(unittest.TestCase):
             "api/v1/jurisdictions.json",
             "api/v1/providers.json",
             "api/v1/leaderboard.csv",
+            ".well-known/ai-catalog.json",
+            ".well-known/mcp/server-card.json",
             "countries/eg/index.html",
             "countries/sa/index.html",
             "countries/vn/index.html",

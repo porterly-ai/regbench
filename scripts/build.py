@@ -1629,6 +1629,62 @@ def build() -> None:
         ])
     (api / "leaderboard.csv").write_text(buf.getvalue(), encoding="utf-8")
 
+    # Discovery manifests: AI Catalog (specVersion 1.0) & SEP-2127 MCP Server Card
+    wk = OUT / ".well-known"
+    wk_mcp = wk / "mcp"
+    wk_mcp.mkdir(parents=True, exist_ok=True)
+    server_card = {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "dev.regbench/regbench",
+        "title": "RegBench",
+        "description": (
+            f"Open-source 2026 Foreign SaaS Launch Friction Index across {jdoc['jurisdiction_count']} jurisdictions "
+            f"({jdoc['countries_represented']} countries incl. EU-27), {len(pdoc['providers'])} scored privacy "
+            f"representative providers, and {len(pdoc['mor_tax_providers'])} Merchant of Record / tax engines. "
+            "No account needed."
+        ),
+        "version": "1.0.0",
+        "websiteUrl": ORIGIN,
+        "repository": {"url": REPO, "source": "github"},
+        "remotes": [
+            {
+                "type": "streamable-http",
+                "url": f"{ORIGIN}/mcp",
+                "supportedProtocolVersions": [
+                    "2026-07-28",
+                    "2025-11-25",
+                    "2025-06-18",
+                    "2025-03-26",
+                    "2024-11-05",
+                ],
+            }
+        ],
+    }
+    ai_catalog = {
+        "specVersion": "1.0",
+        "host": {
+            "identifier": ORIGIN,
+            "displayName": "RegBench",
+            "documentationUrl": f"{ORIGIN}/methodology/",
+        },
+        "entries": [
+            {
+                "identifier": "urn:air:regbench.dev:mcp:regbench",
+                "displayName": "RegBench",
+                "description": (
+                    f"Queries the open-source RegBench 2026 Foreign SaaS Launch Friction Index across "
+                    f"{jdoc['jurisdiction_count']} jurisdictions ({jdoc['countries_represented']} countries), "
+                    f"{len(pdoc['providers'])} privacy representative providers, and {len(pdoc['mor_tax_providers'])} "
+                    "Merchant of Record / tax engines. No account needed."
+                ),
+                "type": "application/mcp-server-card+json",
+                "url": f"{ORIGIN}/.well-known/mcp/server-card.json",
+            }
+        ],
+    }
+    (wk_mcp / "server-card.json").write_text(json.dumps(server_card, indent=2) + "\n", encoding="utf-8")
+    (wk / "ai-catalog.json").write_text(json.dumps(ai_catalog, indent=2) + "\n", encoding="utf-8")
+
     # Sitemap, robots.txt, llms.txt, IndexNow key, _headers
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
         f"  <url><loc>{u}</loc></url>\n" for u in urls
@@ -1643,7 +1699,13 @@ def build() -> None:
         "  Referrer-Policy: strict-origin-when-cross-origin\n"
         "  Strict-Transport-Security: max-age=31536000; includeSubDomains\n"
         "  Permissions-Policy: camera=(), microphone=(), geolocation=()\n"
-        "  Content-Security-Policy: default-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'\n",
+        "  Content-Security-Policy: default-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'\n"
+        "/.well-known/ai-catalog.json\n"
+        "  Content-Type: application/ai-catalog+json; charset=utf-8\n"
+        "  Access-Control-Allow-Origin: *\n"
+        "/.well-known/mcp/server-card.json\n"
+        "  Content-Type: application/mcp-server-card+json; charset=utf-8\n"
+        "  Access-Control-Allow-Origin: *\n",
         encoding="utf-8",
     )
     (OUT / "llms.txt").write_text(
@@ -1658,6 +1720,10 @@ def build() -> None:
         f"- Report: MoR-Ready Countries for Foreign SaaS (2026): {ORIGIN}/reports/mor-ready-countries/\n"
         f"- Report: European Pricing Floor vs. Non-EU Provider Coverage Gap: {ORIGIN}/reports/provider-coverage-gap/\n"
         f"- Scoring Methodology & Live Regulator Portal Monitor: {ORIGIN}/methodology/\n\n"
+        f"## Remote MCP & AI Discovery\n"
+        f"- Remote Streamable-HTTP MCP endpoint (no auth required): {ORIGIN}/mcp\n"
+        f"- AI Catalog: {ORIGIN}/.well-known/ai-catalog.json\n"
+        f"- MCP Server Card: {ORIGIN}/.well-known/mcp/server-card.json\n\n"
         f"## Machine-readable exports\n"
         f"- Jurisdictions JSON ({jdoc['jurisdiction_count']} jurisdictions): {ORIGIN}/api/v1/jurisdictions.json\n"
         f"- Providers JSON ({len(pdoc['providers'])} privacy rep + {len(pdoc['mor_tax_providers'])} MoR providers): {ORIGIN}/api/v1/providers.json\n"

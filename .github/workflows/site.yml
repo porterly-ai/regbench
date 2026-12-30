@@ -43,7 +43,7 @@ jobs:
         run: |
           set -euo pipefail
           npx --yes wrangler@4 pages deploy out --project-name=regbench-site --branch=main
-          npx --yes wrangler@4 pages deploy redirect --project-name=regbench-redirect --branch=main
+          (cd redirect && npx --yes wrangler@4 pages deploy . --project-name=regbench-redirect --branch=main)
 
       - name: Notify IndexNow
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.REGBENCH_SITE_DEPLOY == 'true'
